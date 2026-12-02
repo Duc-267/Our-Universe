@@ -427,7 +427,7 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .pet-motion[data-pose="rest"] .pet-eye { opacity: 0; }
 .pet-motion[data-pose="rest"] .pet-shut { opacity: 1; }
 .pet-motion[data-pose="fume"] .pet-fury { opacity: 0.5; }
-.pet-motion[data-pose="fume"] .pet-puff { opacity: 1; }
+.pet-motion[data-pose="fume"] .pet-puff { opacity: 0; }
 .pet-motion[data-pose="fume"] .pet-steam { opacity: 1; animation: pet-steam 1.4s ease-out infinite; }
 .pet-motion[data-pose="fume"] .pet-bob { animation: pet-shake 0.3s ease-in-out infinite; }
 .pet-motion[data-pose="fume"] .pet-brow-near { transform: rotate(18deg); }
@@ -456,6 +456,40 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .pet-motion[data-cheer="checkin"] .pet-heart { animation: pet-heart 1.3s ease-out 1; }
 .pet-motion[data-cheer="checkin"] .pet-head { animation: pet-nuzzle 0.65s ease-in-out 2; }
 
+/* Face expressions: each pose can turn on lids, a frown, a yawn, bags, a sweat drop, or z's */
+.pet-lid { opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 280ms ease, opacity 200ms ease; }
+.pet-lid path { fill: none; stroke: var(--pet-ink); stroke-width: 2.4px; stroke-linecap: round; }
+.pet-bags { fill: none; stroke: var(--pet-ink); stroke-width: 2px; stroke-linecap: round; opacity: 0; transition: opacity 240ms ease; }
+.pet-frown { fill: none; stroke: var(--pet-ink); stroke-width: 2.8px; stroke-linecap: round; opacity: 0; transition: opacity 240ms ease; }
+.pet-yawn, .pet-sweat, .pet-zzz { opacity: 0; transform-box: fill-box; transition: opacity 240ms ease; }
+.pet-yawn ellipse:first-child { stroke: var(--pet-ink); stroke-width: 2px; }
+.pet-sweat { fill: #8fd3ff; stroke: var(--pet-ink); stroke-width: 1.6px; }
+.pet-zzz text { fill: #6c7bb8; stroke: #fff; stroke-width: 3px; paint-order: stroke; font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; }
+.pet-motion:is([data-pose="fume"], [data-pose="droop"], [data-pose="fidget"], [data-pose="sulk"], [data-pose="tired"]) :is(.pet-beak-line, .pet-mouth) { opacity: 0; }
+.pet-motion:is([data-pose="fume"], [data-pose="droop"], [data-pose="fidget"], [data-pose="sulk"], [data-pose="tired"]) .pet-frown { opacity: 1; }
+.pet-motion:is([data-pose="fume"], [data-pose="droop"], [data-pose="fidget"], [data-pose="sulk"], [data-pose="tired"]) .pet-blush { opacity: 0; }
+.pet-motion[data-pose="fume"] .pet-lid, .pet-motion[data-pose="sulk"] .pet-lid, .pet-motion[data-pose="tired"] .pet-lid, .pet-motion[data-pose="droop"] .pet-lid { opacity: 1; }
+.pet-motion[data-pose="fume"] .pet-lid-near { transform: rotate(17deg) scaleY(0.64); }
+.pet-motion[data-pose="fume"] .pet-lid-far { transform: rotate(-17deg) scaleY(0.64); }
+.pet-motion[data-pose="sulk"] .pet-lid { transform: scaleY(0.46); }
+.pet-motion[data-pose="tired"] .pet-lid { transform: scaleY(0.66); }
+.pet-motion[data-pose="droop"] .pet-lid-near { transform: rotate(-10deg) scaleY(0.3); }
+.pet-motion[data-pose="droop"] .pet-lid-far { transform: rotate(10deg) scaleY(0.3); }
+.pet-motion[data-pose="tired"] .pet-bags { opacity: 0.75; }
+.pet-motion[data-pose="tired"] .pet-head { transform: rotate(8deg) translateY(5px); }
+.pet-motion[data-pose="tired"] .pet-bob { animation: pet-float 5.5s ease-in-out infinite; }
+.pet-motion[data-pose="tired"] .pet-eye { animation: none; }
+.pet-motion[data-pose="tired"] .pet-brow-near { transform: rotate(-10deg) translateY(3px); }
+.pet-motion[data-pose="tired"] .pet-brow-far { transform: rotate(10deg) translateY(3px); }
+.pet-motion[data-pose="tired"] .pet-yawn { animation: pet-yawn 6s ease-in-out infinite; }
+.pet-motion[data-pose="tired"] .pet-zzz { opacity: 1; animation: pet-zzz 3.2s ease-in-out infinite; }
+.pet-motion[data-pose="fidget"] .pet-sweat { opacity: 1; animation: pet-drip 1.7s ease-in infinite; }
+.pet-motion[data-pose="fume"] .pet-eye ellipse { transform: scale(0.82); transform-box: fill-box; transform-origin: center; }
+.pet-vein { fill: none; stroke: #e53935; stroke-width: 3.4px; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pet-motion[data-pose="fume"] .pet-vein { opacity: 1; animation: pet-vein 0.9s ease-in-out infinite; }
+.pet-duck[data-pose="fume"] .pet-lid rect { fill: #fb8e3f; }
+.pet-frog[data-pose="fume"] .pet-lid rect { fill: #a9ae5f; }
+.pet-frog[data-pose="fume"] .pet-fury { opacity: 0.3; }
 @keyframes pet-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-1.5deg); } }
 @keyframes pet-bounce { 0%, 100% { transform: translateY(0) scale(1, 1); } 45% { transform: translateY(-9px) scale(0.97, 1.03); } 90% { transform: translateY(0) scale(1.04, 0.96); } }
 @keyframes pet-trot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -470,9 +504,13 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 @keyframes pet-blink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.1); } }
 @keyframes pet-steam { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 @keyframes pet-tear { 0%, 20% { transform: translateY(0); opacity: 1; } 90% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+@keyframes pet-vein { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes pet-yawn { 0%, 52%, 100% { opacity: 0; } 62%, 84% { opacity: 1; } }
+@keyframes pet-zzz { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes pet-drip { 0%, 100% { opacity: 1; transform: translateY(0); } 85% { opacity: 0; transform: translateY(12px); } }
 @keyframes ripple-pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .pet-slot, .pet-flip, .pet-bob, .pet-head, .pet-wing, .pet-eye, .pet-heart, .pet-tear, .pet-steam { animation: none !important; }
+  .pet-slot, .pet-flip, .pet-bob, .pet-head, .pet-wing, .pet-eye, .pet-heart, .pet-tear, .pet-steam, .pet-yawn, .pet-zzz, .pet-sweat, .pet-vein { animation: none !important; }
   .yard-art *, .home-sky *, .garden-flower, .garden-flower .flower-art, .home-confetti span, .zone-drawer, .zone-drawer-emblem, .zone-drawer-body > *, .dock-dot, .zone-icon, .universe-age-chip svg { animation: none !important; }
 }
 

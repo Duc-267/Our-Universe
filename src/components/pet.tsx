@@ -9,7 +9,7 @@ function Extras({ head, mouth }: { head: [number, number]; mouth: [number, numbe
   const [mx, my] = mouth;
   return (
     <>
-      <ellipse className="pet-fury" cx={hx} cy={hy + 4} rx="40" ry="34" />
+
       <circle className="pet-puff" cx={hx - 18} cy={hy + 20} r="9" />
       <circle className="pet-puff" cx={hx + 20} cy={hy + 20} r="9" />
       <g className="pet-steam">
@@ -24,6 +24,63 @@ function Extras({ head, mouth }: { head: [number, number]; mouth: [number, numbe
         <circle cx="1" cy="-11" r="5" fill="#ff8fab" />
         <circle cx="1" cy="1" r="5" fill="#ff8fab" />
         <circle cx="1" cy="-5" r="3.2" fill="#fff1c2" />
+      </g>
+    </>
+  );
+}
+
+/**
+ * Face parts a pose can switch on: lids, a frown, a yawn, eye bags, a sweat drop, and sleepy z's.
+ * They are hidden by default, so a calm animal keeps its smile.
+ */
+function FaceExtras({ animal }: { animal: Animal }) {
+  if (animal === "frog") {
+    return (
+      <>
+        <g className="pet-lid pet-lid-near">
+          <rect x="101" y="55" width="26" height="26" fill="#79d263" />
+          <path d="M101 81h26" />
+        </g>
+        <g className="pet-lid pet-lid-far">
+          <rect x="157" y="53" width="26" height="26" fill="#79d263" />
+          <path d="M157 79h26" />
+        </g>
+        <path className="pet-bags" d="M102 84q12 7 24 0M158 82q12 7 24 0" />
+        <g transform="translate(196 38)"><path className="pet-vein" d="M-7-3c4-1 6-3 7-7M7-3c-4-1-6-3-7-7M-7 3c4 1 6 3 7 7M7 3c-4 1-6 3-7 7" /></g>
+        <path className="pet-frown" d="M104 126c20-12 56-12 80 2" />
+        <g className="pet-yawn">
+          <ellipse cx="146" cy="122" rx="22" ry="12" fill="#6b1f12" />
+          <ellipse cx="146" cy="127" rx="11" ry="5" fill="#ff8fa0" />
+        </g>
+        <path className="pet-sweat" d="M92 50c-4 7-6 10-3 13 3 2 7-1 6-5-1-3-2-5-3-8z" />
+        <g className="pet-zzz">
+          <text x="196" y="42" fontSize="24">z</text>
+          <text x="216" y="22" fontSize="17">z</text>
+        </g>
+      </>
+    );
+  }
+  return (
+    <>
+      <g className="pet-lid pet-lid-near">
+        <rect x="130" y="63" width="21" height="22" fill="#f8cd2f" />
+        <path d="M130 85h21" />
+      </g>
+      <g className="pet-lid pet-lid-far">
+        <rect x="163" y="62" width="19" height="20" fill="#f8cd2f" />
+        <path d="M163 82h19" />
+      </g>
+      <path className="pet-bags" d="M131 87q9 6 18 0M163 84q8 5 16 0" />
+      <g transform="translate(186 34)"><path className="pet-vein" d="M-7-3c4-1 6-3 7-7M7-3c-4-1-6-3-7-7M-7 3c4 1 6 3 7 7M7 3c-4 1-6 3-7 7" /></g>
+      <path className="pet-frown" d="M180 99c10-8 28-8 40-1" />
+      <g className="pet-yawn">
+        <ellipse cx="203" cy="95" rx="13" ry="7" fill="#6b1f12" />
+        <ellipse cx="203" cy="98" rx="7" ry="3.5" fill="#ff8fa0" />
+      </g>
+      <path className="pet-sweat" d="M120 44c-4 7-6 10-3 13 3 2 7-1 6-5-1-3-2-5-3-8z" />
+      <g className="pet-zzz">
+        <text x="196" y="36" fontSize="24">z</text>
+        <text x="216" y="16" fontSize="17">z</text>
       </g>
     </>
   );
@@ -47,6 +104,7 @@ function DuckBody() {
       </g>
       <g className="pet-head">
         <circle className="pet-head-shape" cx="150" cy="78" r="44" />
+        <ellipse className="pet-fury" cx="150" cy="80" rx="41" ry="40" />
         <ellipse className="pet-head-shine" cx="130" cy="52" rx="10" ry="6" transform="rotate(-28 130 52)" />
         <ellipse className="pet-blush" cx="128" cy="94" rx="9" ry="6" />
         <ellipse className="pet-blush" cx="176" cy="94" rx="6" ry="4.5" />
@@ -64,6 +122,7 @@ function DuckBody() {
         <path className="pet-shut" d="M132 76c5 5 12 5 17 0M164 74c4 4 10 4 14 0" />
         <path className="pet-beak" d="M174 84c14-11 38-11 52 2-9 13-34 17-52 10-6-4-6-8 0-12z" />
         <path className="pet-beak-line" d="M180 92c12 3 26 2 40-5" />
+        <FaceExtras animal="duck" />
         <Extras head={[150, 78]} mouth={[196, 92]} />
       </g>
     </>
@@ -91,6 +150,11 @@ function FrogBody() {
         <ellipse className="pet-head-shape" cx="142" cy="100" rx="55" ry="37" />
         <circle className="pet-head-shape pet-bump" cx="114" cy="68" r="21" />
         <circle className="pet-head-shape pet-bump" cx="170" cy="66" r="21" />
+        <g className="pet-fury">
+          <ellipse cx="142" cy="102" rx="52" ry="33" />
+          <circle cx="114" cy="68" r="19" />
+          <circle cx="170" cy="66" r="19" />
+        </g>
         <ellipse className="pet-head-shine" cx="104" cy="58" rx="7" ry="4" transform="rotate(-28 104 58)" />
         <ellipse className="pet-blush" cx="102" cy="106" rx="9" ry="6" />
         <ellipse className="pet-blush" cx="186" cy="104" rx="7" ry="5" />
@@ -107,6 +171,7 @@ function FrogBody() {
         </g>
         <path className="pet-shut" d="M104 70c5 6 14 6 20 0M160 68c5 5 13 5 19 0" />
         <path className="pet-mouth" d="M104 116c20 12 56 12 80-2" />
+        <FaceExtras animal="frog" />
         <Extras head={[142, 100]} mouth={[186, 114]} />
       </g>
     </>

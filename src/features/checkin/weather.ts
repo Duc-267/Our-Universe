@@ -8,6 +8,7 @@ export type PetPose =
   | "droop"
   | "fidget"
   | "rest"
+  | "tired"
   | "lean"
   | "fume"
   | "sulk"
@@ -42,7 +43,7 @@ const POSE: Record<CheckinMood, PetPose> = {
   calm: "glide",
   sad: "droop",
   stressed: "fidget",
-  tired: "rest",
+  tired: "tired",
   need_space: "rest",
   miss_you: "lean",
   angry: "fume",
