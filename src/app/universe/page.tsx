@@ -10,6 +10,9 @@ import type { CosmicEventRow } from "@/components/cosmic-events-panel";
 import type { DreamRow } from "@/components/dream-panel";
 import { todayInZone, computeRelationshipAge } from "@/features/couple/age";
 import { skyFromMoods } from "@/features/checkin/weather";
+import { resolveAnimal } from "@/features/pets/animals";
+import type { CareKind } from "@/features/care/rules";
+import type { CareRow } from "@/features/care/types";
 import type { QuestResponseType, QuestRewardKind } from "@/features/quest/catalog";
 import { signedUrlMap } from "@/features/media/urls";
 import { currentCoupleId, requireUser } from "@/lib/auth";
@@ -59,7 +62,7 @@ export default async function UniversePage({
   await supabase.rpc("refresh_memory_gravity");
   await supabase.rpc("refresh_cosmic_events");
 
-  const [couple, settings, members, memories, photos, objects, capsules, contents, checkins, moments, submissions, milestones, quests, questSubmissions, trips, tripMemories, constellations, constellationMembers, cosmicEvents, dreams] =
+  const [couple, settings, members, memories, photos, objects, capsules, contents, checkins, moments, submissions, milestones, quests, questSubmissions, trips, tripMemories, constellations, constellationMembers, cosmicEvents, dreams, cares] =
     await Promise.all([
       supabase
         .from("couples")
@@ -67,7 +70,7 @@ export default async function UniversePage({
         .eq("id", coupleId)
         .single(),
       supabase.from("couple_settings").select("timezone").eq("couple_id", coupleId).single(),
-      supabase.from("couple_members").select("user_id").eq("couple_id", coupleId),
+      supabase.from("couple_members").select("user_id, member_role").eq("couple_id", coupleId),
       supabase
         .from("memories")
         .select(
@@ -100,7 +103,7 @@ export default async function UniversePage({
       supabase
         .from("daily_checkins")
         .select(
-          "id, author_user_id, local_date, mood, note, updated_at, image_thumb_path, image_full_path",
+          "id, author_user_id, local_date, mood, note, space_until, updated_at, image_thumb_path, image_full_path",
         )
         .eq("couple_id", coupleId)
         .order("local_date", { ascending: false })
@@ -163,10 +166,17 @@ export default async function UniversePage({
         .eq("couple_id", coupleId)
         .order("event_date", { ascending: false }),
       supabase
-        .from("future_dreams")
-        .select("id, title, description, target_date, category, status, created_by, memory_id, created_at")
-        .eq("couple_id", coupleId)
+        .from("future_dreams")
+        .select("id, title, description, target_date, category, status, created_by, memory_id, created_at")
+        .eq("couple_id", coupleId)
         .order("created_at", { ascending: false }),
+      supabase
+        .from("checkin_cares")
+        .select(
+          "id, checkin_id, kind, sender_user_id, recipient_user_id, body, image_thumb_path, image_full_path, deliver_at, seen_at, reply_body, replied_at, reply_seen_at, created_at",
+        )
+        .order("created_at", { ascending: false })
+        .limit(40),
     ]);
   if (
     couple.error ||
@@ -188,14 +198,25 @@ export default async function UniversePage({
     constellations.error ||
     constellationMembers.error ||
     cosmicEvents.error ||
-    dreams.error
+    dreams.error ||
+    cares.error
   ) {
-    throw new Error("Could not load your universe.");
+    throw new Error("Could not load your home.");
   }
 
   const memberIds = members.data.map((member) => member.user_id);
-  const profiles = await supabase.from("profiles").select("id, display_name").in("id", memberIds);
+  const profiles = await supabase.from("profiles").select("id, display_name, animal").in("id", memberIds);
   if (profiles.error) throw new Error("Could not load members.");
+  const animalByUser = new Map(
+    members.data.map((member) => [
+      member.user_id,
+      resolveAnimal(
+        profiles.data.find((profile) => profile.id === member.user_id)?.animal,
+        member.member_role,
+      ),
+    ]),
+  );
+  const partnerMember = members.data.find((member) => member.user_id !== userId) ?? null;
 
   const nameByUser = new Map(profiles.data.map((profile) => [profile.id, profile.display_name]));
   const stars = objects.data.filter((object) => object.memory_id);
@@ -269,6 +290,7 @@ export default async function UniversePage({
     ...photos.data.map((photo) => photo.thumb_path),
     ...contents.data.flatMap((content) => (content.image_thumb_path ? [content.image_thumb_path] : [])),
     ...checkins.data.flatMap((row) => (row.image_thumb_path ? [row.image_thumb_path] : [])),
+    ...cares.data.flatMap((row) => (row.image_thumb_path ? [row.image_thumb_path] : [])),
     ...submissions.data.flatMap((row) => (row.image_thumb_path ? [row.image_thumb_path] : [])),
     ...questSubmissions.data.flatMap((row) => (row.image_thumb_path ? [row.image_thumb_path] : [])),
   ]);
@@ -541,6 +563,26 @@ export default async function UniversePage({
     .map((row) => row.mood);
   const age = computeRelationshipAge(couple.data.relationship_start_date, settings.data.timezone);
   const canInvite = couple.data.created_by === userId && members.data.length < 2;
+  const partnerToday = checkins.data.find((row) => row.local_date === today && row.author_user_id !== userId) ?? null;
+  const myToday = checkins.data.find((row) => row.local_date === today && row.author_user_id === userId) ?? null;
+  const careRows: CareRow[] = cares.data.map((row) => {
+    const sentByMe = row.sender_user_id === userId;
+    return {
+      id: row.id,
+      checkinId: row.checkin_id,
+      kind: row.kind as CareKind,
+      sentByMe,
+      senderName: nameByUser.get(row.sender_user_id) || (sentByMe ? "You" : "Your partner"),
+      body: row.body,
+      thumbUrl: row.image_thumb_path ? thumbs.get(row.image_thumb_path) ?? null : null,
+      fullPath: row.image_full_path,
+      deliverAt: row.deliver_at,
+      seenAt: row.seen_at,
+      replyBody: row.reply_body,
+      repliedAt: row.replied_at,
+      replySeenAt: row.reply_seen_at,
+    };
+  });
   const { star, capsule, moment, moon, quest, trip, dream, constellation } = await searchParams;
 
   return (
@@ -571,6 +613,16 @@ export default async function UniversePage({
         initialConstellationId={constellation ?? null}
         today={today}
         sky={skyFromMoods(todaysMoods)}
+        myName={nameByUser.get(userId) || "You"}
+        myAnimal={animalByUser.get(userId) ?? "duck"}
+        partner={
+          partnerMember
+            ? {
+                name: nameByUser.get(partnerMember.user_id) || "Your partner",
+                animal: animalByUser.get(partnerMember.user_id) ?? "frog",
+              }
+            : null
+        }
         checkins={checkins.data.map((row) => ({
           id: row.id,
           authorUserId: row.author_user_id,
@@ -583,7 +635,20 @@ export default async function UniversePage({
           isMine: row.author_user_id === userId,
           thumbUrl: row.image_thumb_path ? thumbs.get(row.image_thumb_path) ?? null : null,
           fullPath: row.image_full_path,
+          spaceUntil: row.space_until,
         }))}
+        cares={careRows}
+        partnerCheckin={
+          partnerToday && partnerMember
+            ? {
+                id: partnerToday.id,
+                name: nameByUser.get(partnerMember.user_id) || "Your partner",
+                mood: partnerToday.mood,
+                spaceUntil: partnerToday.space_until,
+              }
+            : null
+        }
+        mySpaceUntil={myToday?.space_until ?? null}
       />
     </main>
   );

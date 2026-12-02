@@ -28,7 +28,7 @@ export default async function NewTripPage() {
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Add a trip</h1>
         <p className="form-intro">
           Save a journey you shared. Mark it significant to place a planet in your universe.

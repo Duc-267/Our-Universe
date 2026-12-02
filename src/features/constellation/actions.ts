@@ -21,7 +21,7 @@ export async function createConstellation(formData: FormData): Promise<Constella
   const memoryIds = memoryIdsFromForm(formData);
 
   if (!name || name.length > 80) {
-    return { error: "Give this constellation a name of up to 80 characters.", constellationId: null };
+    return { error: "Give this album a name of up to 80 characters.", constellationId: null };
   }
   if (note.length > 500) {
     return { error: "Keep the note to 500 characters.", constellationId: null };
@@ -41,7 +41,7 @@ export async function createConstellation(formData: FormData): Promise<Constella
   });
   if (error || typeof data !== "string") {
     console.error("create_constellation failed:", error?.message ?? "unexpected rpc result");
-    return { error: "Could not save this constellation.", constellationId: null };
+    return { error: "Could not save this album.", constellationId: null };
   }
 
   revalidatePath("/universe");
@@ -56,7 +56,7 @@ export async function updateConstellation(
   const note = field(formData, "note");
   const memoryIds = memoryIdsFromForm(formData);
 
-  if (!name || name.length > 80) return { error: "Give this constellation a name of up to 80 characters." };
+  if (!name || name.length > 80) return { error: "Give this album a name of up to 80 characters." };
   if (note.length > 500) return { error: "Keep the note to 500 characters." };
   if (memoryIds.length < 2) return { error: "Keep at least two memories linked." };
 
@@ -70,7 +70,7 @@ export async function updateConstellation(
     p_note: note || null,
     p_memory_ids: memoryIds,
   });
-  if (error) return { error: "Could not update this constellation." };
+  if (error) return { error: "Could not update this album." };
   revalidatePath("/universe");
   return { error: null };
 }
@@ -80,7 +80,7 @@ export async function deleteConstellation(constellationId: string): Promise<{ er
   const coupleId = await currentCoupleId(supabase, userId);
   if (!coupleId) redirect("/couple/new");
   const { error } = await supabase.rpc("delete_constellation", { p_constellation_id: constellationId });
-  if (error) return { error: "Could not delete this constellation." };
+  if (error) return { error: "Could not delete this album." };
   revalidatePath("/universe");
   return { error: null };
 }

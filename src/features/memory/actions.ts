@@ -58,7 +58,7 @@ function parseMemory(formData: FormData): { values?: ParsedMemory; error?: strin
     return { error: "Importance must be between 1 and 10." };
   }
   if (icon && !isMemoryIcon(icon)) {
-    return { error: "Choose one of the star icons." };
+    return { error: "Choose one of the icons." };
   }
   return {
     values: {

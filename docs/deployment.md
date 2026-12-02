@@ -2,7 +2,7 @@
 
 ## Development project
 
-- Project: Our Universe, in Duc-267's Org (Free plan)
+- Project: Our Universe, in Duc-267's Org (Free plan). The app is now branded "Our Little Home" (2026-12-02); the Supabase, Vercel, and GitHub project names, the `/universe` route, and the `universe-media` bucket keep the old name.
 - Project ref: `etfqfpgnkpymmivftsig`
 - Region: Southeast Asia (Singapore)
 - Public project URL: `https://etfqfpgnkpymmivftsig.supabase.co`
@@ -69,3 +69,9 @@ supabase db push
 `supabase/migrations/20261015250000_phase3_future_dreams.sql` adds future dreams and distant objects that become memories when completed. Apply it with `supabase db push` before saving dreams.
 
 Verified on 2026-10-12: after applying the migration, the Data API already serves all three tables — `GET /rest/v1/<table>` with the publishable key returns the 42501 privilege error for the anon role (table found, denied by design), not the PGRST205 "Could not find the table" error that missing or unexposed tables return. No dashboard exposure step is required; `/universe` reads these tables with the authenticated role.
+
+`supabase/migrations/20261018120000_phase4_ai_archivist.sql` adds `archive_summaries` and the private functions that fill it. It was applied to this project from the `phase-4-ai-archivist` branch (PR #22). That PR was closed without merging on 2026-12-02, but the file is kept here so the local migration list matches the remote history; `supabase db push` refuses to run when a remote migration is missing locally. The table stays in the database and the app does not read it.
+
+`supabase/migrations/20261202100000_phase5_animal_companions.sql` adds `profiles.animal` and widens the check-in mood list from eight to thirteen. It only adds a nullable column and relaxes a constraint, so the previously deployed app keeps working before and after it is applied. Apply it with `supabase db push` before the animal picker or the new moods are used.
+
+`supabase/migrations/20261202110000_phase5_care_boxes.sql` adds `daily_checkins.space_until`, the `checkin_cares` table with its row security and functions, replaces `save_checkin` with a three-argument version (`p_space_until` defaults to null, so existing two-argument calls still work), and extends the media path policies for `<couple>/care/<check-in>/`. Apply it with `supabase db push` (or the SQL Editor, then `supabase migration repair 20261202110000 --status applied`) before using the care boxes or the "need space" end time. Without it, saving a check-in that passes the new argument fails.

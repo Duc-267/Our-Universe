@@ -162,7 +162,7 @@ export function SameMomentPanel({
                   <span>{formatWhen(moment.createdAt)}</span>
                   <span>
                     {moment.status === "complete"
-                      ? "Twin stars"
+                      ? "Shared moment"
                       : "Incomplete"}
                     {moment.blind ? " · blind" : ""}
                   </span>
@@ -189,7 +189,7 @@ export function SameMomentDialog({
       <article className="memory-dialog-body">
         <div className="memory-dialog-head">
           <h2 id="same-moment-dialog-title">
-            {moment.status === "complete" ? "Twin stars" : moment.status === "open" ? "Same Moment" : "Incomplete moment"}
+            {moment.status === "complete" ? "Shared moment" : moment.status === "open" ? "Same Moment" : "Incomplete moment"}
           </h2>
           <button type="button" className="text-button" onClick={onClose}>Close</button>
         </div>

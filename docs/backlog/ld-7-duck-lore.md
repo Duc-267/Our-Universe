@@ -32,7 +32,7 @@ Chú vịt có đồ vật và thói quen gắn với lịch sử của hai ngư
 
 **Tiêu chí chấp nhận**
 
-1. Danh mục luật ban đầu (đề xuất): nhiều kỷ niệm danh mục “date” → vịt hay cầm một bông hồng; có từ ba hành tinh trở lên → vịt hay xem bản đồ; có từ năm Same Moment trở lên → vịt hay chụp ảnh bầu trời; có lá thư kỷ vật → vịt hay đọc thư trên giường.
+1. Danh mục luật ban đầu (đề xuất): nhiều kỷ niệm danh mục “date” → vịt hay cầm một bông hồng; có từ ba chuyến đi ghim trở lên → vịt hay xem bản đồ; có từ năm Same Moment trở lên → vịt hay chụp ảnh bầu trời; có lá thư kỷ vật → vịt hay đọc thư trên giường.
 2. Thói quen là thêm lựa chọn cho LD-1.1, không thay hoạt động cơ bản.
 3. Mỗi thói quen có lý do hiển thị được, ví dụ “Vịt hay cầm hoa hồng vì hai bạn có 12 kỷ niệm hẹn hò.”
 4. Thói quen chỉ thêm vào, không bao giờ mất đi vì ít hoạt động (G1).
@@ -45,14 +45,14 @@ Chú vịt có đồ vật và thói quen gắn với lịch sử của hai ngư
 ## LD-7.3 Sổ tay của vịt
 
 - Ưu tiên: P2 · Kích thước: M · Release 3
-- Phụ thuộc: LD-7.1, PR #22 · Câu hỏi: Q8
+- Phụ thuộc: LD-7.1, nhánh `phase-4-ai-archivist` (PR #22 đã đóng không merge) · Câu hỏi: Q8
 
 **User story.** Là một cặp đôi, chúng tôi muốn một cuốn sổ tay nơi vịt ghi lại kỷ vật, thói quen và câu chuyện của chúng tôi, để có một chỗ đọc lại lịch sử chung bằng giọng kể dễ thương.
 
 **Tiêu chí chấp nhận**
 
 1. Sổ tay nằm trên bàn trong Duck Home; mở ra là các trang.
-2. Trang đầu là đoạn tóm tắt archive của Epic 4.1 (PR #22), viết lại theo giọng của vịt nhưng giữ đúng số liệu và quy tắc không đánh giá, không khuyên.
+2. Trang đầu là đoạn tóm tắt archive của Epic 4.1 (mã nguồn ở nhánh `phase-4-ai-archivist`, cần dựng lại), viết lại theo giọng của vịt nhưng giữ đúng số liệu và quy tắc không đánh giá, không khuyên.
 3. Các trang tiếp: danh sách kỷ vật kèm câu chuyện, danh sách thói quen kèm lý do (LD-7.2), giai đoạn lớn của vịt và ngày lên giai đoạn.
 4. Couple chưa có dữ liệu thấy một trang trống với câu cố định, giống câu rỗng của archive.
 

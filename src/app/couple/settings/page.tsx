@@ -1,7 +1,9 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AnimalPicker } from "@/components/animal-picker";
 import { AppHeader } from "@/components/app-header";
+import { ANIMAL_LABELS, resolveAnimal } from "@/features/pets/animals";
 import { updateCouple } from "@/features/couple/actions";
 import { currentCoupleId, requireUser } from "@/lib/auth";
 
@@ -18,24 +20,29 @@ export default async function SettingsPage({
     supabase.from("couples").select("name, relationship_start_date").eq("id", coupleId).single(),
     supabase.from("couple_settings").select("timezone, next_meeting_date").eq("couple_id", coupleId).single(),
     supabase.from("profiles").select("display_name").eq("id", userId).single(),
-    supabase.from("couple_members").select("user_id").eq("couple_id", coupleId),
+    supabase.from("couple_members").select("user_id, member_role").eq("couple_id", coupleId),
   ]);
   if (couple.error || settings.error || profile.error || members.error) {
     throw new Error("Could not load couple settings.");
   }
   const memberIds = members.data.map((member) => member.user_id);
   const memberProfiles = await supabase.from("profiles")
-    .select("id, display_name, avatar_url").in("id", memberIds);
+    .select("id, display_name, avatar_url, animal").in("id", memberIds);
   if (memberProfiles.error) throw new Error("Could not load members.");
+  const animalOf = (id: string) =>
+    resolveAnimal(
+      memberProfiles.data.find((row) => row.id === id)?.animal,
+      members.data.find((row) => row.user_id === id)?.member_role,
+    );
   const { error, saved } = await searchParams;
 
   return (
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content settings-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Our space</h1>
-        <p className="form-intro">The details that make this universe yours.</p>
+        <p className="form-intro">The details that make this home yours.</p>
         {error && <p className="form-error" role="alert">Could not save these changes. Check the values and try again.</p>}
         {saved && <p className="form-success" role="status">Changes saved.</p>}
         <form action={updateCouple} className="form-stack">
@@ -52,8 +59,9 @@ export default async function SettingsPage({
           <input id="next_meeting_date" name="next_meeting_date" type="date" defaultValue={settings.data.next_meeting_date ?? ""} />
           <button className="primary-button" type="submit">Save changes</button>
         </form>
+        <AnimalPicker initial={animalOf(userId)} />
         <section className="members-section" aria-labelledby="members-heading">
-          <h2 id="members-heading">People in this universe</h2>
+          <h2 id="members-heading">People in this home</h2>
           <p className="member-note">{members.data.length} of 2 members have joined.</p>
           <ul className="member-list">
             {memberProfiles.data.map((member, index) => (
@@ -76,6 +84,7 @@ export default async function SettingsPage({
                     {(member.display_name || "?").slice(0, 1).toUpperCase()}
                   </span>
                   <span>{member.display_name || (member.id === userId ? "You" : "Your partner")}</span>
+                  <span className="member-animal">{ANIMAL_LABELS[animalOf(member.id)]}</span>
                   {member.id === userId && <span className="member-self">You</span>}
                 </li>
               </Fragment>

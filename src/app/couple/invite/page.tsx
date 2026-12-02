@@ -19,10 +19,10 @@ export default async function InvitePartnerPage() {
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Invite your partner</h1>
         {(members.data?.length ?? 0) >= 2 ? (
-          <p>Your shared universe already has two members.</p>
+          <p>Your home already has two members.</p>
         ) : (
           <>
             <p className="form-intro">Create a private link and share it with the person you want to join.</p>

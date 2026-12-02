@@ -1,8 +1,8 @@
-# Our Universe
+# Our Little Home
 
-This repository contains the Our Universe product specification, a requirement-first development harness, and the application in `src/app`. Phases 0–3 of `SPEC.md` are delivered; each shipped feature has its requirement in `docs/requirements/`. Database and live authentication checks still require a configured Supabase project.
+This repository contains the product specification, a requirement-first development harness, and the application in `src/app`. The app was called Our Universe and had a space theme; since 2026-12-02 it is **Our Little Home**, a simple daytime house with a garden, pond, mailbox, and plans board. The repository, the `/universe` route, and the database keep the old names. Phases 0–3 of `SPEC.md` are delivered; each shipped feature has its requirement in `docs/requirements/`. Database and live authentication checks still require a configured Supabase project.
 
-The product is moving toward **Our Universe: The Little Duck**, a cozy two-player world around a shared duck. Start with [`docs/product/little-duck-prd.md`](docs/product/little-duck-prd.md) for the direction and [`docs/backlog/README.md`](docs/backlog/README.md) for the stories and release order.
+The product is moving toward **The Little Duck**, a cozy two-player world around a shared duck. Start with [`docs/product/little-duck-prd.md`](docs/product/little-duck-prd.md) for the direction and [`docs/backlog/README.md`](docs/backlog/README.md) for the stories and release order.
 
 ## Application scaffold
 
@@ -58,7 +58,8 @@ The harness focuses on:
 ├── scripts/
 │   ├── install-hooks.sh
 │   └── run-skills.sh
-├── src/app/                # Next.js scaffold
+├── src/app/                # Next.js routes
+├── src/components/         # home scene, duck, zone dock and drawers, panels
 ├── package.json
 ├── .githooks/
 │   ├── pre-commit

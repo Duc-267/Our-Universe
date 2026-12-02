@@ -28,11 +28,11 @@ export function ConstellationForm({ memories }: { memories: MemoryOption[] }) {
       <label htmlFor="note">
         Note <span className="optional">(optional)</span>
       </label>
-      <textarea id="note" name="note" maxLength={500} rows={3} placeholder="What ties these stars together" />
+      <textarea id="note" name="note" maxLength={500} rows={3} placeholder="What these memories have in common" />
 
       <fieldset className="trip-memory-picker">
-        <legend>Member stars</legend>
-        <p className="field-help">Choose at least two memories to connect.</p>
+        <legend>Memories in this album</legend>
+        <p className="field-help">Choose at least two memories.</p>
         {memories.length === 0 ? (
           <p className="field-help">Add memories first, then come back to group them.</p>
         ) : (
@@ -50,7 +50,7 @@ export function ConstellationForm({ memories }: { memories: MemoryOption[] }) {
 
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="primary-button" type="submit" disabled={pending || memories.length < 2}>
-        {pending ? "Saving…" : "Save constellation"}
+        {pending ? "Saving…" : "Save album"}
       </button>
     </form>
   );

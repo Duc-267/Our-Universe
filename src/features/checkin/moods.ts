@@ -7,6 +7,11 @@ export const CHECKIN_MOODS = [
   "excited",
   "need_space",
   "miss_you",
+  "angry",
+  "sulky",
+  "playful",
+  "cozy",
+  "thankful",
 ] as const;
 
 export type CheckinMood = (typeof CHECKIN_MOODS)[number];
@@ -20,6 +25,11 @@ const LABELS: Record<CheckinMood, string> = {
   excited: "Excited",
   need_space: "Need space",
   miss_you: "Miss you",
+  angry: "Angry",
+  sulky: "Sulky",
+  playful: "Playful",
+  cozy: "Cozy",
+  thankful: "Thankful",
 };
 
 const EMOJI: Record<CheckinMood, string> = {
@@ -31,6 +41,11 @@ const EMOJI: Record<CheckinMood, string> = {
   excited: "🤩",
   need_space: "🫧",
   miss_you: "🥺",
+  angry: "😠",
+  sulky: "😒",
+  playful: "😜",
+  cozy: "🧣",
+  thankful: "🌼",
 };
 
 export function moodEmoji(mood: string): string {

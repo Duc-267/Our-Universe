@@ -120,7 +120,7 @@ export function QuestPanel({
     <section className="quest-panel" aria-labelledby="quest-heading">
       <div className="quest-card">
         <h2 id="quest-heading">Quests</h2>
-        <p className="quest-copy">A shared prompt, two responses, one cosmic reward.</p>
+        <p className="quest-copy">A shared prompt, two responses, one little keepsake.</p>
         {!open ? (
           <div className="quest-start">
             <label htmlFor="quest-template">Choose a quest</label>

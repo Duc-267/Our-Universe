@@ -88,7 +88,7 @@ Tái dùng mẫu của secret capsule: dòng thư công khai trong couple (ngư�
 **Tiêu chí chấp nhận**
 
 1. Trên thư đã mở, người nhận hoặc người gửi bấm “Giữ làm kỷ vật”. Mỗi thư có một trạng thái kỷ vật chung cho cả hai.
-2. Thư kỷ vật thành một đèn lồng giấy nhỏ trên bầu trời gần hồ, ở vị trí xác định từ id thư và không đổi giữa các phiên.
+2. Thư kỷ vật thành một đèn lồng giấy nhỏ treo ở hiên nhà gần hồ, ở vị trí xác định từ id thư và không đổi giữa các phiên.
 3. Chạm đèn lồng mở lại lá thư.
 4. Bỏ giữ thì đèn lồng biến mất; thư vẫn còn trong danh sách.
 5. Thư chưa mở hoặc chưa giao không giữ được.

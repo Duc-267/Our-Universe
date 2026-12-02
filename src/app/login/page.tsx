@@ -23,7 +23,7 @@ export default async function LoginPage({
     <AuthShell>
       <div className="form-wrap">
         <h1>Welcome back</h1>
-        <p className="form-intro">Return to your shared universe.</p>
+        <p className="form-intro">Come back to your little home.</p>
         {error && <p className="form-error" role="alert">{messages[error] ?? "Sign-in failed."}</p>}
         <form action={signIn} className="form-stack">
           <input type="hidden" name="next" value={nextPath} />

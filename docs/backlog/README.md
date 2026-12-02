@@ -2,6 +2,8 @@
 
 Story cho hướng sản phẩm mới trong [`../product/little-duck-prd.md`](../product/little-duck-prd.md). Mỗi epic nằm trong một file.
 
+**Chủ đề (2026-12-02):** sản phẩm là “Our Little Home”, một ngôi nhà nhỏ có vườn, hồ và hộp thư ban ngày; không còn chủ đề vũ trụ. Trong story, các từ dữ liệu cũ (`STAR`, `PLANET`, `MOON`, chòm sao) chỉ tên bên dưới; trên giao diện đó là hoa, chuyến đi ghim, ngày kỷ niệm năm và album. Mỗi story phải dùng từ mới khi viết vào `docs/requirements/`.
+
 ## Cách dùng backlog này
 
 Backlog không nằm trong `docs/requirements/` vì gate `pre-push` / `pr-check` từ chối mọi file ở đó còn ô DoD chưa tick. Quy trình:
@@ -23,7 +25,7 @@ Backlog không nằm trong `docs/requirements/` vì gate `pre-push` / `pr-check`
 
 - Guardrail G1–G8 đạt cho phần story chạm tới.
 - Migration có RLS và test trong `scripts/test-db-pglite.mjs` lẫn `scripts/test-db.sh` khi có thay đổi database.
-- Có đường thay thế bằng bàn phím hoặc danh sách cho thao tác trong canvas; tôn trọng reduced motion.
+- Có đường thay thế bằng bàn phím hoặc danh sách cho thao tác trong cảnh; tôn trọng reduced motion.
 - Kiểm trên khung 390 px (điện thoại) và desktop.
 - `docs/architecture.md` cập nhật khi có quyết định mới; CI xanh trên PR vào `main`.
 
@@ -35,10 +37,10 @@ S ≈ 1–2 ngày, M ≈ 3–5 ngày, L ≈ 1–2 tuần, XL nên tách nhỏ tr
 
 | ID | Story | Ưu tiên | Kích thước | Release | Phụ thuộc | Câu hỏi | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| LD-0.1 | Thế giới nhiều vùng | P0 | L | 1 | — | — | Ready |
+| LD-0.1 | Thế giới nhiều vùng | P0 | L | 1 | — | — | Done ([PR #24](https://github.com/Duc-267/Our-Universe/pull/24), theo chủ đề nhà) |
 | LD-0.2 | Múi giờ của từng người | P0 | M | 1 | — | — | Ready |
 | LD-0.3 | Sáng, chiều, tối theo giờ người xem | P0 | M | 1 | LD-0.2 | Q9 | Chờ PO |
-| LD-0.4 | Gom thanh bên thành điểm vào theo vùng | P0 | M | 1 | LD-0.1 | — | Ready |
+| LD-0.4 | Gom thanh bên thành điểm vào theo vùng | P0 | M | 1 | LD-0.1 | — | Done ([PR #24](https://github.com/Duc-267/Our-Universe/pull/24)) |
 | LD-1.1 | Hoạt động nhỏ của vịt | P0 | L | 1 | LD-0.1, LD-0.3 | — | Ready sau LD-0.3 |
 | LD-1.2 | Chọn mood ngay trong cảnh, biểu cảm rõ hơn | P0 | M | 1 | — | — | Ready |
 | LD-1.3 | Vuốt ve, ôm, tặng tim cho vịt | P0 | M | 1 | — | — | Ready |
@@ -51,7 +53,7 @@ S ≈ 1–2 ngày, M ≈ 3–5 ngày, L ≈ 1–2 tuần, XL nên tách nhỏ tr
 | LD-2.4 | Lưu thư thành kỷ vật | P0 | S | 1 | LD-2.3 | — | Ready |
 | LD-2.5 | Thư kèm ảnh | P1 | M | 2 | LD-2.1 | — | Backlog |
 | LD-2.6 | Voice note | P1 | L | 2 | LD-2.1 | — | Backlog |
-| LD-3.1 | Kỷ niệm mọc thành cây trong vườn | P0 | L | 1 | LD-0.1 | Q1 | Chờ PO |
+| LD-3.1 | Kỷ niệm mọc thành cây trong vườn | P0 | L | 1 | LD-0.1 | Q1 (đã quyết: B) | Ready; một phần đã có (hoa trong PR #24) |
 | LD-3.2 | Vườn mở rộng theo số cây | P0 | M | 1 | LD-3.1 | — | Ready sau LD-3.1 |
 | LD-3.3 | Promise Stars | P1 | M | 2 | — | — | Backlog |
 | LD-4.1 | Để lại dấu chạm | P0 | M | 1 | LD-0.1 | Q7 | Chờ PO |
@@ -61,16 +63,16 @@ S ≈ 1–2 ngày, M ≈ 3–5 ngày, L ≈ 1–2 tuần, XL nên tách nhỏ tr
 | LD-5.3 | Sắp xếp phòng | P1 | M | 2 | LD-5.2 | — | Backlog |
 | LD-5.4 | Khung ảnh và kệ thư | P1 | M | 2 | LD-5.1, LD-2.4 | — | Backlog |
 | LD-5.5 | Đưa đồ vật cho vịt | P1 | S | 2 | LD-5.2, LD-1.3 | — | Backlog |
-| LD-6.1 | Vịt bay tới hành tinh, mặt trăng, chòm sao | P1 | L | 2 | LD-0.1 | — | Backlog |
+| LD-6.1 | Vịt đi thăm chuyến đi, ngày kỷ niệm năm, album | P1 | L | 2 | LD-0.1 | — | Backlog |
 | LD-6.2 | Chương theo năm | P1 | M | 2 | LD-6.1 | — | Backlog |
 | LD-7.1 | Kỷ vật từ chuyến đi và kỷ niệm | P2 | M | 3 | LD-5.1 | — | Backlog |
 | LD-7.2 | Thói quen của vịt gắn với lịch sử | P2 | M | 3 | LD-1.1 | — | Backlog |
-| LD-7.3 | Sổ tay của vịt | P2 | M | 3 | LD-7.1, PR #22 | Q8 | Backlog |
+| LD-7.3 | Sổ tay của vịt | P2 | M | 3 | LD-7.1, nhánh `phase-4-ai-archivist` (PR #22 đã đóng) | Q8 | Backlog |
 | LD-8.1 | Presence: biết người kia đang mở app | P1 | S | 2 | — | — | Backlog |
 | LD-8.2 | PWA và web push | P1 | L | 2 | LD-2.2 | — | Backlog |
 | LD-8.3 | Giao diện vi / ko / en | P1 | L | 2 | — | Q6 | Backlog |
 
-Mục Later (chưa tách story): Monthly Cosmic Journal thành “thư tháng” vịt bỏ vào hộp thư (Epic 4.2), gợi ý tên chòm sao (4.3), Couple Wrapped (4.4), so sánh thế giới đầu năm và cuối năm (4.5), dòng thời gian (4.6), và các ánh xạ chưa làm trong SPEC §6 (crater, binary star, pulsar).
+Mục Later (chưa tách story): Monthly Journal thành “thư tháng” vịt bỏ vào hộp thư (Epic 4.2), gợi ý tên album (4.3), Couple Wrapped (4.4), so sánh khu vườn đầu năm và cuối năm (4.5), dòng thời gian (4.6). Các ánh xạ vũ trụ chưa làm trong SPEC §6 (crater, binary star, pulsar) bị bỏ cùng chủ đề cũ.
 
 ## File theo epic
 

@@ -23,17 +23,13 @@ import { deleteMemory, type DeleteMemoryState } from "@/features/memory/actions"
 import { memoryIcon } from "@/features/memory/icons";
 import { categoryColor, STICKER_INK } from "@/features/memory/palette";
 import { createClient } from "@/lib/supabase/client";
-import {
-  UniverseScene,
-  type SceneCapsule,
-  type SceneConstellation,
-  type SceneMoon,
-  type ScenePlanet,
-  type SceneDream,
-  type SceneReward,
-  type SceneStar,
-  type SceneTwin,
-} from "./universe-scene";
+import type { Animal } from "@/features/pets/animals";
+import type { CareRow, PartnerCheckin } from "@/features/care/types";
+import { AnimalPicker } from "./animal-picker";
+import { CareBox } from "./care-box";
+import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
+import type { PetCheer } from "./pet";
+import { WorldDock, ZoneDrawer, type WorldZone } from "./world-zones";
 
 export type UniverseMemory = {
   id: string;
@@ -110,6 +106,16 @@ type Props = {
   today: string;
   checkins: CheckinRow[];
   sky: CoupleSky;
+  myName: string;
+  myAnimal: Animal;
+  partner: { name: string; animal: Animal } | null;
+  /** Care messages the viewer may read, and the partner's check-in that may invite an answer. */
+  cares: CareRow[];
+  partnerCheckin: PartnerCheckin | null;
+  /** When the viewer's own "need space" window ends, so a waiting message can appear then. */
+  mySpaceUntil: string | null;
+  /** Opens a zone drawer on load. Only the public preview page uses it. */
+  initialZone?: WorldZone | null;
 };
 
 const initialDeleteState: DeleteMemoryState = { ok: false, error: null };
@@ -139,13 +145,13 @@ function StarSticker({ id, category, bright }: { id: string; category: string; b
   );
 }
 
-function TwinStarIcon() {
+function HouseIcon() {
   return (
-    <svg viewBox="0 0 96 48" fill="none" aria-hidden="true" className="universe-twin">
-      <circle cx="36" cy="26" r="15" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="60" cy="26" r="15" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="48" cy="11.5" r="2.4" fill="currentColor" />
-      <circle cx="48" cy="40.5" r="2.4" fill="currentColor" />
+    <svg viewBox="0 0 48 40" aria-hidden="true" className="universe-twin">
+      <path d="M10 18h28v19H10z" fill="#fffaf0" />
+      <path d="M5 20 24 5l19 15" fill="#f59c7c" />
+      <path d="M20 37V27h8v10" fill="#d9a36f" />
+      <path d="M24 31.5c-2-1.6-3.4-2.8-3.4-4.2 0-1 .8-1.8 1.8-1.8.7 0 1.3.4 1.6.9.3-.5.9-.9 1.6-.9 1 0 1.8.8 1.8 1.8 0 1.4-1.4 2.6-3.4 4.2z" fill="#ff6d97" stroke="none" />
     </svg>
   );
 }
@@ -206,6 +212,13 @@ export function UniverseView({
   today,
   checkins,
   sky,
+  myName,
+  myAnimal,
+  partner,
+  cares,
+  partnerCheckin,
+  mySpaceUntil,
+  initialZone,
 }: Props) {
   const router = useRouter();
   const initialSelection: Selection = initialSelectedId
@@ -228,9 +241,29 @@ export function UniverseView({
   const [selected, setSelected] = useState<Selection>(initialSelection);
   const [seenSelection, setSeenSelection] = useState(initialSelection?.id ?? null);
   const [bornId, setBornId] = useState<string | null>(initialSelection?.id ?? null);
-  const [cheer, setCheer] = useState<"star" | "checkin" | null>(initialSelectedId ? "star" : null);
+  const [cheer, setCheer] = useState<PetCheer | null>(initialSelectedId ? "memory" : null);
+  const [chosenAnimal, setChosenAnimal] = useState<Animal | null>(null);
+  const myCurrentAnimal = chosenAnimal ?? myAnimal;
   const knownIds = useRef<Set<string> | null>(null);
   const seenCheckins = useRef<string | null>(null);
+  const [zone, setZone] = useState<WorldZone | null>(initialZone ?? null);
+  const zoneTrigger = useRef<HTMLElement | null>(null);
+
+  const toggleZone = (next: WorldZone) => {
+    if (zone === next) {
+      closeZone();
+      return;
+    }
+    if (document.activeElement instanceof HTMLElement) zoneTrigger.current = document.activeElement;
+    setZone(next);
+  };
+
+  const closeZone = () => {
+    setZone(null);
+    const trigger = zoneTrigger.current;
+    zoneTrigger.current = null;
+    if (trigger?.isConnected) window.requestAnimationFrame(() => trigger.focus());
+  };
 
   const selectionKey = initialSelection?.id ?? null;
   // A new ?star= or ?capsule= target opens its dialog without waiting for an effect.
@@ -252,7 +285,7 @@ export function UniverseView({
       const fresh = ids.find((id) => !knownIds.current?.has(id));
       if (fresh) {
         setBornId(fresh);
-        setCheer("star");
+        setCheer("memory");
       }
     }
     knownIds.current = new Set(ids);
@@ -363,11 +396,26 @@ export function UniverseView({
         { event: "*", schema: "public", table: "future_dreams", filter: `couple_id=eq.${coupleId}` },
         () => router.refresh(),
       )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "checkin_cares", filter: `couple_id=eq.${coupleId}` },
+        () => router.refresh(),
+      )
       .subscribe();
     return () => {
       void supabase.removeChannel(channel);
     };
   }, [coupleId, router]);
+
+  // A message left for the end of my space does not exist for me until then, and nothing announces
+  // it. When the window ends, load the page again so it can appear.
+  useEffect(() => {
+    if (!mySpaceUntil) return;
+    const wait = new Date(mySpaceUntil).getTime() - Date.now();
+    if (wait <= 0 || wait > 25 * 60 * 60 * 1000) return;
+    const timer = window.setTimeout(() => router.refresh(), wait + 1500);
+    return () => window.clearTimeout(timer);
+  }, [mySpaceUntil, router]);
 
   const selectedMemory = selected?.kind === "star"
     ? memories.find((memory) => memory.id === selected.id) ?? null
@@ -411,265 +459,258 @@ export function UniverseView({
     }
   };
 
-  const sceneStars: SceneStar[] = memories
-    .filter((memory) => memory.star !== null)
-    .map((memory) => ({
-      memoryId: memory.id,
-      title: memory.title,
-      positionX: memory.star!.positionX,
-      positionY: memory.star!.positionY,
-      positionZ: memory.star!.positionZ,
-      scale: memory.star!.scale,
-      brightness: memory.star!.brightness,
-      gravity: memory.star!.gravity,
-      rotation: memory.star!.rotation,
-      visualSeed: memory.star!.visualSeed,
-      bright: memory.star!.type === "BRIGHT_STAR",
-      category: memory.category,
-      icon: memory.icon,
-    }));
-  const sceneCapsules: SceneCapsule[] = capsules
-    .filter((capsule) => capsule.comet !== null)
-    .map((capsule) => ({
-      id: capsule.id,
-      title: capsuleLabel(capsule),
-      state: capsule.openedAt ? "open" : capsule.canOpen ? "ready" : "locked",
-      positionX: capsule.comet!.positionX,
-      positionY: capsule.comet!.positionY,
-      positionZ: capsule.comet!.positionZ,
-      scale: capsule.comet!.scale,
-      rotation: capsule.comet!.rotation,
-      visualSeed: capsule.comet!.visualSeed,
-    }));
-  const sceneTwins: SceneTwin[] = moments.flatMap((moment) =>
-    moment.twins.map((twin) => ({
-      momentId: moment.id,
-      title: moment.status === "complete" ? "Twin stars" : "Same Moment",
-      slot: twin.slot,
-      positionX: twin.positionX,
-      positionY: twin.positionY,
-      positionZ: twin.positionZ,
-      scale: twin.scale,
-      rotation: twin.rotation,
-      visualSeed: twin.visualSeed,
-    })),
-  );
-  const sceneMoons: SceneMoon[] = milestones
-    .filter((milestone) => milestone.kind === "anniversary" && milestone.moon)
-    .map((milestone) => ({
-      milestoneId: milestone.id,
-      title: milestone.title,
-      number: Number(milestone.key),
-      positionX: milestone.moon!.positionX,
-      positionY: milestone.moon!.positionY,
-      positionZ: milestone.moon!.positionZ,
-      scale: milestone.moon!.scale,
-      rotation: milestone.moon!.rotation,
-      visualSeed: milestone.moon!.visualSeed,
-    }));
-  const sceneRewards: SceneReward[] = quests
-    .filter((quest) => quest.reward)
-    .map((quest) => ({
-      questId: quest.id,
-      title: quest.title,
-      rewardKind: quest.rewardKind,
-      positionX: quest.reward!.positionX,
-      positionY: quest.reward!.positionY,
-      positionZ: quest.reward!.positionZ,
-      scale: quest.reward!.scale,
-      rotation: quest.reward!.rotation,
-      visualSeed: quest.reward!.visualSeed,
-    }));
-  const scenePlanets: ScenePlanet[] = trips
-    .filter((trip) => trip.planet)
-    .map((trip) => ({
-      tripId: trip.id,
-      title: trip.destination,
-      positionX: trip.planet!.positionX,
-      positionY: trip.planet!.positionY,
-      positionZ: trip.planet!.positionZ,
-      scale: trip.planet!.scale,
-      rotation: trip.planet!.rotation,
-      visualSeed: trip.planet!.visualSeed,
-    }));
-  const sceneDreams: SceneDream[] = dreams
-    .filter((dream) => dream.distant)
-    .map((dream) => ({
-      dreamId: dream.id,
-      title: dream.title,
-      positionX: dream.distant!.positionX,
-      positionY: dream.distant!.positionY,
-      positionZ: dream.distant!.positionZ,
-      scale: dream.distant!.scale,
-      rotation: dream.distant!.rotation,
-      visualSeed: dream.distant!.visualSeed,
-    }));
-  const sceneConstellations: SceneConstellation[] = constellations.map((row) => ({
-    id: row.id,
-    name: row.name,
-    memoryIds: row.memories.map((memory) => memory.id),
+  const flowers = memories.slice(0, GARDEN_CAPACITY).map((memory) => ({
+    memoryId: memory.id,
+    title: memory.title,
+    category: memory.category,
+    bright: memory.star?.type === "BRIGHT_STAR",
   }));
+  const boardNotes: BoardNote[] = [
+    ...trips.filter((trip) => trip.significant).map(() => "trip" as const),
+    ...dreams.filter((dream) => dream.status !== "completed").map(() => "dream" as const),
+    ...quests.filter((quest) => quest.status === "open").map(() => "quest" as const),
+  ];
+
+  const openMoment = moments.some((moment) => moment.status === "open");
+  const openQuest = quests.some((quest) => quest.status === "open");
+  const readyCapsules = capsules.filter((capsule) => capsule.canOpen && !capsule.openedAt).length;
+  const dots: Partial<Record<WorldZone, string>> = {};
+  if (openMoment) dots.pond = "a Same Moment is open";
+  if (openQuest) dots.plans = "a quest is open";
+  if (readyCapsules > 0) dots.mailbox = readyCapsules === 1 ? "a capsule is ready" : `${readyCapsules} capsules are ready`;
+  const isEmpty = memories.length === 0 && capsules.length === 0;
+  const todaysCheckins = checkins.filter((row) => row.localDate === today);
+  const me = {
+    name: myName,
+    animal: myCurrentAnimal,
+    mood: todaysCheckins.find((row) => row.isMine)?.mood ?? null,
+  };
+  const them = partner
+    ? {
+        name: partner.name,
+        animal: partner.animal,
+        mood: todaysCheckins.find((row) => !row.isMine)?.mood ?? null,
+      }
+    : null;
 
   return (
-    <div className="universe-shell">
-      <h1 className="sr-only">Your universe</h1>
-      <div className="universe-layout">
-        <div className="universe-stage">
-          <UniverseScene
-            stars={sceneStars}
-            capsules={sceneCapsules}
-            twins={sceneTwins}
-            moons={sceneMoons}
-            rewards={sceneRewards}
-            planets={scenePlanets}
-            dreams={sceneDreams}
-            constellations={sceneConstellations}
-            selectedId={selected?.id ?? null}
-            onSelect={setSelected}
-            sky={sky}
-            skyEvent={skyEvent}
-            bornId={bornId}
-            cheer={cheer}
-          />
-          <div className="universe-toolbar">
-            <p className={`universe-age-chip${isAnniversary ? " is-anniversary" : ""}`}>
-              <HeartIcon />
-              {ageLine(age)}
-            </p>
-            <Link className="primary-button universe-add" href="/memory/new">
-              <span aria-hidden="true">✦</span> Add a memory
-            </Link>
-            <Link className="universe-seal" href="/capsule/new">Seal a capsule</Link>
-            <Link className="universe-seal" href="/trip/new">Add a trip</Link>
-            <Link className="universe-seal" href="/constellation/new">Group stars</Link>
+    <div className="universe-shell" data-zone={zone ?? "none"}>
+      <h1 className="sr-only">Our home</h1>
+      <div className="universe-stage">
+        <HomeScene
+          flowers={flowers}
+          extraMemories={Math.max(0, memories.length - flowers.length)}
+          boardNotes={boardNotes}
+          sky={sky}
+          me={me}
+          them={them}
+          celebration={skyEvent}
+          activeZone={zone}
+          selectedMemoryId={selected?.kind === "star" ? selected.id : null}
+          bornId={bornId}
+          cheer={cheer}
+          mailReady={readyCapsules > 0}
+          onZone={toggleZone}
+          onMemory={(id) => setSelected({ kind: "star", id })}
+        />
+      </div>
+
+      <div className="world-hud">
+        <button
+          type="button"
+          className={`universe-age-chip${isAnniversary ? " is-anniversary" : ""}`}
+          onClick={() => toggleZone("home")}
+        >
+          <HeartIcon />
+          {ageLine(age)}
+        </button>
+        {skyEvent && (
+          <p className="cosmic-event-banner">
+            {cosmicEventLabel(skyEvent)} at home today
+          </p>
+        )}
+      </div>
+
+      {isEmpty && !zone && (
+        <section className="universe-empty-overlay" aria-labelledby="universe-title">
+          <div className="universe-empty-card">
+            <HouseIcon />
+            <h2 id="universe-title">Your little home begins here.</h2>
+            {canInvite ? (
+              <Link className="primary-button universe-action" href="/couple/invite">Invite your partner</Link>
+            ) : (
+              <p className="universe-note">Plant a first memory and watch your garden start to bloom.</p>
+            )}
           </div>
-          {skyEvent && (
-            <p className="cosmic-event-banner">
-              {cosmicEventLabel(skyEvent)} in the sky today
-            </p>
+        </section>
+      )}
+
+      <CareBox coupleId={coupleId} partner={partnerCheckin} cares={cares} />
+
+      <div className="world-dock-wrap">
+        <WorldDock activeZone={zone} dots={dots} onZone={toggleZone} />
+      </div>
+
+      {zone && (
+        <ZoneDrawer zone={zone} onClose={closeZone}>
+          {zone === "pond" && (
+            <>
+              <CheckInPanel
+                coupleId={coupleId}
+                today={today}
+                checkins={checkins}
+                animals={{ me: myCurrentAnimal, them: partner?.animal ?? null }}
+              />
+              <SameMomentPanel
+                coupleId={coupleId}
+                userId={userId}
+                moments={moments}
+                selectedId={selected?.kind === "moment" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "moment", id } : null)}
+              />
+            </>
           )}
-          {memories.length === 0 && capsules.length === 0 && (
-            <section className="universe-empty-overlay" aria-labelledby="universe-title">
-              <div className="universe-empty-card">
-                <TwinStarIcon />
-                <h2 id="universe-title">Your universe begins here.</h2>
-                {canInvite ? (
-                  <Link className="primary-button universe-action" href="/couple/invite">Invite your partner</Link>
+          {zone === "garden" && (
+            <>
+              <Link className="primary-button zone-action" href="/memory/new">
+                <span aria-hidden="true">✿</span> Plant a memory
+              </Link>
+              <section className="zone-section" aria-labelledby="garden-memories-heading">
+                <div className="zone-section-head">
+                  <h3 id="garden-memories-heading">Our memories</h3>
+                  <span className="zone-count">{memories.length}</span>
+                </div>
+                {memories.length === 0 ? (
+                  <p className="zone-empty">Nothing planted yet. Your first memory grows the first flower.</p>
                 ) : (
-                  <p className="universe-note">A quiet place for the moments you will share.</p>
+                  <ul className="star-list">
+                    {memories.map((memory) => (
+                      <li key={memory.id}>
+                        <button
+                          type="button"
+                          className="star-option"
+                          aria-current={selected?.kind === "star" && memory.id === selected.id ? "true" : undefined}
+                          onClick={() => setSelected({ kind: "star", id: memory.id })}
+                        >
+                          <StarSticker
+                            id={memory.icon}
+                            category={memory.category}
+                            bright={memory.star?.type === "BRIGHT_STAR"}
+                          />
+                          <span className="star-option-text">
+                            <span className="star-option-title">{memory.title}</span>
+                            <span className="star-option-meta">
+                              {formatDate(memory.memoryDate)} · {categoryLabel(memory.category)}
+                              {memory.photos.length > 0 ? ` · ${memory.photos.length} ${memory.photos.length === 1 ? "photo" : "photos"}` : ""}
+                            </span>
+                          </span>
+                          {memory.photos[0]?.thumbUrl && (
+                            <img className="star-thumb" src={memory.photos[0].thumbUrl} alt="" />
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 )}
+              </section>
+              <ConstellationPanel
+                constellations={constellations}
+                selectedId={selected?.kind === "constellation" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "constellation", id } : null)}
+              />
+            </>
+          )}
+          {zone === "plans" && (
+            <>
+              <QuestPanel
+                coupleId={coupleId}
+                userId={userId}
+                quests={quests}
+                selectedId={selected?.kind === "quest" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "quest", id } : null)}
+              />
+              <TripPanel
+                trips={trips}
+                selectedId={selected?.kind === "trip" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "trip", id } : null)}
+              />
+              <DreamPanel
+                dreams={dreams}
+                selectedId={selected?.kind === "dream" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "dream", id } : null)}
+              />
+              <MilestonesPanel
+                milestones={milestones}
+                selectedId={selected?.kind === "moon" ? selected.id : null}
+                onSelect={(id) => setSelected(id ? { kind: "moon", id } : null)}
+              />
+              <CosmicEventsPanel events={cosmicEvents} />
+            </>
+          )}
+          {zone === "home" && (
+            <section className="home-card" aria-label="Our days">
+              <p className="home-days">
+                <span className="home-days-number">{age.daysTogether.toLocaleString("en-US")}</span>
+                <span className="home-days-label">{age.daysTogether === 1 ? "day together" : "days together"}</span>
+              </p>
+              <p className="home-next">
+                {!age.nextAnniversary
+                  ? "Your story is just starting."
+                  : age.nextAnniversary.daysAway === 0
+                    ? `Happy anniversary — ${age.nextAnniversary.number} ${age.nextAnniversary.number === 1 ? "year" : "years"} today.`
+                    : `Anniversary ${age.nextAnniversary.number} in ${age.nextAnniversary.daysAway} ${age.nextAnniversary.daysAway === 1 ? "day" : "days"}.`}
+              </p>
+              <AnimalPicker initial={myCurrentAnimal} onChange={setChosenAnimal} />
+              <div className="home-links">
+                {canInvite && (
+                  <Link className="primary-button zone-action" href="/couple/invite">Invite your partner</Link>
+                )}
+                <Link className="zone-link" href="/couple/settings">Couple settings</Link>
               </div>
             </section>
           )}
-        </div>
-        <div className="universe-side">
-          <CheckInPanel coupleId={coupleId} today={today} checkins={checkins} />
-          <SameMomentPanel
-            coupleId={coupleId}
-            userId={userId}
-            moments={moments}
-            selectedId={selected?.kind === "moment" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "moment", id } : null)}
-          />
-          <QuestPanel
-            coupleId={coupleId}
-            userId={userId}
-            quests={quests}
-            selectedId={selected?.kind === "quest" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "quest", id } : null)}
-          />
-          <TripPanel
-            trips={trips}
-            selectedId={selected?.kind === "trip" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "trip", id } : null)}
-          />
-          <DreamPanel
-            dreams={dreams}
-            selectedId={selected?.kind === "dream" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "dream", id } : null)}
-          />
-          <ConstellationPanel
-            constellations={constellations}
-            selectedId={selected?.kind === "constellation" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "constellation", id } : null)}
-          />
-          <MilestonesPanel
-            milestones={milestones}
-            selectedId={selected?.kind === "moon" ? selected.id : null}
-            onSelect={(id) => setSelected(id ? { kind: "moon", id } : null)}
-          />
-          <CosmicEventsPanel events={cosmicEvents} />
-        </div>
-      </div>
-      {memories.length > 0 && (
-        <section className="universe-list" aria-labelledby="universe-stars-heading">
-          <div className="universe-list-head">
-            <h2 id="universe-stars-heading">Our stars</h2>
-            <p className="universe-count">
-              {memories.length === 1 ? "1 memory" : `${memories.length} memories`} shining in your universe
-            </p>
-          </div>
-          <ul className="star-list">
-            {memories.map((memory) => (
-              <li key={memory.id}>
-                <button
-                  type="button"
-                  className="star-option"
-                  aria-current={selected?.kind === "star" && memory.id === selected.id ? "true" : undefined}
-                  onClick={() => setSelected({ kind: "star", id: memory.id })}
-                >
-                  <StarSticker
-                    id={memory.icon}
-                    category={memory.category}
-                    bright={memory.star?.type === "BRIGHT_STAR"}
-                  />
-                  <span className="star-option-text">
-                    <span className="star-option-title">{memory.title}</span>
-                    <span className="star-option-meta">
-                      {formatDate(memory.memoryDate)} · {categoryLabel(memory.category)}
-                      {memory.star && memory.star.gravity > 0 ? ` · gravity ${memory.star.gravity}` : ""}
-                      {memory.photos.length > 0 ? ` · ${memory.photos.length} ${memory.photos.length === 1 ? "photo" : "photos"}` : ""}
-                    </span>
-                  </span>
-                  {memory.photos[0]?.thumbUrl && (
-                    <img className="star-thumb" src={memory.photos[0].thumbUrl} alt="" />
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {zone === "mailbox" && (
+            <>
+              <Link className="primary-button zone-action" href="/capsule/new">
+                <span aria-hidden="true">✉</span> Seal a time capsule
+              </Link>
+              <section className="zone-section" aria-labelledby="mailbox-capsules-heading">
+                <div className="zone-section-head">
+                  <h3 id="mailbox-capsules-heading">Time capsules</h3>
+                  <span className="zone-count">{capsules.length}</span>
+                </div>
+                {capsules.length === 0 ? (
+                  <p className="zone-empty">No capsules yet. A sealed message waits here until its day.</p>
+                ) : (
+                  <ul className="star-list">
+                    {capsules.map((capsule) => (
+                      <li key={capsule.id}>
+                        <button
+                          type="button"
+                          className="star-option"
+                          aria-current={selected?.kind === "capsule" && capsule.id === selected.id ? "true" : undefined}
+                          onClick={() => setSelected({ kind: "capsule", id: capsule.id })}
+                        >
+                          <span className={`capsule-mark is-${capsule.openedAt ? "open" : capsule.canOpen ? "ready" : "locked"}`} aria-hidden="true" />
+                          <span className="star-option-text">
+                            <span className="star-option-title">{capsuleLabel(capsule)}</span>
+                            <span className="star-option-meta">
+                              {capsule.openedAt ? `Opened ${formatDate(capsule.openedAt.slice(0, 10))}` : `Unlocks ${formatDate(capsule.unlockDate)}`}
+                              {" · "}sealed by {capsule.creatorName}
+                            </span>
+                          </span>
+                          {capsule.image?.thumbUrl && <img className="star-thumb" src={capsule.image.thumbUrl} alt="" />}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </>
+          )}
+        </ZoneDrawer>
       )}
-      {capsules.length > 0 && (
-        <section className="universe-list" aria-labelledby="universe-capsules-heading">
-          <div className="universe-list-head">
-            <h2 id="universe-capsules-heading">Capsules</h2>
-            <p className="universe-count">Messages waiting in the distance</p>
-          </div>
-          <ul className="star-list">
-            {capsules.map((capsule) => (
-              <li key={capsule.id}>
-                <button
-                  type="button"
-                  className="star-option"
-                  aria-current={selected?.kind === "capsule" && capsule.id === selected.id ? "true" : undefined}
-                  onClick={() => setSelected({ kind: "capsule", id: capsule.id })}
-                >
-                  <span className={`capsule-mark is-${capsule.openedAt ? "open" : capsule.canOpen ? "ready" : "locked"}`} aria-hidden="true" />
-                  <span className="star-option-text">
-                    <span className="star-option-title">{capsuleLabel(capsule)}</span>
-                    <span className="star-option-meta">
-                      {capsule.openedAt ? `Opened ${formatDate(capsule.openedAt.slice(0, 10))}` : `Unlocks ${formatDate(capsule.unlockDate)}`}
-                      {" · "}sealed by {capsule.creatorName}
-                    </span>
-                  </span>
-                  {capsule.image?.thumbUrl && <img className="star-thumb" src={capsule.image.thumbUrl} alt="" />}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+
       {selectedMemory && <MemoryDialog memory={selectedMemory} onClose={closeDetail} />}
       {selectedCapsule && <CapsuleDialog capsule={selectedCapsule} onClose={closeDetail} />}
       {selectedMoment && <SameMomentDialog moment={selectedMoment} onClose={closeDetail} />}
@@ -717,7 +758,7 @@ function MoonDialog({
 }) {
   const copy =
     milestone.kind === "anniversary"
-      ? `A moon for year ${milestone.key} together. It stays in your sky.`
+      ? `Year ${milestone.key} together, kept here at home.`
       : `${milestone.key} days written into your shared history.`;
   return (
     <dialog className="memory-dialog" open onClose={onClose} onClick={(event) => {
@@ -815,10 +856,7 @@ function MemoryDialog({ memory, onClose }: { memory: UniverseMemory; onClose: ()
         <div className="memory-chip-row">
           <span className="memory-chip">{categoryLabel(memory.category)}</span>
           <span className="memory-chip">Importance {memory.importance}/10</span>
-          {memory.star && memory.star.gravity > 0 && (
-            <span className="memory-chip">Gravity {memory.star.gravity}</span>
-          )}
-          {memory.star?.type === "BRIGHT_STAR" && <span className="memory-chip is-bright">Bright star</span>}
+          {memory.star?.type === "BRIGHT_STAR" && <span className="memory-chip is-bright">Favorite</span>}
           <span className="memory-chip">{memoryIcon(memory.icon).label}</span>
         </div>
         {memory.description && <p className="memory-dialog-description">{memory.description}</p>}

@@ -43,7 +43,7 @@ export default async function EditMemoryPage({
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Edit memory</h1>
         <p className="form-intro">
           Adjust the story behind this star. Its place in the universe stays the same.

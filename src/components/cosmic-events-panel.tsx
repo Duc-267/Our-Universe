@@ -8,9 +8,9 @@ export type CosmicEventRow = {
 };
 
 const KIND_LABEL: Record<CosmicEventKind, string> = {
-  aurora: "Aurora",
-  meteor_shower: "Meteor shower",
-  planet_bloom: "Planet bloom",
+  aurora: "Lantern evening",
+  meteor_shower: "Confetti day",
+  planet_bloom: "Garden in bloom",
 };
 
 function formatDate(iso: string): string {
@@ -32,8 +32,8 @@ export function CosmicEventsPanel({ events }: { events: CosmicEventRow[] }) {
   return (
     <section className="cosmic-events-panel" aria-labelledby="cosmic-events-heading">
       <div className="cosmic-events-card">
-        <h2 id="cosmic-events-heading">Sky events</h2>
-        <p className="cosmic-events-copy">Each milestone lights the sky once, on the day it arrives.</p>
+        <h2 id="cosmic-events-heading">Celebrations</h2>
+        <p className="cosmic-events-copy">Each milestone gets one small celebration, on the day it arrives.</p>
         <ul className="cosmic-events-list">
           {events.map((event) => (
             <li key={event.id} className="cosmic-events-item">

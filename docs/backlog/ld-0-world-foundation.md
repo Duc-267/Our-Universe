@@ -1,6 +1,6 @@
 # LD-0 Nền tảng thế giới
 
-Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một thế giới nhỏ có nhiều vùng, có giờ giấc theo từng người. Các epic khác dựa trên epic này.
+Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một ngôi nhà nhỏ có nhiều vùng, có giờ giấc theo từng người. Các epic khác dựa trên epic này. LD-0.1 và LD-0.4 đã xong ở [PR #24](https://github.com/Duc-267/Our-Universe/pull/24) theo chủ đề nhà (không còn vũ trụ, 2026-12-02); phần “Đã làm” dưới mỗi story ghi lại bản thực tế.
 
 ---
 
@@ -9,7 +9,7 @@ Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một 
 - Ưu tiên: P0 · Kích thước: L · Release 1
 - Phụ thuộc: không
 
-**User story.** Là một người trong cặp, tôi muốn mở app và thấy một thế giới nhỏ có bầu trời, hồ, vườn, ngôi nhà và hộp thư, để cảm giác mình đang trở về một nơi chốn chứ không phải mở một bảng điều khiển.
+**User story.** Là một người trong cặp, tôi muốn mở app và thấy một thế giới nhỏ có hồ, vườn, ngôi nhà, hộp thư và bảng kế hoạch, để cảm giác mình đang trở về một nơi chốn chứ không phải mở một bảng điều khiển.
 
 **Tiêu chí chấp nhận**
 
@@ -25,6 +25,8 @@ Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một 
 **Ghi chú kỹ thuật.** Giữ canvas projector cho bầu trời (decision 2026-10-12, 2026-10-13). Mặt đất có thể là SVG hoặc một canvas thứ ba bên dưới vịt; giữ quy tắc “hai canvas quanh vịt” để vật thể đi trước và sau vịt. Không cần bảng mới.
 
 **Ngoài phạm vi.** Bên trong nhà (LD-5.1), cây trong vườn (LD-3.1), thư (LD-2.x).
+
+**Đã làm (PR #24).** Bản thực tế khác các tiêu chí ở trên: không còn bầu trời xoay/zoom và không còn canvas. Cảnh là một sân nhà SVG phẳng một khung nhìn (ngôi nhà, bảng kế hoạch, hộp thư, luống hoa, hồ có vịt) trên nền trời CSS có mặt trời, mây và đồi. Không có vuốt ngang trên điện thoại vì cả sân vừa một khung nhìn. Vùng Plans thay Bầu trời. Vùng nhà mở số ngày bên nhau và cài đặt. Câu rỗng là “Your little home begins here.” Reduced motion tắt mây, khói, gợn nước, hoa đung đưa, mưa, pháo giấy và vịt. Xem `docs/requirements/phase-5-living-world.md`.
 
 ---
 
@@ -55,12 +57,12 @@ Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một 
 - Ưu tiên: P0 · Kích thước: M · Release 1
 - Phụ thuộc: LD-0.2 · Câu hỏi: Q9
 
-**User story.** Là một người trong cặp, tôi muốn bầu trời và mặt đất đổi theo buổi trong ngày của tôi, để thế giới có cảm giác sống cùng nhịp với mình.
+**User story.** Là một người trong cặp, tôi muốn bầu trời trên sân nhà đổi theo buổi trong ngày của tôi, để thế giới có cảm giác sống cùng nhịp với mình.
 
 **Tiêu chí chấp nhận**
 
 1. Bốn khung cảnh theo giờ địa phương của người xem: sáng (05:00–10:59), chiều (11:00–16:59), hoàng hôn (17:00–18:59), đêm (19:00–04:59).
-2. Mặt trăng và sao nền rõ nhất vào ban đêm; ban ngày sao nền mờ nhưng vật thể kỷ niệm vẫn chạm được.
+2. Ban ngày có mặt trời và mây; hoàng hôn ngả cam; ban đêm trời xanh thẫm, cửa sổ nhà và đèn lồng sáng, có trăng và đom đóm. Hoa, hộp thư và bảng kế hoạch luôn chạm được và đọc được ở mọi buổi (kiểm độ tương phản).
 3. Tint của mood (đã có) vẫn phủ lên trên khung cảnh theo giờ.
 4. Khung cảnh đổi khi đồng hồ qua mốc mà không cần tải lại trang.
 5. Có một dòng nhỏ hiển thị giờ địa phương của người kia, ví dụ “Ở chỗ Minh đang 21:10”. Người dùng tắt được dòng này.
@@ -83,12 +85,14 @@ Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một 
 **Tiêu chí chấp nhận**
 
 1. Thanh bên cố định hiện tại được thay bằng một ngăn kéo mở theo ngữ cảnh khi chạm vào một vùng.
-2. Ánh xạ: Hồ → mood hôm nay, Same Moment; Vườn → danh sách kỷ niệm, tạo kỷ niệm, chòm sao; Bầu trời → chuyến đi, mặt trăng và cột mốc, cosmic event, dream, phần thưởng quest; Hộp thư → thư (LD-2) và capsule; Nhà → archive (tạm thời, cho tới LD-7.3).
+2. Ánh xạ: Hồ (Pond) → mood hôm nay, Same Moment; Vườn (Garden) → danh sách kỷ niệm, tạo kỷ niệm, album; Bảng kế hoạch (Plans) → chuyến đi, cột mốc và ngày kỷ niệm năm, ngày ăn mừng, ước mơ, quest; Hộp thư (Mailbox) → thư (LD-2) và time capsule; Nhà (Home) → số ngày bên nhau, lời mời, cài đặt, archive (tạm thời, cho tới LD-7.3).
 3. Quest đang mở và Same Moment đang mở hiện như một dấu nhỏ trên vùng tương ứng, không phải một bảng luôn mở.
 4. Mọi chức năng hiện có vẫn tới được bằng bàn phím trong tối đa hai bước từ màn hình thế giới.
 5. Trên desktop ngăn kéo mở ở bên phải và không che vịt; trên điện thoại ngăn kéo trượt từ dưới lên.
 6. Không mất chức năng nào: toàn bộ kịch bản của Phase 1–3 vẫn chạy.
 
 **Ghi chú kỹ thuật.** Chủ yếu thay đổi `universe-view.tsx` và CSS. Thay đổi bố cục đang chưa commit trên nhánh `phase-4-ai-archivist` (canvas khóa theo viewport, cột phải tự cuộn) là bước trung gian; story này thay thế cột phải đó.
+
+**Đã làm (PR #24).** Dock năm vùng cộng nút “New memory” ở giữa; ngăn kéo bên phải trên desktop, tấm trượt từ dưới trên điện thoại; chấm nhỏ ở Pond (Same Moment đang mở), Plans (quest đang mở), Mailbox (capsule mở được). Escape đóng và trả focus. Archive không có panel vì PR #22 đã đóng không merge (xem LD-7.3).
 
 **Ngoài phạm vi.** Thiết kế lại từng panel bên trong.

@@ -22,9 +22,9 @@ export default async function NewMemoryPage() {
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Add a memory</h1>
-        <p className="form-intro">Every memory you save becomes a star in your universe.</p>
+        <p className="form-intro">Every memory you save grows a flower in your garden.</p>
         <MemoryForm mode="create" coupleId={coupleId} defaultDate={todayInZone(settings.data.timezone)} />
       </section>
     </main>

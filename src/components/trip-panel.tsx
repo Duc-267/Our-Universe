@@ -58,7 +58,7 @@ export function TripPanel({
             Add a trip
           </Link>
         </div>
-        <p className="trip-copy">Significant trips become planets in your sky.</p>
+        <p className="trip-copy">Pin the trips that mattered most to your board.</p>
         {trips.length === 0 ? (
           <p className="trip-empty">No trips yet.</p>
         ) : (
@@ -77,7 +77,7 @@ export function TripPanel({
                     <span className="trip-meta">
                       {formatDate(trip.startDate)}
                       {trip.endDate !== trip.startDate ? ` – ${formatDate(trip.endDate)}` : ""}
-                      {trip.significant ? " · planet" : ""}
+                      {trip.significant ? " · pinned" : ""}
                     </span>
                   </span>
                 </button>
@@ -195,7 +195,7 @@ export function TripDialog({
             disabled={pending}
             onClick={() => onSignificant(!trip.significant)}
           >
-            {trip.significant ? "Remove planet" : "Make planet"}
+            {trip.significant ? "Unpin trip" : "Pin trip"}
           </button>
           <button type="button" className="text-button danger-button" disabled={pending} onClick={onDelete}>
             Delete trip

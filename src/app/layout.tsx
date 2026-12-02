@@ -6,8 +6,8 @@ const display = Fredoka({ subsets: ["latin", "latin-ext"], variable: "--font-dis
 const body = Nunito({ subsets: ["latin", "vietnamese"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Our Universe",
-  description: "A private universe for two people to remember their journey.",
+  title: "Our Little Home",
+  description: "A private little home where two people keep their memories together.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

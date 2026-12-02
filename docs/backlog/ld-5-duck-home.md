@@ -39,11 +39,11 @@ Căn phòng chung bên trong ngôi nhà, nơi đặt ảnh, thư, đồ trang tr
    | Điều kiện | Đồ vật |
    |---|---|
    | Kỷ niệm đầu tiên | Chậu cây nhỏ |
-   | Chuyến đi quan trọng đầu tiên (hành tinh) | Quả địa cầu |
-   | Mỗi mặt trăng kỷ niệm năm | Đèn mặt trăng có số năm |
+   | Chuyến đi ghim đầu tiên | Quả địa cầu |
+   | Mỗi ngày kỷ niệm năm | Đèn bàn có số năm |
    | Same Moment hoàn thành đầu tiên | Khung ảnh đôi |
    | Lá thư kỷ vật đầu tiên | Giá cài thư |
-   | Mỗi loại phần thưởng quest lần đầu | Đồ tương ứng (mảnh sao, chậu hoa, đèn tinh vân…) |
+   | Mỗi loại phần thưởng quest lần đầu | Đồ tương ứng (lá ép, chậu hoa, con bướm giấy…) |
    | Mốc 100 ngày, 365 ngày | Rèm cửa, chuông gió |
 
 2. Mở khóa là vĩnh viễn và không trùng: chạy lại không tạo bản sao (giống `refresh_milestones`).
@@ -102,7 +102,7 @@ Căn phòng chung bên trong ngôi nhà, nơi đặt ảnh, thư, đồ trang tr
 
 **Tiêu chí chấp nhận**
 
-1. Từ menu tương tác của vịt chọn “Đưa đồ”, chọn một đồ đã mở khóa có đánh dấu “vịt chơi được” (ví dụ quả địa cầu, đèn mặt trăng).
+1. Từ menu tương tác của vịt chọn “Đưa đồ”, chọn một đồ đã mở khóa có đánh dấu “vịt chơi được” (ví dụ quả địa cầu, đèn bàn).
 2. Vịt có hoạt ảnh riêng cho từng nhóm đồ, tối đa 3 giây; đồ không bị tiêu hao.
 3. Tương tác chỉ diễn ra trên máy người dùng và không lưu, như LD-1.3.
 

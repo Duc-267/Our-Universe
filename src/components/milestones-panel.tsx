@@ -38,7 +38,7 @@ export function MilestonesPanel({
     <section className="milestones-panel" aria-labelledby="milestones-heading">
       <div className="milestones-card">
         <h2 id="milestones-heading">Milestones</h2>
-        <p className="milestones-copy">Moments that quietly changed your sky.</p>
+        <p className="milestones-copy">Days worth remembering together.</p>
         <ul className="milestones-list">
           {milestones.map((milestone) => (
             <li key={milestone.id}>

@@ -42,14 +42,14 @@ export function ConstellationPanel({
     <section className="constellation-panel" aria-labelledby="constellation-heading">
       <div className="constellation-card">
         <div className="constellation-card-head">
-          <h2 id="constellation-heading">Constellations</h2>
+          <h2 id="constellation-heading">Albums</h2>
           <Link className="text-button" href="/constellation/new">
-            Group stars
+            New album
           </Link>
         </div>
-        <p className="constellation-copy">Related memories join with soft lines across your sky.</p>
+        <p className="constellation-copy">Keep related memories together in one album.</p>
         {constellations.length === 0 ? (
-          <p className="constellation-empty">No constellations yet.</p>
+          <p className="constellation-empty">No albums yet.</p>
         ) : (
           <ul className="constellation-list">
             {constellations.map((row) => (
@@ -63,7 +63,9 @@ export function ConstellationPanel({
                   <span className="constellation-mark" aria-hidden="true" />
                   <span className="constellation-text">
                     <span className="constellation-title">{row.name}</span>
-                    <span className="constellation-meta">{row.memories.length} stars</span>
+                    <span className="constellation-meta">
+                      {row.memories.length} {row.memories.length === 1 ? "memory" : "memories"}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -130,7 +132,7 @@ export function ConstellationDialog({
               defaultValue={constellation.name}
               required
               maxLength={80}
-              aria-label="Constellation name"
+              aria-label="Album name"
             />
           </h2>
         </div>
@@ -161,7 +163,7 @@ export function ConstellationDialog({
         )}
         {availableMemories.length > 0 && (
           <fieldset className="trip-memory-picker">
-            <legend>Member stars</legend>
+            <legend>Memories in this album</legend>
             {availableMemories.map((memory) => (
               <label key={memory.id} className="trip-memory-option">
                 <input
