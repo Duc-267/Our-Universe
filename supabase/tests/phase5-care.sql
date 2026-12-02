@@ -78,8 +78,15 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001
 select test.assert_true(
   (select count(*) = 0 from public.checkin_cares where kind = 'space'),
   'the person taking space cannot read the message before the window ends');
-select test.reject_sql(format('select public.mark_care_seen(%L)', :'space_care'));
+-- Marking a hidden message seen changes nothing, and replying to it is rejected.
+select public.mark_care_seen(:'space_care');
 select test.reject_sql(format('select public.reply_care(%L, ''peek'')', :'space_care'));
+reset role;
+select test.assert_true(
+  (select seen_at is null and reply_body is null from public.checkin_cares where id = :'space_care'),
+  'a hidden message cannot be marked seen or replied to');
+set role authenticated;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000001', false);
 
 reset role;
 update public.checkin_cares set deliver_at = now() - interval '1 minute' where id = :'space_care';
