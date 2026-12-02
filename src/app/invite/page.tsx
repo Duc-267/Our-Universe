@@ -16,7 +16,7 @@ export default async function InvitePage({
   return (
     <AuthShell>
       <div className="form-wrap">
-        <h1>A universe for two</h1>
+        <h1>A little home for two</h1>
         <p className="form-intro">Your partner has invited you to share a private space.</p>
         <AcceptInvitation signedIn={Boolean(data?.claims?.sub)} invalid={error === "invalid"} />
       </div>

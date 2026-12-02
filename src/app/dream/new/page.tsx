@@ -16,7 +16,7 @@ export default async function NewDreamPage() {
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Add a dream</h1>
         <p className="form-intro">
           Save something you hope to do together. It stays far out in the sky until you mark it done.

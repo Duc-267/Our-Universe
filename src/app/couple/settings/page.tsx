@@ -33,9 +33,9 @@ export default async function SettingsPage({
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content settings-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Our space</h1>
-        <p className="form-intro">The details that make this universe yours.</p>
+        <p className="form-intro">The details that make this home yours.</p>
         {error && <p className="form-error" role="alert">Could not save these changes. Check the values and try again.</p>}
         {saved && <p className="form-success" role="status">Changes saved.</p>}
         <form action={updateCouple} className="form-stack">
@@ -53,7 +53,7 @@ export default async function SettingsPage({
           <button className="primary-button" type="submit">Save changes</button>
         </form>
         <section className="members-section" aria-labelledby="members-heading">
-          <h2 id="members-heading">People in this universe</h2>
+          <h2 id="members-heading">People in this home</h2>
           <p className="member-note">{members.data.length} of 2 members have joined.</p>
           <ul className="member-list">
             {memberProfiles.data.map((member, index) => (

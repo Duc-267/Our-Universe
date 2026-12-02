@@ -15,13 +15,13 @@ export default async function NewCouplePage({
   return (
     <AuthShell>
       <div className="form-wrap">
-        <h1>Name your universe</h1>
+        <h1>Name your home</h1>
         <p className="form-intro">Start a private space for the two of you.</p>
         {error && <p className="form-error" role="alert">
-          {error === "invalid" ? "Check the name, date, and timezone." : "Could not create your universe. Please try again."}
+          {error === "invalid" ? "Check the name, date, and timezone." : "Could not create your home. Please try again."}
         </p>}
         <form action={createCouple} className="form-stack">
-          <label htmlFor="name">Couple or universe name</label>
+          <label htmlFor="name">Couple or home name</label>
           <input id="name" name="name" maxLength={80} required />
           <label htmlFor="relationship_start_date">Relationship start date</label>
           <input id="relationship_start_date" name="relationship_start_date" type="date" required />

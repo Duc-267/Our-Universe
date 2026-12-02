@@ -48,11 +48,14 @@
 - `future_dreams` stores a title, optional description, optional target date, a memory category, and status `dream`, `planned`, or `completed`. Creating one writes `DREAM_RECORDED` and a single `DISTANT_OBJECT` placed beyond the memory-star band. Planning keeps that same object.
 - Marking it completed calls `private.create_memory` (importance 5) and deletes the dream event, so the distant object leaves and a normal star remains. The dream row stays and points at `memory_id`. A completed dream cannot be edited or deleted. Open dreams can be deleted, which removes the distant object.
 
-### Application (Phase 5 — living world)
-- `/universe` is a full-viewport world. The sky keeps the canvas projector; a DOM SVG island (`world-island.tsx`) sits between the back and front canvases with the duck. Pond, garden, house, and mailbox are hit targets. Sky objects still project in 3D and pass behind and in front of the island.
-- Stored orbits sit inside the island footprint, so the scene widens them on screen (`ORBIT_SPREAD`) and pulls the camera back so the island stays readable. The right-side or bottom zone drawer shifts the free view area; the island eases into that free space.
-- A zone dock replaces the old side column. Pond, Garden, Sky, Home, and Mailbox open a drawer that restyles the existing panels. Dots mark an open Same Moment, an open quest, or a ready capsule — never a check-in nag. Escape closes the drawer and restores focus.
-- `/preview-world` is a public fixture page for visual QA of the empty and populated island without auth.
+### Application (Phase 5 — living world, "Our Little Home")
+- The interface drops the space theme. `/universe` is a flat, full-viewport daytime yard drawn in SVG (`home-scene.tsx`): a house, a plans board, a mailbox, a garden bed, and a pond with the duck (`duck.tsx`), over a CSS sky with sun, clouds, and hills. There is no canvas and no camera.
+- Each of the eleven most recent memories is a clickable flower in the garden, sized up for bright memories, colored by category; the rest are counted and listed in the Garden drawer. Pinned trips, open dreams, and an open quest show as notes on the board. A ready capsule raises the mailbox flag.
+- Today's moods pick the sky (`data-weather`: warm, clear, rain, restless, still, tender) and the duck's pose. A milestone celebration day drops confetti.
+- The yard sizes itself with container queries in the space left by the header, dock, and drawer, so no JavaScript measures the viewport.
+- A zone dock replaces the old side column. Pond, Garden, Plans, Home, and Mailbox open a drawer that restyles the existing panels. Dots mark an open Same Moment, an open quest, or a ready capsule — never a check-in nag. Escape closes the drawer and restores focus.
+- Only display copy changed: memory stars read as memories and flowers, constellations as albums, significant trips as pinned trips, moons as anniversaries, cosmic events as celebrations. Table names, object types, RPCs, routes, and query parameters are unchanged.
+- `/preview-world` is a public fixture page for visual QA of the empty and populated yard without auth.
 
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
@@ -76,9 +79,9 @@ Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are th
 - `scripts/test-db-pglite.mjs`: an in-memory migration and authorization check runnable on Windows without a container. CI also runs the PostgreSQL 17 integration suite in `scripts/test-db.sh` to test independent concurrent transactions.
 
 ### Application (Phase 1)
-- `src/components/universe-scene.tsx`: canvas renderer with 3D projection, pointer/touch/wheel/keyboard camera controls, hit-tested star selection, and the Phase 5 island layer.
-- `src/components/universe-view.tsx`: full-viewport world shell with zone dock, zone drawers, relationship age chip, empty state, and memory/capsule detail dialogs.
-- `src/components/world-island.tsx` / `world-zones.tsx`: SVG island hotspots and the dock/drawer chrome for Pond, Garden, Sky, Home, and Mailbox.
+- `src/components/home-scene.tsx` / `duck.tsx`: the SVG yard with zone hotspots, memory flowers, plans-board notes, weather, and the duck.
+- `src/components/universe-view.tsx`: full-viewport home shell with zone dock, zone drawers, relationship age chip, empty state, and memory/capsule detail dialogs.
+- `src/components/world-zones.tsx`: the dock and drawer chrome for Pond, Garden, Plans, Home, and Mailbox.
 - `src/features/memory/`: server actions and validation for creating, updating, and deleting memories through the private database functions.
 - `src/features/couple/age.ts`: timezone-correct relationship age and anniversary countdown.
 - `supabase/tests/phase1.sql`: PostgreSQL 17 checks for memory ownership, cross-couple privacy, and star consistency, running in CI after the Phase 0 suite.
@@ -126,3 +129,4 @@ Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are th
 - 2026-10-18: A future dream is a `DISTANT_OBJECT` until the couple marks it completed. Completion writes a real memory star and removes the distant object, so the hope does not stay in the sky beside the memory.
 - 2026-11-25: Product direction moves to Our Universe: The Little Duck (`docs/product/little-duck-prd.md`). New work is planned as stories in `docs/backlog/`, outside `docs/requirements/`, because the push gate rejects unchecked items there. A story is copied into `docs/requirements/` when its branch starts.
 - 2026-11-25: The living world (LD-0.1, LD-0.4) is a full-viewport island SVG between the sky canvases, with a zone dock and drawer instead of the side column. Default duck ornaments stay removed. React Three Fiber remains deferred.
+- 2026-12-02: Superseding the space theme: the product is "Our Little Home", a flat daytime house-and-garden yard in SVG with a light, warm palette. The canvas projector, island, and starry auth image are removed, and React Three Fiber is no longer planned. Stored star positions stay in the schema but are not drawn. Earlier decisions about canvas passes describe history only.

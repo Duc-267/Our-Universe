@@ -190,7 +190,7 @@ export default async function UniversePage({
     cosmicEvents.error ||
     dreams.error
   ) {
-    throw new Error("Could not load your universe.");
+    throw new Error("Could not load your home.");
   }
 
   const memberIds = members.data.map((member) => member.user_id);

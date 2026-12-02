@@ -61,7 +61,7 @@ export function DreamPanel({
             Add a dream
           </Link>
         </div>
-        <p className="dream-copy">Open dreams sit far out in the sky. Finishing one turns it into a memory star.</p>
+        <p className="dream-copy">Open dreams stay pinned to your board. Finishing one plants it as a memory.</p>
         {dreams.length === 0 ? (
           <p className="dream-empty">No dreams yet.</p>
         ) : (

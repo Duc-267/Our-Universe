@@ -34,7 +34,7 @@ export function AcceptInvitation({ signedIn, invalid }: { signedIn: boolean; inv
       {signedIn ? (
         <form action={acceptInvitation}>
           <input type="hidden" name="token" value={token} />
-          <button type="submit" className="primary-button">Join our universe</button>
+          <button type="submit" className="primary-button">Join our home</button>
         </form>
       ) : (
         <div className="invite-auth-links">

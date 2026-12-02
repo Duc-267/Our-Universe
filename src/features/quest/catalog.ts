@@ -57,14 +57,14 @@ export const QUEST_TEMPLATES: QuestTemplate[] = [
 export function rewardLabel(kind: QuestRewardKind): string {
   switch (kind) {
     case "FRAGMENT":
-      return "Cosmic fragment";
+      return "Pressed leaf";
     case "ASTEROID":
-      return "Small asteroid";
+      return "Smooth pebble";
     case "FLOWER":
       return "Flower";
     case "NEBULA":
-      return "Nebula bloom";
+      return "Butterfly";
     case "SPECIAL_STAR":
-      return "Special star";
+      return "Gold sticker";
   }
 }

@@ -20,9 +20,9 @@ export default async function NewCapsulePage() {
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
+        <Link className="back-link" href="/universe">← Back home</Link>
         <h1>Seal a capsule</h1>
-        <p className="form-intro">A message for a future day. It appears in your universe as a distant comet.</p>
+        <p className="form-intro">A message for a future day. It waits in your mailbox until then.</p>
         <CapsuleForm coupleId={coupleId} today={todayInZone(settings.data.timezone)} />
       </section>
     </main>

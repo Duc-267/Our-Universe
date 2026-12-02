@@ -131,7 +131,7 @@ export function MemoryForm({
         ))}
       </select>
       <fieldset className="icon-picker">
-        <legend>Star icon</legend>
+        <legend>Icon</legend>
         <input type="hidden" name="icon" value={icon} />
         {MEMORY_ICONS.map((choice) => (
           <button
@@ -150,14 +150,14 @@ export function MemoryForm({
           </button>
         ))}
       </fieldset>
-      <p className="field-help">The chosen icon is the shape of this memory’s star. {memoryIcon(icon).label} is selected.</p>
+      <p className="field-help">The chosen icon marks this memory in your lists. {memoryIcon(icon).label} is selected.</p>
       <label htmlFor="importance">Importance</label>
       <select id="importance" name="importance" defaultValue={String(memory?.importance ?? 5)}>
         {IMPORTANCE_CHOICES.map((choice) => (
           <option key={choice} value={choice}>{choice}</option>
         ))}
       </select>
-      <p className="field-help">Memories marked 8 or higher shine as bright stars.</p>
+      <p className="field-help">Memories marked 8 or higher bloom as big flowers and count as favorites.</p>
       <PhotoField
         files={files}
         onFiles={setFiles}

@@ -26,7 +26,7 @@ export async function saveCheckin(
 
   const { supabase, userId } = await requireUser();
   const coupleId = await currentCoupleId(supabase, userId);
-  if (!coupleId) return { error: "Join a universe before checking in.", checkinId: null };
+  if (!coupleId) return { error: "Join a home before checking in.", checkinId: null };
 
   const { data, error } = await supabase.rpc("save_checkin", {
     p_mood: mood,

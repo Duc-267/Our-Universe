@@ -19,17 +19,17 @@ export default async function NewConstellationPage() {
       .limit(60),
   ]);
   if (couple.error || memories.error) {
-    throw new Error("Could not load constellation form.");
+    throw new Error("Could not load the album form.");
   }
 
   return (
     <main className="interior-page">
       <AppHeader coupleName={couple.data.name} />
       <section className="interior-content">
-        <Link className="back-link" href="/universe">← Back to universe</Link>
-        <h1>Group stars</h1>
+        <Link className="back-link" href="/universe">← Back home</Link>
+        <h1>New album</h1>
         <p className="form-intro">
-          Name a constellation and choose the memories that belong together. Soft lines will join them in your sky.
+          Name an album and choose the memories that belong together.
         </p>
         <ConstellationForm
           memories={memories.data.map((memory) => ({

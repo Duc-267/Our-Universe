@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 
-export type WorldZone = "pond" | "garden" | "sky" | "home" | "mailbox";
-export type IslandZone = Exclude<WorldZone, "sky">;
+export type WorldZone = "pond" | "garden" | "plans" | "home" | "mailbox";
 
-export const ZONE_ORDER: WorldZone[] = ["pond", "garden", "sky", "home", "mailbox"];
+export const ZONE_ORDER: WorldZone[] = ["pond", "garden", "plans", "home", "mailbox"];
 
 export const ZONE_LABELS: Record<WorldZone, { title: string; subtitle: string }> = {
   pond: { title: "Pond", subtitle: "Today's mood and Same Moments" },
   garden: { title: "Garden", subtitle: "Every memory you have planted" },
-  sky: { title: "Sky", subtitle: "Trips, moons, dreams, and quests" },
+  plans: { title: "Plans", subtitle: "Trips, dreams, little quests, and milestones" },
   home: { title: "Home", subtitle: "Your days together" },
-  mailbox: { title: "Mailbox", subtitle: "Capsules waiting for their day" },
+  mailbox: { title: "Mailbox", subtitle: "Time capsules waiting for their day" },
 };
 
 export function ZoneIcon({ zone }: { zone: WorldZone }) {
@@ -36,11 +35,15 @@ export function ZoneIcon({ zone }: { zone: WorldZone }) {
           <circle cx="23" cy="17" r="2.6" fill="#ff8fab" />
         </svg>
       );
-    case "sky":
+    case "plans":
       return (
         <svg viewBox="0 0 32 32" aria-hidden="true" className="zone-icon">
-          <path d="M19 6a9 9 0 1 0 7 15A10 10 0 0 1 19 6z" fill="#fff1c2" />
-          <path d="M9 7l1.4 3 3 1.4-3 1.4L9 16l-1.4-3.2-3-1.4 3-1.4z" fill="#ffd23a" />
+          <path d="M10 24v4M22 24v4" fill="none" />
+          <rect x="5" y="6" width="22" height="18" rx="2.5" fill="#d9a36f" />
+          <rect x="8.5" y="9" width="7" height="8" rx="1" fill="#fffaf0" transform="rotate(-6 12 13)" />
+          <rect x="17" y="11" width="7" height="9" rx="1" fill="#bfe6ff" transform="rotate(5 20.5 15.5)" />
+          <circle cx="12" cy="9.5" r="1.4" fill="#ff6d97" stroke="none" />
+          <circle cx="20.5" cy="11.5" r="1.4" fill="#ffd23a" stroke="none" />
         </svg>
       );
     case "home":
@@ -89,14 +92,14 @@ export function WorldDock({
   );
 
   return (
-    <nav className="world-dock" aria-label="World zones">
+    <nav className="world-dock" aria-label="Places at home">
       {renderZone("pond")}
       {renderZone("garden")}
       <Link className="dock-create" href="/memory/new">
         <span className="dock-create-plus" aria-hidden="true">+</span>
         <span className="dock-label">New memory</span>
       </Link>
-      {renderZone("sky")}
+      {renderZone("plans")}
       {renderZone("home")}
       {renderZone("mailbox")}
     </nav>
