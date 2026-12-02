@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { defaultSpaceInput, hasPassed, parseSpaceUntil, toLocalInputValue } from "@/features/care/rules";
 import { saveCheckin } from "@/features/checkin/actions";
 import { CHECKIN_MOODS, moodEmoji, moodLabel } from "@/features/checkin/moods";
 import { poseForMood } from "@/features/checkin/weather";
@@ -22,7 +23,13 @@ export type CheckinRow = {
   isMine: boolean;
   thumbUrl: string | null;
   fullPath: string | null;
+  /** When a "need space" window ends. Null for every other mood. */
+  spaceUntil: string | null;
 };
+
+function formatTime(iso: string): string {
+  return new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+}
 
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {
@@ -52,12 +59,28 @@ export function CheckInPanel({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [fullUrl, setFullUrl] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  // The end time starts from a window already saved, and otherwise from two hours out once chosen.
+  const [spaceValue, setSpaceValue] = useState(() =>
+    mine?.spaceUntil && !hasPassed(mine.spaceUntil) ? toLocalInputValue(new Date(mine.spaceUntil)) : "",
+  );
+  const activeMood = picked ?? mine?.mood ?? null;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
     setError(null);
-    const saved = await saveCheckin({ error: null, checkinId: null }, new FormData(event.currentTarget));
+    const data = new FormData(event.currentTarget);
+    if (activeMood === "need_space") {
+      const parsed = parseSpaceUntil(spaceValue);
+      if ("error" in parsed) {
+        setError(parsed.error);
+        setPending(false);
+        return;
+      }
+      data.set("space_until", parsed.iso);
+    }
+    const saved = await saveCheckin({ error: null, checkinId: null }, data);
     if (saved.error || !saved.checkinId) {
       setError(saved.error ?? "Could not save today's check-in.");
       setPending(false);
@@ -75,6 +98,7 @@ export function CheckInPanel({
       }
     }
     setPending(false);
+    setPicked(null);
     router.refresh();
   }
 
@@ -129,9 +153,18 @@ export function CheckInPanel({
             )}
           </div>
         </div>
+        {mine?.mood === "need_space" && mine.spaceUntil && !hasPassed(mine.spaceUntil) && (
+          <p className="checkin-space" role="status">Taking space until {formatTime(mine.spaceUntil)}.</p>
+        )}
         {partner?.note && <p className="checkin-partner">“{partner.note}”</p>}
         <form key={`${mine?.mood ?? "new"}:${mine?.note ?? ""}:${mine?.thumbUrl ?? ""}`} onSubmit={onSubmit} className="checkin-form">
-          <fieldset className="mood-picker">
+          <fieldset className="mood-picker" onChange={(event) => {
+            const target = event.target;
+            if (target instanceof HTMLInputElement && target.name === "mood") {
+              setPicked(target.value);
+              if (target.value === "need_space" && !spaceValue) setSpaceValue(defaultSpaceInput());
+            }
+          }}>
             <legend className="sr-only">Mood</legend>
             {CHECKIN_MOODS.map((mood) => (
               <label key={mood} className="mood-option">
@@ -140,6 +173,20 @@ export function CheckInPanel({
               </label>
             ))}
           </fieldset>
+          {activeMood === "need_space" && (
+            <div className="checkin-space-field">
+              <label htmlFor="checkin-space-until">Your space ends at</label>
+              <input
+                id="checkin-space-until"
+                type="datetime-local"
+                value={spaceValue}
+                suppressHydrationWarning
+                onChange={(event) => setSpaceValue(event.target.value)}
+                required
+              />
+              <p className="field-help">Up to 24 hours. A message from your partner will wait until then.</p>
+            </div>
+          )}
           <label className="sr-only" htmlFor="checkin-note">Note</label>
           <input
             id="checkin-note"

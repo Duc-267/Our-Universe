@@ -44,6 +44,7 @@ try {
   await database.exec(readFileSync("supabase/migrations/20261015240000_phase3_cosmic_events.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261015250000_phase3_future_dreams.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261202100000_phase5_animal_companions.sql", "utf8"));
+  await database.exec(readFileSync("supabase/migrations/20261202110000_phase5_care_boxes.sql", "utf8"));
   await query("insert into public.profiles (id, display_name) select id, raw_user_meta_data ->> 'display_name' from auth.users");
   await query(
     "insert into auth.users(id, raw_user_meta_data) values ($1, $2::jsonb)",
@@ -320,6 +321,46 @@ try {
   assert.equal((await query("select count(*)::int as n from public.profiles where id = $1", [userIds.alex]))[0].n, 0);
   await asUser(userIds.alex);
   await query("update public.profiles set animal = null where id = $1", [userIds.alex]);
+  // Care boxes: comfort, a message that waits for the end of someone's space, and privacy.
+  const [{ save_checkin: sadId }] = await query("select public.save_checkin($1, $2)", ["sad", null]);
+  await rejected(() => query("select public.send_care($1, $2)", [sadId, "to myself"]), "cannot answer your own check-in");
+  await asUser(userIds.blair);
+  const [{ send_care: careId }] = await query("select public.send_care($1, $2)", [sadId, "I am here"]);
+  await rejected(() => query("select public.send_care($1, $2)", [sadId, "twice"]), "one comfort message per check-in");
+  await rejected(() => query("select public.send_care($1, $2)", [sadId, ""]), "empty care message rejected");
+  await asUser(userIds.casey);
+  assert.equal((await query("select count(*)::int as n from public.checkin_cares"))[0].n, 0);
+  await rejected(() => query("select public.send_care($1, $2)", [sadId, "let me in"]), "outsider cannot send care");
+  await asUser(userIds.alex);
+  assert.equal((await query("select body from public.checkin_cares where id = $1", [careId]))[0].body, "I am here");
+  await query("select public.mark_care_seen($1)", [careId]);
+  await query("select public.reply_care($1, $2)", [careId, "Thank you"]);
+  await rejected(() => query("select public.reply_care($1, $2)", [careId, "again"]), "one reply only");
+  await rejected(
+    () => query("select public.save_checkin($1, $2)", ["need_space", null]),
+    "need space needs an end time",
+  );
+  const [{ save_checkin: spaceId }] = await query(
+    "select public.save_checkin($1, $2, now() + interval '2 hours')",
+    ["need_space", null],
+  );
+  await asUser(userIds.blair);
+  const [{ send_care: spaceCare }] = await query("select public.send_care($1, $2)", [spaceId, "Take your time"]);
+  assert.equal((await query("select count(*)::int as n from public.checkin_cares where id = $1", [spaceCare]))[0].n, 1);
+  await asUser(userIds.alex);
+  assert.equal((await query("select count(*)::int as n from public.checkin_cares where kind = 'space'"))[0].n, 0);
+  await rejected(() => query("select public.reply_care($1, $2)", [spaceCare, "peek"]), "cannot reply before delivery");
+  await asOwner();
+  await query("update public.checkin_cares set deliver_at = now() - interval '1 minute' where id = $1", [spaceCare]);
+  await asUser(userIds.alex);
+  assert.equal((await query("select body from public.checkin_cares where id = $1", [spaceCare]))[0].body, "Take your time");
+  await asOwner();
+  await query("update public.checkin_cares set deliver_at = now() + interval '1 hour' where id = $1", [spaceCare]);
+  await asUser(userIds.alex);
+  assert.equal((await query("select count(*)::int as n from public.checkin_cares where kind = 'space'"))[0].n, 0);
+  await query("select public.save_checkin($1, $2)", ["calm", null]);
+  assert.equal((await query("select count(*)::int as n from public.checkin_cares where kind = 'space'"))[0].n, 1);
+  await query("select public.save_checkin($1, $2)", ["happy", "Better now"]);
   await asUser(userIds.blair);
   assert.equal((await query("select count(*)::int as n from public.daily_checkins where couple_id = $1", [coupleA]))[0].n, 1);
   await asUser(userIds.casey);

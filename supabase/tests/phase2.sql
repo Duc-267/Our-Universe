@@ -35,5 +35,5 @@ select test.assert_true(
   not has_table_privilege('authenticated', 'public.daily_checkins', 'INSERT'),
   'check-ins cannot be inserted directly');
 select test.assert_true(
-  not has_function_privilege('anon', 'public.save_checkin(text, text)', 'EXECUTE'),
+  not has_function_privilege('anon', 'public.save_checkin(text, text, timestamptz)', 'EXECUTE'),
   'anon cannot save a check-in');

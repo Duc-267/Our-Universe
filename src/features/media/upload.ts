@@ -72,6 +72,31 @@ export async function uploadCheckinPhoto(
   if (previous.length > 0) await supabase.storage.from("universe-media").remove(previous);
 }
 
+/** The other member answers a "miss you" check-in with a moment photo and an optional caption. */
+export async function uploadCarePhoto(
+  supabase: SupabaseClient,
+  coupleId: string,
+  checkinId: string,
+  photo: PreparedPhoto,
+  caption: string,
+) {
+  const base = `${coupleId.toLowerCase()}/care/${checkinId.toLowerCase()}/`;
+  const stored = await uploadPair(supabase, base, photo);
+  const { error } = await supabase.rpc("send_care", {
+    p_checkin_id: checkinId,
+    p_body: caption || null,
+    p_extension: photo.extension,
+    p_width: photo.width,
+    p_height: photo.height,
+  });
+  if (error) {
+    await supabase.storage.from("universe-media").remove([stored.fullPath, stored.thumbPath]);
+    if (error.message.includes("already_sent")) throw new Error("You already sent a photo for this.");
+    if (error.message.includes("care_not_available")) throw new Error("This check-in has changed.");
+    throw new Error("Could not send this photo.");
+  }
+}
+
 export async function uploadSameMoment(
   supabase: SupabaseClient,
   coupleId: string,

@@ -16,6 +16,7 @@ psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261015230000_phase3_memory_grav
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261015240000_phase3_cosmic_events.sql
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261015250000_phase3_future_dreams.sql
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261202100000_phase5_animal_companions.sql
+psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261202110000_phase5_care_boxes.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase0.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase1.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase2.sql
@@ -29,6 +30,7 @@ psql -v ON_ERROR_STOP=1 -f supabase/tests/phase3-memory-gravity.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase3-cosmic-events.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase3-future-dreams.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase5-companions.sql
+psql -v ON_ERROR_STOP=1 -f supabase/tests/phase5-care.sql
 
 mapfile -t tokens < <(psql -At -v ON_ERROR_STOP=1 -c 'select token from test.race_tokens order by n')
 test "${#tokens[@]}" -eq 2

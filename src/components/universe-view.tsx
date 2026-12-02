@@ -24,7 +24,9 @@ import { memoryIcon } from "@/features/memory/icons";
 import { categoryColor, STICKER_INK } from "@/features/memory/palette";
 import { createClient } from "@/lib/supabase/client";
 import type { Animal } from "@/features/pets/animals";
+import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { AnimalPicker } from "./animal-picker";
+import { CareBox } from "./care-box";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
 import type { PetCheer } from "./pet";
 import { WorldDock, ZoneDrawer, type WorldZone } from "./world-zones";
@@ -107,6 +109,11 @@ type Props = {
   myName: string;
   myAnimal: Animal;
   partner: { name: string; animal: Animal } | null;
+  /** Care messages the viewer may read, and the partner's check-in that may invite an answer. */
+  cares: CareRow[];
+  partnerCheckin: PartnerCheckin | null;
+  /** When the viewer's own "need space" window ends, so a waiting message can appear then. */
+  mySpaceUntil: string | null;
   /** Opens a zone drawer on load. Only the public preview page uses it. */
   initialZone?: WorldZone | null;
 };
@@ -208,6 +215,9 @@ export function UniverseView({
   myName,
   myAnimal,
   partner,
+  cares,
+  partnerCheckin,
+  mySpaceUntil,
   initialZone,
 }: Props) {
   const router = useRouter();
@@ -386,11 +396,26 @@ export function UniverseView({
         { event: "*", schema: "public", table: "future_dreams", filter: `couple_id=eq.${coupleId}` },
         () => router.refresh(),
       )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "checkin_cares", filter: `couple_id=eq.${coupleId}` },
+        () => router.refresh(),
+      )
       .subscribe();
     return () => {
       void supabase.removeChannel(channel);
     };
   }, [coupleId, router]);
+
+  // A message left for the end of my space does not exist for me until then, and nothing announces
+  // it. When the window ends, load the page again so it can appear.
+  useEffect(() => {
+    if (!mySpaceUntil) return;
+    const wait = new Date(mySpaceUntil).getTime() - Date.now();
+    if (wait <= 0 || wait > 25 * 60 * 60 * 1000) return;
+    const timer = window.setTimeout(() => router.refresh(), wait + 1500);
+    return () => window.clearTimeout(timer);
+  }, [mySpaceUntil, router]);
 
   const selectedMemory = selected?.kind === "star"
     ? memories.find((memory) => memory.id === selected.id) ?? null
@@ -519,6 +544,8 @@ export function UniverseView({
           </div>
         </section>
       )}
+
+      <CareBox coupleId={coupleId} partner={partnerCheckin} cares={cares} />
 
       <div className="world-dock-wrap">
         <WorldDock activeZone={zone} dots={dots} onZone={toggleZone} />

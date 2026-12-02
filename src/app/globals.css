@@ -511,6 +511,7 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 @keyframes ripple-pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
   .pet-slot, .pet-flip, .pet-bob, .pet-head, .pet-wing, .pet-eye, .pet-heart, .pet-tear, .pet-steam, .pet-yawn, .pet-zzz, .pet-sweat, .pet-vein { animation: none !important; }
+  .care-box { animation: none !important; }
   .yard-art *, .home-sky *, .garden-flower, .garden-flower .flower-art, .home-confetti span, .zone-drawer, .zone-drawer-emblem, .zone-drawer-body > *, .dock-dot, .zone-icon, .universe-age-chip svg { animation: none !important; }
 }
 
@@ -530,6 +531,34 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .animal-choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .animal-choice-art { width: 4.4rem; }
 .member-animal { padding: 0.1rem 0.6rem; border: 2px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.78rem; font-weight: 800; }
+
+/* Care boxes: a message that arrived, a reply, or an invitation to answer the partner's check-in */
+.care-box { position: absolute; z-index: 8; top: 7.4rem; left: 50%; width: min(26rem, calc(100vw - 1.4rem)); max-height: calc(100dvh - 12rem); overflow-y: auto; display: grid; gap: 0.7rem; padding: 1rem 1.1rem 0.9rem; border: 2.5px solid var(--ink); border-radius: 1.4rem; background: rgba(255, 253, 248, 0.98); box-shadow: 0 6px 0 var(--ink), var(--shadow); translate: -50% 0; animation: care-in 320ms cubic-bezier(0.3, 1.4, 0.5, 1); transition: left 320ms ease; }
+.universe-shell:not([data-zone="none"]) .care-box { left: calc((100% - var(--drawer-space)) / 2); }
+.care-box h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+.care-box h2:focus { outline: none; }
+.care-hint, .care-note, .camera-note { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.care-body { margin: 0; padding: 0.8rem 1rem; border-radius: 1rem; background: var(--surface-2); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.care-photo { width: 100%; max-height: 16rem; object-fit: cover; border: 2px solid var(--ink); border-radius: 1rem; }
+.care-form { display: grid; gap: 0.6rem; }
+.care-form textarea { width: 100%; padding: 0.7rem 0.9rem; border: 2px solid var(--line); border-radius: 0.9rem; background: var(--surface); color: var(--text); resize: vertical; font: inherit; }
+.care-form textarea:focus { border-color: var(--focus); outline: none; }
+.care-send { width: 100%; min-height: 2.9rem; }
+.care-actions { display: flex; justify-content: flex-end; }
+.camera-capture { display: grid; gap: 0.6rem; }
+.camera-video { display: block; width: 100%; max-height: 15rem; object-fit: cover; border: 2px solid var(--ink); border-radius: 1rem; background: #1e1a14; }
+.camera-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+.camera-button { min-height: 2.8rem; padding: 0.5rem 1.2rem; }
+.camera-choose { position: relative; cursor: pointer; }
+.camera-choose input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.camera-choose.is-disabled { opacity: 0.6; pointer-events: none; }
+.checkin-space { margin: 0; padding: 0.5rem 0.8rem; border-radius: 0.9rem; background: var(--surface-2); font-size: 0.9rem; font-weight: 800; }
+.checkin-space-field { display: grid; gap: 0.4rem; }
+.checkin-space-field label { font-size: 0.92rem; font-weight: 800; }
+.checkin-space-field input { width: 100%; min-height: 2.8rem; padding: 0.5rem 0.8rem; border: 2px solid var(--line); border-radius: 0.8rem; background: var(--surface-2); color: var(--text); color-scheme: light; font: inherit; }
+.checkin-space-field input:focus { border-color: var(--focus); outline: none; }
+.checkin-space-field .field-help { margin: 0; }
+@keyframes care-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
 
 /* Empty state */
 .universe-empty-overlay { position: absolute; z-index: 4; left: 0; right: 0; bottom: 7.4rem; display: grid; place-items: center; padding: 0 1rem; text-align: center; pointer-events: none; }
@@ -736,6 +765,8 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 
 @media (max-width: 759px) {
   .world-hud { top: 3.7rem; }
+  .care-box { top: 6.4rem; max-height: calc(100dvh - 11rem); }
+  .universe-shell:not([data-zone="none"]) .care-box { left: 50%; }
   .home-yard-wrap { top: 6rem; bottom: 5.6rem; padding: 0; }
   .pet-slot { width: 15%; }
   .universe-shell:not([data-zone="none"]) .home-yard-wrap { right: 0; bottom: calc(62dvh + 0.6rem); }
