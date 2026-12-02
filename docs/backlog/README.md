@@ -67,7 +67,7 @@ S ≈ 1–2 ngày, M ≈ 3–5 ngày, L ≈ 1–2 tuần, XL nên tách nhỏ tr
 | LD-6.2 | Chương theo năm | P1 | M | 2 | LD-6.1 | — | Backlog |
 | LD-7.1 | Kỷ vật từ chuyến đi và kỷ niệm | P2 | M | 3 | LD-5.1 | — | Backlog |
 | LD-7.2 | Thói quen của vịt gắn với lịch sử | P2 | M | 3 | LD-1.1 | — | Backlog |
-| LD-7.3 | Sổ tay của vịt | P2 | M | 3 | LD-7.1, PR #22 | Q8 | Backlog |
+| LD-7.3 | Sổ tay của vịt | P2 | M | 3 | LD-7.1, nhánh `phase-4-ai-archivist` (PR #22 đã đóng) | Q8 | Backlog |
 | LD-8.1 | Presence: biết người kia đang mở app | P1 | S | 2 | — | — | Backlog |
 | LD-8.2 | PWA và web push | P1 | L | 2 | LD-2.2 | — | Backlog |
 | LD-8.3 | Giao diện vi / ko / en | P1 | L | 2 | — | Q6 | Backlog |

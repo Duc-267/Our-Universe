@@ -93,6 +93,6 @@ Biến màn hình `/universe` từ “bầu trời + thanh bên” thành một 
 
 **Ghi chú kỹ thuật.** Chủ yếu thay đổi `universe-view.tsx` và CSS. Thay đổi bố cục đang chưa commit trên nhánh `phase-4-ai-archivist` (canvas khóa theo viewport, cột phải tự cuộn) là bước trung gian; story này thay thế cột phải đó.
 
-**Đã làm (PR #24).** Dock năm vùng cộng nút “New memory” ở giữa; ngăn kéo bên phải trên desktop, tấm trượt từ dưới trên điện thoại; chấm nhỏ ở Pond (Same Moment đang mở), Plans (quest đang mở), Mailbox (capsule mở được). Escape đóng và trả focus. Trạng thái Archive chưa có panel trong nhánh này vì #22 chưa merge.
+**Đã làm (PR #24).** Dock năm vùng cộng nút “New memory” ở giữa; ngăn kéo bên phải trên desktop, tấm trượt từ dưới trên điện thoại; chấm nhỏ ở Pond (Same Moment đang mở), Plans (quest đang mở), Mailbox (capsule mở được). Escape đóng và trả focus. Archive không có panel vì PR #22 đã đóng không merge (xem LD-7.3).
 
 **Ngoài phạm vi.** Thiết kế lại từng panel bên trong.

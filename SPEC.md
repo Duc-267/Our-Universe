@@ -10,7 +10,7 @@ Sản phẩm chuyển hướng thành **The Little Duck** — một cozy game ch
 - PRD (gap analysis, guardrail, release, câu hỏi mở): [`docs/product/little-duck-prd.md`](docs/product/little-duck-prd.md)
 - Story: [`docs/backlog/README.md`](docs/backlog/README.md)
 
-Đã giao (trên `main`): Phase 0, Phase 1, Phase 2, toàn bộ Phase 3 (Epic 3.1–3.9). Epic 4.1 AI Archivist đã xong ở PR [#22](https://github.com/Duc-267/Our-Universe/pull/22), chưa merge; migration của nó đã chạy trên database. Bản production của `main` chạy trên Vercel Hobby.
+Đã giao (trên `main`): Phase 0, Phase 1, Phase 2, toàn bộ Phase 3 (Epic 3.1–3.9). Epic 4.1 AI Archivist được làm ở PR [#22](https://github.com/Duc-267/Our-Universe/pull/22) và đóng không merge ngày 2026-12-02; migration của nó đã chạy trên database nên file vẫn nằm trong `supabase/migrations/`, còn giao diện thì không có. Bản production của `main` chạy trên Vercel Hobby.
 
 Phần còn lại của tài liệu này giữ làm bản ghi Phase 0–4. Khi có mâu thuẫn, PRD Little Duck được ưu tiên. Cụ thể:
 
@@ -255,7 +255,7 @@ AI Archivist + Monthly Story + Couple Wrapped.
 - Release 2 “Ngôi nhà nhỏ” (P1): thư ảnh và voice note, Duck Home, Duck Explorer, Promise Stars, presence, PWA và web push, giao diện vi / ko / en.
 - Release 3 “Chuyện của vịt” (P2): kỷ vật, thói quen của vịt, sổ tay của vịt.
 
-Trạng thái các phase: 0–3 đã xong; 4.1 chờ merge PR #22; 4.2–4.6 chuyển xuống Later; Phase 5 là ưu tiên tiếp theo. Story ở `docs/backlog/`.
+Trạng thái các phase: 0–3 đã xong; 4.1 đã đóng không merge (PR #22); 4.2–4.6 chuyển xuống Later; Phase 5 là ưu tiên tiếp theo. Story ở `docs/backlog/`.
 
 ---
 

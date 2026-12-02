@@ -2,12 +2,12 @@
 
 - Trạng thái: Draft chờ PO xác nhận các câu hỏi mở ở mục 10
 - Ngày: 2026-11-25 · cập nhật 2026-12-02 (bỏ chủ đề vũ trụ, xem mục 1)
-- Nguồn: [`little-duck-brief.md`](little-duck-brief.md), mã nguồn `main` tại `d618815` và PR [#22](https://github.com/Duc-267/Our-Universe/pull/22) (AI Archivist, chưa merge)
+- Nguồn: [`little-duck-brief.md`](little-duck-brief.md), mã nguồn `main` tại `d618815` và PR [#22](https://github.com/Duc-267/Our-Universe/pull/22) (AI Archivist, đã đóng không merge ngày 2026-12-02)
 - Story: [`../backlog/README.md`](../backlog/README.md)
 
 ## 1. Bối cảnh
 
-Our Universe đã đi hết Phase 0–3 trong `SPEC.md`: hai người cùng một universe, kỷ niệm thành sao, capsule, check-in cảm xúc, Same Moment, quest, chuyến đi thành hành tinh, ngày kỷ niệm thành mặt trăng, chòm sao, memory gravity, cosmic event và future dream. Epic 4.1 (bản tóm tắt archive) đã xong ở PR #22 và migration đã chạy trên database thật.
+Our Universe đã đi hết Phase 0–3 trong `SPEC.md`: hai người cùng một universe, kỷ niệm thành sao, capsule, check-in cảm xúc, Same Moment, quest, chuyến đi thành hành tinh, ngày kỷ niệm thành mặt trăng, chòm sao, memory gravity, cosmic event và future dream. Epic 4.1 (bản tóm tắt archive) được làm ở PR #22, sau đó đóng không merge ngày 2026-12-02; migration của nó đã chạy trên database thật nên bảng `archive_summaries` vẫn còn nhưng app hiện không dùng.
 
 Brief mới đổi trọng tâm: từ “bản đồ vũ trụ lưu kỷ niệm” sang **cozy game cho hai người yêu xa**, với chú vịt 2D là nhân vật trung tâm sống trong một thế giới nhỏ có nhà, vườn, bầu trời và hành tinh. Phần lớn dữ liệu và luật đã có vẫn dùng được; thứ thay đổi là cách thế giới được trình bày và ba khả năng mới: **thư**, **vườn**, **dấu chạm**.
 
@@ -68,7 +68,7 @@ Lưu ý: con vật rũ xuống khi một người *tự chọn* mood “buồn�
 | Cùng mở app thì vịt chào | Realtime chỉ làm mới dữ liệu | Chưa có presence |
 | Duck Home | Không có | Toàn bộ |
 | Duck Explorer | Chạm tờ ghim chuyến đi trong Plans mở dialog chi tiết | Chưa có chuyến đi thăm, chưa có “chương” |
-| Duck Lore | Archive (PR #22) đếm lại lịch sử bằng câu chữ thực tế | Chưa có kỷ vật hay thói quen |
+| Duck Lore | Archive (PR #22, đã đóng) từng đếm lại lịch sử bằng câu chữ thực tế; chỉ còn bảng và hàm trong database | Chưa có kỷ vật hay thói quen |
 | Thông báo | Không có | Web push cần PWA và service worker |
 | Ngôn ngữ | UI tiếng Anh | Cặp Việt – Hàn có thể cần vi / ko |
 
@@ -186,7 +186,7 @@ Mỗi câu có đề xuất mặc định. Story liên quan chỉ được đán
 | Q5 | Capsule và thư hẹn giờ gộp làm một? | Giữ capsule cũ đọc được như bây giờ. Sau LD-2.2, nút “tạo capsule” đổi thành “thư hẹn giờ”. Không chuyển dữ liệu trong Release 1. | LD-2.2 |
 | Q6 | Ngôn ngữ giao diện? | vi, ko, en; mỗi người tự chọn | LD-8.3 |
 | Q7 | Kéo Silent Touch lên P0? | Có | LD-4.x |
-| Q8 | Merge PR #22 (archive) bây giờ? | Có, merge như hiện tại; sau này đưa vào “Sổ tay của vịt” (LD-7.3) | LD-7.3 |
+| Q8 | Merge PR #22 (archive) bây giờ? | **Đã quyết (2026-12-02): không.** PR #22 đóng, nhánh `phase-4-ai-archivist` giữ lại; nếu làm LD-7.3 thì dựng lại từ nhánh đó | LD-7.3 |
 | Q9 | Sáng/chiều/tối theo giờ người xem hay giờ chung của cặp? | Giờ người xem, kèm dòng nhỏ “Ở chỗ người ấy đang 21:10” | LD-0.3 |
 | Q10 | Ai đặt tên vịt? | Một trong hai người đặt; người kia có thể đổi; tên mặc định “Vịt” | LD-1.6 |
 | Q11 | Có thêm analytics không, công cụ nào? | Chưa thêm trong Release 1; nếu thêm thì chỉ gửi sự kiện ẩn danh, không gửi nội dung | — |
