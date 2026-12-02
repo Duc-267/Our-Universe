@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { isAnimal } from "@/features/pets/animals";
 import { appOrigin } from "@/lib/supabase/env";
 import { currentCoupleId, requireUser } from "@/lib/auth";
 
@@ -27,6 +28,11 @@ export async function createCouple(formData: FormData) {
     p_timezone: timezone,
   });
   if (error) redirect("/couple/new?error=failed");
+  // The animal is optional; the creator is a duck until they choose.
+  const animal = field(formData, "animal");
+  if (isAnimal(animal)) {
+    await supabase.from("profiles").update({ animal }).eq("id", userId);
+  }
   redirect("/universe");
 }
 

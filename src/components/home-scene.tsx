@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CoupleSky, DuckPose, SkyWeather } from "@/features/checkin/weather";
+import type { CoupleSky, SkyWeather } from "@/features/checkin/weather";
 import { categoryColor } from "@/features/memory/palette";
-import { Duck, type DuckCheer } from "./duck";
+import type { Animal } from "@/features/pets/animals";
+import { describePair, directPair, directSolo, type PairScene, type Who } from "@/features/pets/scene";
+import { Pet, type PetCheer } from "./pet";
 import { ZONE_LABELS, type WorldZone } from "./world-zones";
 
 const VIEW_W = 640;
@@ -20,8 +22,6 @@ const HOTSPOTS: Record<WorldZone, Box> = {
 };
 
 const YARD_ZONES: WorldZone[] = ["plans", "home", "mailbox", "garden", "pond"];
-
-const DUCK_SPOT = { x: 470, y: 318 };
 
 /** Flower slots on the garden bed, front row last so it overlaps the back row. */
 const FLOWER_SLOTS = [
@@ -70,15 +70,50 @@ function useReducedMotion() {
   return reduced;
 }
 
-function useDuckPose(poses: DuckPose[], reduced: boolean): DuckPose | "still" {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (reduced || poses.length < 2) return;
-    const timer = window.setInterval(() => setIndex((current) => current + 1), 3600);
-    return () => window.clearInterval(timer);
-  }, [poses.length, reduced]);
-  if (reduced) return "still";
-  return poses[index % Math.max(poses.length, 1)] ?? "look";
+export type Companion = {
+  name: string;
+  animal: Animal;
+  /** Today's mood, or null when they have not checked in. */
+  mood: string | null;
+};
+
+function PondPets({
+  me,
+  them,
+  scene,
+  cheer,
+  reduced,
+}: {
+  me: Companion;
+  them: Companion | null;
+  scene: PairScene;
+  cheer: PetCheer | null;
+  reduced: boolean;
+}) {
+  const pets: { who: Who; companion: Companion }[] = [{ who: "me", companion: me }];
+  if (them) pets.push({ who: "them", companion: them });
+  const caption = describePair(scene, { me: me.name, them: them?.name ?? "Your partner" });
+  return (
+    <div className="home-pets" data-act={scene.act}>
+      <p className="sr-only" role="status">{caption}</p>
+      {pets.map(({ who, companion }) => (
+        <div
+          key={who}
+          className="pet-slot"
+          data-who={who}
+          data-slot={scene.primary === who ? "primary" : "other"}
+        >
+          <div className="pet-flip">
+            <Pet
+              animal={companion.animal}
+              pose={reduced && scene.poses[who] === "look" ? "still" : scene.poses[who]}
+              cheer={reduced ? null : cheer}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function FlowerArt({ color, bright }: { color: string; bright: boolean }) {
@@ -111,6 +146,8 @@ export function HomeScene({
   extraMemories,
   boardNotes,
   sky,
+  me,
+  them,
   celebration,
   activeZone,
   selectedMemoryId,
@@ -124,24 +161,26 @@ export function HomeScene({
   extraMemories: number;
   boardNotes: BoardNote[];
   sky: CoupleSky;
+  me: Companion;
+  them: Companion | null;
   celebration: string | null;
   activeZone: WorldZone | null;
   selectedMemoryId: string | null;
   bornId: string | null;
-  cheer: DuckCheer | null;
+  cheer: PetCheer | null;
   mailReady: boolean;
   onZone: (zone: WorldZone) => void;
   onMemory: (memoryId: string) => void;
 }) {
   const [hovered, setHovered] = useState<WorldZone | null>(null);
   const reduced = useReducedMotion();
-  const pose = useDuckPose(sky.poses, reduced);
+  const scene = them ? directPair(me.mood, them.mood) : directSolo(me.mood);
   const weather: SkyWeather = sky.tints.find((tint) => tint !== "quiet") ?? "quiet";
   const lit = (zone: WorldZone) => zone === activeZone || zone === hovered;
   const zoneClass = (zone: WorldZone) => `yard-zone${lit(zone) ? " is-lit" : ""}`;
 
   return (
-    <div className="home-scene" data-weather={weather} role="group" aria-label="Your home: a house with a garden, a pond, a mailbox, and a plans board">
+    <div className="home-scene" data-weather={weather} role="group" aria-label="Your home: a house with a garden, a pond with your two animals, a mailbox, and a plans board">
       <div className="home-sky" aria-hidden="true">
         <span className="home-sun" />
         <span className="home-cloud home-cloud-a" />
@@ -361,9 +400,7 @@ export function HomeScene({
             </span>
           )}
 
-          <div className="home-duck" style={{ left: pct(DUCK_SPOT.x, VIEW_W), top: pct(DUCK_SPOT.y, VIEW_H) }}>
-            <Duck pose={pose} cheer={reduced ? null : cheer} />
-          </div>
+          <PondPets me={me} them={them} scene={scene} cheer={cheer} reduced={reduced} />
         </div>
       </div>
     </div>

@@ -4,9 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { saveCheckin } from "@/features/checkin/actions";
 import { CHECKIN_MOODS, moodEmoji, moodLabel } from "@/features/checkin/moods";
+import { poseForMood } from "@/features/checkin/weather";
 import { preparePhoto } from "@/features/media/prepare";
+import type { Animal } from "@/features/pets/animals";
 import { uploadCheckinPhoto } from "@/features/media/upload";
 import { createClient } from "@/lib/supabase/client";
+import { Pet } from "./pet";
 import { PhotoField } from "./photo-field";
 
 export type CheckinRow = {
@@ -33,10 +36,12 @@ export function CheckInPanel({
   coupleId,
   today,
   checkins,
+  animals,
 }: {
   coupleId: string;
   today: string;
   checkins: CheckinRow[];
+  animals: { me: Animal; them: Animal | null };
 }) {
   const router = useRouter();
   const todays = checkins.filter((row) => row.localDate === today);
@@ -79,6 +84,9 @@ export function CheckInPanel({
         <h2 id="checkin-heading">How is today?</h2>
         <div className="checkin-pair">
           <div className="checkin-person">
+            <span className="checkin-pet" aria-hidden="true">
+              <Pet animal={animals.me} pose={poseForMood(mine?.mood)} cheer={null} />
+            </span>
             <span className="checkin-face" aria-hidden="true">{mine ? moodEmoji(mine.mood) : "·"}</span>
             <span className="checkin-who">You</span>
             <span className="checkin-mood">{mine ? moodLabel(mine.mood) : "Not yet"}</span>
@@ -98,6 +106,11 @@ export function CheckInPanel({
           </div>
           <span className="checkin-link" aria-hidden="true">♥</span>
           <div className="checkin-person">
+            {animals.them && (
+              <span className="checkin-pet" aria-hidden="true">
+                <Pet animal={animals.them} pose={poseForMood(partner?.mood)} cheer={null} />
+              </span>
+            )}
             <span className="checkin-face" aria-hidden="true">{partner ? moodEmoji(partner.mood) : "·"}</span>
             <span className="checkin-who">{partner?.authorName ?? "Your partner"}</span>
             <span className="checkin-mood">{partner ? moodLabel(partner.mood) : "Not yet"}</span>

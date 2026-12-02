@@ -2,7 +2,9 @@
 
 Làm cho chú vịt có đời sống riêng: làm việc nhỏ theo giờ, phản ứng với mood và với cái chạm của người dùng, lớn dần cùng mối quan hệ. Không có nghĩa vụ chăm sóc (G1, G2).
 
-Hiện trạng: SVG vịt vẽ bằng code trong `duck.tsx`, đặt trên hồ trong `home-scene.tsx`, 7 pose theo mood (`features/checkin/weather.ts`), nhảy khi có kỷ niệm mới (`data-cheer="memory"`), bay tim khi check-in (`data-cheer="checkin"`).
+Hiện trạng (sau PR #24): không còn một chú vịt chung. Mỗi người là một con vật, vịt hoặc ếch (`profiles.animal`, `src/components/pet.tsx`), cùng ở trên hồ trong `home-scene.tsx`. Mỗi con theo mood của chủ nó qua 13 pose (`features/checkin/weather.ts`); `features/pets/scene.ts` quyết định hai con phản ứng với nhau: bơi chung khi cả hai vui, ngồi sát khi một người buồn hay căng thẳng, giữ khoảng cách khi “cần không gian”, đi theo với bông hoa khi một người giận hay hờn dỗi. Nhảy khi có kỷ niệm mới (`data-cheer="memory"`), bay tim khi check-in (`data-cheer="checkin"`). Xem `docs/requirements/phase-5-animal-companions.md`.
+
+**Ảnh hưởng tới các story dưới đây (cập nhật 2026-12-02).** “Vịt” trong LD-1.x nghĩa là con vật của từng người: hoạt động, nhịp sống theo giờ (LD-1.1), vuốt ve và tặng tim (LD-1.3), tên riêng (LD-1.6) áp dụng cho mỗi con. Việc lớn dần (LD-1.4) tính theo mối quan hệ nên áp dụng cho cả hai con cùng lúc. LD-1.2 đã có phần “hai mood khác nhau”: không còn một con luân phiên hai biểu cảm, mà hai con mỗi con một biểu cảm; câu chú thích “của ai” không còn cần thiết. Danh sách mood là 13 (thêm giận, hờn dỗi, tinh nghịch, ấm áp, biết ơn).
 
 ---
 
@@ -38,10 +40,10 @@ Hiện trạng: SVG vịt vẽ bằng code trong `duck.tsx`, đặt trên hồ t
 
 **Tiêu chí chấp nhận**
 
-1. Chạm vào hồ hoặc vịt mở bảng chọn mood nhỏ với 8 mood hiện có; một chạm là lưu (dùng lại `save_checkin`, vẫn một check-in mỗi người mỗi ngày, sửa được trong ngày).
+1. Chạm vào hồ hoặc vịt mở bảng chọn mood nhỏ với 13 mood hiện có; một chạm là lưu (dùng lại `save_checkin`, vẫn một check-in mỗi người mỗi ngày, sửa được trong ngày).
 2. Ghi chú và ảnh của check-in vẫn có, nhưng là tùy chọn “thêm vài dòng”.
 3. Mỗi mood có biểu cảm riêng ngoài tư thế: mắt, má hồng, lông mày, và một đạo cụ nhỏ (chăn cho “mệt”, bong bóng cho “cần không gian”, tim cho “nhớ”).
-4. Khi hai người có mood khác nhau, vịt luân phiên hai biểu cảm (đã có cho tư thế). Có chú thích nhỏ cho biết mỗi biểu cảm là của ai.
+4. Khi hai người có mood khác nhau, mỗi con vật mang biểu cảm của chủ nó và phản ứng với con kia (phần này đã có, xem requirement `phase-5-animal-companions.md`). Phần còn lại của story: chọn mood bằng một chạm ngay trên con vật của mình.
 5. Người kia đang mở app thấy biểu cảm đổi qua realtime mà không cần tải lại (realtime `daily_checkins` đã có).
 6. Không có câu chữ nào đánh giá mood (“Hôm nay bạn không vui à?”) (G3, G4).
 

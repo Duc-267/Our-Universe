@@ -13,6 +13,8 @@ Brief mới đổi trọng tâm: từ “bản đồ vũ trụ lưu kỷ niệm�
 
 **Cập nhật 2026-12-02 — bỏ chủ đề vũ trụ.** PO muốn giao diện đơn giản và thân thuộc, không còn không gian, sao, hành tinh. Sản phẩm đổi tên hiển thị thành **Our Little Home** và thế giới là một ngôi nhà nhỏ có vườn, hồ và hộp thư dưới ánh sáng ban ngày (PR [#24](https://github.com/Duc-267/Our-Universe/pull/24), `docs/requirements/phase-5-living-world.md`). Chỉ thay đổi hình ảnh và chữ hiển thị: tên bảng, loại vật thể, hàm RPC, đường dẫn `/universe` và bucket `universe-media` giữ nguyên. Các từ cũ trong tài liệu này (“sao”, “hành tinh”, “mặt trăng”, “chòm sao”, “cosmic event”) chỉ tên dữ liệu bên dưới; trên giao diện chúng là kỷ niệm/bông hoa, chuyến đi ghim, ngày kỷ niệm năm, album và ngày ăn mừng. Brief gốc ([`little-duck-brief.md`](little-duck-brief.md)) giữ nguyên làm lịch sử.
 
+**Cập nhật 2026-12-02 — mỗi người một con vật.** PO muốn mỗi người là một con vật riêng (ví dụ một người là vịt, người kia là ếch) với cùng bộ biểu cảm, thay cho một chú vịt chung. Hai con cùng sống trên hồ và phản ứng với nhau theo mood: cùng vui thì bơi chung, một người buồn hay căng thẳng thì con kia ngồi sát, một người giận thì con kia đi theo với bông hoa rồi đứng cạnh nhau. Thêm năm mood: giận, hờn dỗi, tinh nghịch, ấm áp, biết ơn. Các mục “vịt” bên dưới nghĩa là con vật của từng người; xem `docs/requirements/phase-5-animal-companions.md` và LD-1.
+
 Người dùng chính là một cặp Việt Nam – Hàn Quốc (UTC+7 và UTC+9).
 
 ## 2. Mục tiêu và không phải mục tiêu
@@ -46,14 +48,14 @@ Mọi story phải đạt các guardrail dưới đây trước khi coi là xong
 | G7 | Mọi hoạt ảnh tôn trọng `prefers-reduced-motion`. Mọi thao tác trong cảnh có đường thay thế bằng bàn phím hoặc danh sách. | Test reduced motion và bàn phím. |
 | G8 | Nội dung riêng tư (thư chưa tới hạn, ảnh, voice) bị ẩn ở tầng database (RLS / hàm private), không chỉ ở UI. Thông báo đẩy không chứa nội dung. | Test SQL với vai người nhận trước hạn. |
 
-Lưu ý: vịt rũ xuống khi một người *tự chọn* mood “buồn” (đã có) không vi phạm G1, vì đó là cảm xúc người dùng chủ động chia sẻ, không phải hình phạt.
+Lưu ý: con vật rũ xuống khi một người *tự chọn* mood “buồn” (đã có) không vi phạm G1, vì đó là cảm xúc người dùng chủ động chia sẻ, không phải hình phạt. Tương tự với “giận” và “hờn dỗi”: con của người đó phồng má, con kia đi theo với bông hoa rồi đứng cạnh nhau. Đó là cử chỉ yêu thương, không phải lời trách; không bao giờ đếm hay so sánh ai giận nhiều hơn (G3, G4), và không có đoạn nào kết thúc với hai con rời nhau.
 
 ## 4. Hiện trạng so với brief (gap analysis)
 
 | Brief | Đã có trong code | Khoảng trống |
 |---|---|---|
-| Vịt 2D trung tâm | SVG vịt vẽ bằng code (`duck.tsx`) bơi trên hồ trong sân nhà (`home-scene.tsx`), 7 pose: look, bounce, glide, droop, fidget, rest, lean; nhảy khi có kỷ niệm mới; bay tim khi check-in | Chưa có hoạt động theo giờ, chưa tương tác trực tiếp, chưa lớn dần, chưa có tên |
-| Duck Mood | Check-in 8 mood/ngày/người quyết định pose và màu trời (`features/checkin/weather.ts`) | Chọn mood phải mở ngăn kéo Pond; biểu cảm còn ít (chủ yếu tư thế) |
+| Nhân vật 2D (mỗi người một con) | **Đã có:** SVG vịt và ếch vẽ bằng code (`pet.tsx`), mỗi người chọn con của mình, cùng bơi trên hồ trong `home-scene.tsx`. 13 pose: look, bounce, glide, droop, fidget, rest, lean, fume, sulk, play, snuggle, bow, offer; nhảy khi có kỷ niệm mới; bay tim khi check-in | Chưa có hoạt động theo giờ, chưa tương tác trực tiếp, chưa lớn dần, chưa có tên riêng, chưa có con vật khác ngoài vịt và ếch |
+| Duck Mood | Check-in 13 mood/ngày/người; mỗi mood quyết định pose con vật của người đó và màu trời; `features/pets/scene.ts` quyết định hai con phản ứng với nhau (bơi chung, ngồi sát, giữ khoảng cách, đi theo với bông hoa) | Chọn mood phải mở ngăn kéo Pond; chưa chọn ngay trên con vật |
 | Time & Weather | “Thời tiết” theo mood (trời nắng ấm, mưa, …); cảnh luôn là ban ngày | Chưa có sáng/chiều/tối theo giờ thật; chỉ có một múi giờ cho cả cặp (`couple_settings.timezone`) |
 | Thế giới có nhà, vườn, hồ | **Đã có (PR #24):** sân nhà phẳng có ngôi nhà, bảng kế hoạch, hộp thư, luống hoa, hồ có vịt; năm vùng Pond, Garden, Plans, Home, Mailbox | Chưa có bên trong nhà; chưa đổi theo giờ trong ngày |
 | Duck Mail | Secret capsule: một tin nhắn khóa tới ngày mở, người kia thấy vật thể nhưng không thấy nội dung | Chưa có thư gửi đích danh, gửi ngay, hộp thư, phản ứng khi mở, lưu thành kỷ vật, ảnh trong thư, voice note |

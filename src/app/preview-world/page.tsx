@@ -1,6 +1,8 @@
 import { AppHeader } from "@/components/app-header";
 import { UniverseView, type UniverseMemory } from "@/components/universe-view";
+import { skyFromMoods } from "@/features/checkin/weather";
 import type { RelationshipAge } from "@/features/couple/age";
+import { isAnimal, type Animal } from "@/features/pets/animals";
 
 const CATEGORIES = ["everyday", "date", "trip", "funny", "special", "difficult", "random"];
 const ICONS = ["heart", "star", "coffee", "camera", "music", "moon", "flower", "plane"];
@@ -51,10 +53,26 @@ const memories: UniverseMemory[] = TITLES.map((title, i) => ({
 export default async function PreviewWorld({
   searchParams,
 }: {
-  searchParams: Promise<{ empty?: string; ready?: string }>;
+  searchParams: Promise<{
+    empty?: string;
+    ready?: string;
+    me?: string;
+    them?: string;
+    mine?: string;
+    theirs?: string;
+    solo?: string;
+    zone?: string;
+  }>;
 }) {
-  const { empty, ready } = await searchParams;
+  const { empty, ready, me, them, mine, theirs, solo, zone } = await searchParams;
   const isEmpty = empty === "1";
+  const today = "2026-11-25";
+  const myAnimal: Animal = isAnimal(mine) ? mine : "duck";
+  const theirAnimal: Animal = isAnimal(theirs) ? theirs : "frog";
+  const checkins = [
+    me ? { id: "c-me", authorUserId: "u1", authorName: "Minh", localDate: today, mood: me, note: null, isMine: true, thumbUrl: null, fullPath: null } : null,
+    them ? { id: "c-them", authorUserId: "u2", authorName: "Ji-woo", localDate: today, mood: them, note: null, isMine: false, thumbUrl: null, fullPath: null } : null,
+  ].filter((row) => row !== null);
   return (
     <main className="universe-page">
       <AppHeader coupleName="Minh & Ji-woo" />
@@ -134,9 +152,13 @@ export default async function PreviewWorld({
         initialTripId={null}
         initialDreamId={null}
         initialConstellationId={null}
-        today="2026-11-25"
-        checkins={[]}
-        sky={{ tints: ["quiet"], poses: ["look"] }}
+        today={today}
+        checkins={checkins}
+        sky={skyFromMoods(checkins.map((row) => row.mood))}
+        myName="Minh"
+        myAnimal={myAnimal}
+        partner={solo === "1" ? null : { name: "Ji-woo", animal: theirAnimal }}
+        initialZone={zone === "pond" || zone === "home" ? zone : null}
       />
     </main>
   );

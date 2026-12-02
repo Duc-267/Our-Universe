@@ -10,6 +10,7 @@ import type { CosmicEventRow } from "@/components/cosmic-events-panel";
 import type { DreamRow } from "@/components/dream-panel";
 import { todayInZone, computeRelationshipAge } from "@/features/couple/age";
 import { skyFromMoods } from "@/features/checkin/weather";
+import { resolveAnimal } from "@/features/pets/animals";
 import type { QuestResponseType, QuestRewardKind } from "@/features/quest/catalog";
 import { signedUrlMap } from "@/features/media/urls";
 import { currentCoupleId, requireUser } from "@/lib/auth";
@@ -67,7 +68,7 @@ export default async function UniversePage({
         .eq("id", coupleId)
         .single(),
       supabase.from("couple_settings").select("timezone").eq("couple_id", coupleId).single(),
-      supabase.from("couple_members").select("user_id").eq("couple_id", coupleId),
+      supabase.from("couple_members").select("user_id, member_role").eq("couple_id", coupleId),
       supabase
         .from("memories")
         .select(
@@ -194,8 +195,18 @@ export default async function UniversePage({
   }
 
   const memberIds = members.data.map((member) => member.user_id);
-  const profiles = await supabase.from("profiles").select("id, display_name").in("id", memberIds);
+  const profiles = await supabase.from("profiles").select("id, display_name, animal").in("id", memberIds);
   if (profiles.error) throw new Error("Could not load members.");
+  const animalByUser = new Map(
+    members.data.map((member) => [
+      member.user_id,
+      resolveAnimal(
+        profiles.data.find((profile) => profile.id === member.user_id)?.animal,
+        member.member_role,
+      ),
+    ]),
+  );
+  const partnerMember = members.data.find((member) => member.user_id !== userId) ?? null;
 
   const nameByUser = new Map(profiles.data.map((profile) => [profile.id, profile.display_name]));
   const stars = objects.data.filter((object) => object.memory_id);
@@ -571,6 +582,16 @@ export default async function UniversePage({
         initialConstellationId={constellation ?? null}
         today={today}
         sky={skyFromMoods(todaysMoods)}
+        myName={nameByUser.get(userId) || "You"}
+        myAnimal={animalByUser.get(userId) ?? "duck"}
+        partner={
+          partnerMember
+            ? {
+                name: nameByUser.get(partnerMember.user_id) || "Your partner",
+                animal: animalByUser.get(partnerMember.user_id) ?? "frog",
+              }
+            : null
+        }
         checkins={checkins.data.map((row) => ({
           id: row.id,
           authorUserId: row.author_user_id,

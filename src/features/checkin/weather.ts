@@ -1,11 +1,23 @@
 import { isCheckinMood, type CheckinMood } from "./moods";
 
 export type SkyWeather = "quiet" | "warm" | "clear" | "rain" | "restless" | "still" | "tender";
-export type DuckPose = "look" | "bounce" | "glide" | "droop" | "fidget" | "rest" | "lean";
+export type PetPose =
+  | "look"
+  | "bounce"
+  | "glide"
+  | "droop"
+  | "fidget"
+  | "rest"
+  | "lean"
+  | "fume"
+  | "sulk"
+  | "play"
+  | "snuggle"
+  | "bow"
+  | "offer";
 
 export type CoupleSky = {
   tints: SkyWeather[];
-  poses: DuckPose[];
 };
 
 const WEATHER: Record<CheckinMood, SkyWeather> = {
@@ -17,9 +29,14 @@ const WEATHER: Record<CheckinMood, SkyWeather> = {
   tired: "still",
   need_space: "still",
   miss_you: "tender",
+  angry: "restless",
+  sulky: "still",
+  playful: "clear",
+  cozy: "tender",
+  thankful: "warm",
 };
 
-const POSE: Record<CheckinMood, DuckPose> = {
+const POSE: Record<CheckinMood, PetPose> = {
   happy: "bounce",
   excited: "bounce",
   calm: "glide",
@@ -28,6 +45,11 @@ const POSE: Record<CheckinMood, DuckPose> = {
   tired: "rest",
   need_space: "rest",
   miss_you: "lean",
+  angry: "fume",
+  sulky: "sulk",
+  playful: "play",
+  cozy: "snuggle",
+  thankful: "bow",
 };
 
 export const SKY_TINT: Record<SkyWeather, string | null> = {
@@ -40,12 +62,14 @@ export const SKY_TINT: Record<SkyWeather, string | null> = {
   tender: "rgba(255, 128, 176, 0.13)",
 };
 
-/** Both of today's moods shape the sky. Matching moods share one pose; different moods alternate. */
+/** One person's mood picks their animal's pose. No check-in is a curious, unhurried look. */
+export function poseForMood(mood: string | null | undefined): PetPose {
+  return mood && isCheckinMood(mood) ? POSE[mood] : "look";
+}
+
+/** Both of today's moods shape the sky; their tints stack. No check-in leaves a quiet sky. */
 export function skyFromMoods(moods: string[]): CoupleSky {
   const known = [...new Set(moods.filter(isCheckinMood))];
-  if (known.length === 0) return { tints: ["quiet"], poses: ["look"] };
-  return {
-    tints: known.map((mood) => WEATHER[mood]),
-    poses: known.map((mood) => POSE[mood]),
-  };
+  if (known.length === 0) return { tints: ["quiet"] };
+  return { tints: known.map((mood) => WEATHER[mood]) };
 }

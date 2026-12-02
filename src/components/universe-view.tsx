@@ -23,8 +23,10 @@ import { deleteMemory, type DeleteMemoryState } from "@/features/memory/actions"
 import { memoryIcon } from "@/features/memory/icons";
 import { categoryColor, STICKER_INK } from "@/features/memory/palette";
 import { createClient } from "@/lib/supabase/client";
-import type { DuckCheer } from "./duck";
+import type { Animal } from "@/features/pets/animals";
+import { AnimalPicker } from "./animal-picker";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
+import type { PetCheer } from "./pet";
 import { WorldDock, ZoneDrawer, type WorldZone } from "./world-zones";
 
 export type UniverseMemory = {
@@ -102,6 +104,11 @@ type Props = {
   today: string;
   checkins: CheckinRow[];
   sky: CoupleSky;
+  myName: string;
+  myAnimal: Animal;
+  partner: { name: string; animal: Animal } | null;
+  /** Opens a zone drawer on load. Only the public preview page uses it. */
+  initialZone?: WorldZone | null;
 };
 
 const initialDeleteState: DeleteMemoryState = { ok: false, error: null };
@@ -198,6 +205,10 @@ export function UniverseView({
   today,
   checkins,
   sky,
+  myName,
+  myAnimal,
+  partner,
+  initialZone,
 }: Props) {
   const router = useRouter();
   const initialSelection: Selection = initialSelectedId
@@ -220,10 +231,12 @@ export function UniverseView({
   const [selected, setSelected] = useState<Selection>(initialSelection);
   const [seenSelection, setSeenSelection] = useState(initialSelection?.id ?? null);
   const [bornId, setBornId] = useState<string | null>(initialSelection?.id ?? null);
-  const [cheer, setCheer] = useState<DuckCheer | null>(initialSelectedId ? "memory" : null);
+  const [cheer, setCheer] = useState<PetCheer | null>(initialSelectedId ? "memory" : null);
+  const [chosenAnimal, setChosenAnimal] = useState<Animal | null>(null);
+  const myCurrentAnimal = chosenAnimal ?? myAnimal;
   const knownIds = useRef<Set<string> | null>(null);
   const seenCheckins = useRef<string | null>(null);
-  const [zone, setZone] = useState<WorldZone | null>(null);
+  const [zone, setZone] = useState<WorldZone | null>(initialZone ?? null);
   const zoneTrigger = useRef<HTMLElement | null>(null);
 
   const toggleZone = (next: WorldZone) => {
@@ -441,6 +454,19 @@ export function UniverseView({
   if (openQuest) dots.plans = "a quest is open";
   if (readyCapsules > 0) dots.mailbox = readyCapsules === 1 ? "a capsule is ready" : `${readyCapsules} capsules are ready`;
   const isEmpty = memories.length === 0 && capsules.length === 0;
+  const todaysCheckins = checkins.filter((row) => row.localDate === today);
+  const me = {
+    name: myName,
+    animal: myCurrentAnimal,
+    mood: todaysCheckins.find((row) => row.isMine)?.mood ?? null,
+  };
+  const them = partner
+    ? {
+        name: partner.name,
+        animal: partner.animal,
+        mood: todaysCheckins.find((row) => !row.isMine)?.mood ?? null,
+      }
+    : null;
 
   return (
     <div className="universe-shell" data-zone={zone ?? "none"}>
@@ -451,6 +477,8 @@ export function UniverseView({
           extraMemories={Math.max(0, memories.length - flowers.length)}
           boardNotes={boardNotes}
           sky={sky}
+          me={me}
+          them={them}
           celebration={skyEvent}
           activeZone={zone}
           selectedMemoryId={selected?.kind === "star" ? selected.id : null}
@@ -500,7 +528,12 @@ export function UniverseView({
         <ZoneDrawer zone={zone} onClose={closeZone}>
           {zone === "pond" && (
             <>
-              <CheckInPanel coupleId={coupleId} today={today} checkins={checkins} />
+              <CheckInPanel
+                coupleId={coupleId}
+                today={today}
+                checkins={checkins}
+                animals={{ me: myCurrentAnimal, them: partner?.animal ?? null }}
+              />
               <SameMomentPanel
                 coupleId={coupleId}
                 userId={userId}
@@ -600,6 +633,7 @@ export function UniverseView({
                     ? `Happy anniversary — ${age.nextAnniversary.number} ${age.nextAnniversary.number === 1 ? "year" : "years"} today.`
                     : `Anniversary ${age.nextAnniversary.number} in ${age.nextAnniversary.daysAway} ${age.nextAnniversary.daysAway === 1 ? "day" : "days"}.`}
               </p>
+              <AnimalPicker initial={myCurrentAnimal} onChange={setChosenAnimal} />
               <div className="home-links">
                 {canInvite && (
                   <Link className="primary-button zone-action" href="/couple/invite">Invite your partner</Link>
