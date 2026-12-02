@@ -1,6 +1,6 @@
 # LD-4 Silent Touch
 
-Một dấu hiệu hiện diện nhỏ, không cần trả lời: một trái tim, một cái ôm hoặc một ngôi sao sáng để lại trong thế giới chung. Người kia thấy khi quay lại. BA đề xuất kéo lên P0 (Q7) vì nhỏ và phục vụ trực tiếp cặp yêu xa Việt Nam – Hàn Quốc.
+Một dấu hiệu hiện diện nhỏ, không cần trả lời: một trái tim, một cái ôm hoặc một chú đom đóm sáng để lại trong ngôi nhà chung. Người kia thấy khi quay lại. BA đề xuất kéo lên P0 (Q7) vì nhỏ và phục vụ trực tiếp cặp yêu xa Việt Nam – Hàn Quốc.
 
 ---
 
@@ -13,8 +13,8 @@ Một dấu hiệu hiện diện nhỏ, không cần trả lời: một trái ti
 
 **Tiêu chí chấp nhận**
 
-1. Ba loại dấu chạm: trái tim, cái ôm, ngôi sao sáng. Gửi bằng một chạm từ nút trong thế giới; không có ô nhập chữ.
-2. Sau khi gửi, người gửi thấy dấu chạm của mình hiện lên rồi mờ dần ở chỗ của nó trong thế giới (tim trên mặt hồ, ôm cạnh vịt, sao trên mái nhà).
+1. Ba loại dấu chạm: trái tim, cái ôm, đom đóm sáng. Gửi bằng một chạm từ nút trong thế giới; không có ô nhập chữ.
+2. Sau khi gửi, người gửi thấy dấu chạm của mình hiện lên rồi mờ dần ở chỗ của nó trong thế giới (tim trên mặt hồ, ôm cạnh vịt, đom đóm trên mái nhà).
 3. Có thể gửi từ lựa chọn “Gửi cái ôm này” sau khi ôm vịt (LD-1.3).
 4. Không giới hạn số lần gửi, nhưng không có bộ đếm hiện ra cho ai (G2, G3).
 5. Mỗi dấu chạm lưu người gửi, loại, thời điểm gửi và thời điểm người nhận thấy.

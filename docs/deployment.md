@@ -2,7 +2,7 @@
 
 ## Development project
 
-- Project: Our Universe, in Duc-267's Org (Free plan)
+- Project: Our Universe, in Duc-267's Org (Free plan). The app is now branded "Our Little Home" (2026-12-02); the Supabase, Vercel, and GitHub project names, the `/universe` route, and the `universe-media` bucket keep the old name.
 - Project ref: `etfqfpgnkpymmivftsig`
 - Region: Southeast Asia (Singapore)
 - Public project URL: `https://etfqfpgnkpymmivftsig.supabase.co`

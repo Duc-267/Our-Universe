@@ -2,7 +2,9 @@
 
 ## 0. Trạng thái và định hướng (cập nhật 2026-11-25)
 
-Sản phẩm chuyển hướng thành **Our Universe: The Little Duck** — một cozy game cho hai người yêu xa, với chú vịt 2D là nhân vật trung tâm sống trong một thế giới nhỏ có nhà, vườn, bầu trời và hành tinh.
+Sản phẩm chuyển hướng thành **The Little Duck** — một cozy game cho hai người yêu xa, với chú vịt 2D là nhân vật trung tâm sống trong một thế giới nhỏ có nhà, vườn và hồ.
+
+**Cập nhật 2026-12-02 — bỏ chủ đề vũ trụ.** Giao diện đổi sang **Our Little Home**: một ngôi nhà nhỏ có vườn, hồ, hộp thư và bảng kế hoạch dưới ánh sáng ban ngày, đơn giản và thân thuộc. Từ “Our Universe”, “vũ trụ”, “sao”, “hành tinh”, “mặt trăng”, “chòm sao”, “cosmic event” trong các mục bên dưới là ngôn ngữ cũ; khi đọc hãy hiểu là kỷ niệm/hoa, chuyến đi ghim, ngày kỷ niệm năm, album và ngày ăn mừng. Chỉ hình ảnh và chữ hiển thị đổi; bảng, loại vật thể, RPC, đường dẫn `/universe` giữ nguyên. Mục 6 “Universe Mapping” còn giá trị như bảng ánh xạ dữ liệu, không còn là hình ảnh trên màn hình. Xem [PR #24](https://github.com/Duc-267/Our-Universe/pull/24).
 
 - Brief gốc: [`docs/product/little-duck-brief.md`](docs/product/little-duck-brief.md)
 - PRD (gap analysis, guardrail, release, câu hỏi mở): [`docs/product/little-duck-prd.md`](docs/product/little-duck-prd.md)
@@ -13,7 +15,7 @@ Sản phẩm chuyển hướng thành **Our Universe: The Little Duck** — mộ
 Phần còn lại của tài liệu này giữ làm bản ghi Phase 0–4. Khi có mâu thuẫn, PRD Little Duck được ưu tiên. Cụ thể:
 
 - Epic 4.2–4.6 chuyển xuống mục Later của backlog.
-- Renderer thực tế là canvas 2D tự viết với phép chiếu 3D, không phải React Three Fiber; ảnh nằm trong Supabase Storage, không phải Cloudflare R2 (xem `docs/architecture.md`). Mục 14 và 21 bên dưới chỉ còn giá trị tham khảo.
+- Từ 2026-12-02 cảnh chính là SVG và CSS phẳng (không canvas, không phép chiếu 3D, không React Three Fiber, không đi kèm thư viện đồ họa nào); ảnh nằm trong Supabase Storage, không phải Cloudflare R2 (xem `docs/architecture.md`). Mục 14 và 21 bên dưới chỉ còn giá trị tham khảo.
 - “Direct messaging” trong mục 19 nghĩa là chat thời gian thực. Thư của Duck Mail nằm trong phạm vi.
 
 ## 1. Product Overview

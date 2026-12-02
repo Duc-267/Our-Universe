@@ -32,7 +32,7 @@ Chú vịt có đồ vật và thói quen gắn với lịch sử của hai ngư
 
 **Tiêu chí chấp nhận**
 
-1. Danh mục luật ban đầu (đề xuất): nhiều kỷ niệm danh mục “date” → vịt hay cầm một bông hồng; có từ ba hành tinh trở lên → vịt hay xem bản đồ; có từ năm Same Moment trở lên → vịt hay chụp ảnh bầu trời; có lá thư kỷ vật → vịt hay đọc thư trên giường.
+1. Danh mục luật ban đầu (đề xuất): nhiều kỷ niệm danh mục “date” → vịt hay cầm một bông hồng; có từ ba chuyến đi ghim trở lên → vịt hay xem bản đồ; có từ năm Same Moment trở lên → vịt hay chụp ảnh bầu trời; có lá thư kỷ vật → vịt hay đọc thư trên giường.
 2. Thói quen là thêm lựa chọn cho LD-1.1, không thay hoạt động cơ bản.
 3. Mỗi thói quen có lý do hiển thị được, ví dụ “Vịt hay cầm hoa hồng vì hai bạn có 12 kỷ niệm hẹn hò.”
 4. Thói quen chỉ thêm vào, không bao giờ mất đi vì ít hoạt động (G1).

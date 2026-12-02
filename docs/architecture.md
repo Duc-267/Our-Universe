@@ -11,6 +11,8 @@
 - Phase 1's 3D universe and photo pipeline attach to this foundation later; they do not determine Phase 0's authentication or membership rules.
 
 ### Application (Phase 1)
+> **Superseded 2026-12-02.** The bullets in the Phase 1–3 sections that describe the canvas scene, 3D projection, stars, moons, planets, constellation lines, and sky events record how the data model was first drawn. The app no longer draws any of them: `/universe` is the SVG home yard described under "Phase 5 — living world". The data model, RPCs, and RLS described here are unchanged.
+
 - `/universe` renders a dependency-free canvas scene: a rose-gold nebula, a central planet with a tilted ring, a decorative background starfield, and one persistent star per memory. Memory stars take their hue from category. Stars are projected with a lightweight 3D rotation and stay at the position stored at creation time. Later object types (moons, comets, twin stars, constellation lines) should be extra draw passes on the same projector.
 - Memory writes go through `private.create_memory`, `private.update_memory`, and `private.delete_memory`. Creation inserts the memory, its `MEMORY_CREATED` relationship event, and its star in one transaction. Updates are author-only and refresh the star's type, scale, and brightness when importance changes; they never move the star. Deletion removes the event and star with the memory.
 - The first Universe Engine rule maps importance to visuals: importance >= 8 renders `BRIGHT_STAR` with higher brightness and scale; other memories render `STAR`.
