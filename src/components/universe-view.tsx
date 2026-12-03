@@ -469,7 +469,9 @@ export function UniverseView({
     memoryId: memory.id,
     title: memory.title,
     category: memory.category,
-    bright: memory.star?.type === "BRIGHT_STAR",
+    icon: memory.icon,
+    importance: memory.importance,
+    bright: memory.importance >= 8,
   }));
   const boardNotes: BoardNote[] = [
     ...trips.filter((trip) => trip.significant).map(() => "trip" as const),

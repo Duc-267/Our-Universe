@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { CoupleSky, SkyWeather } from "@/features/checkin/weather";
+import { memoryIcon, type MemoryIconId } from "@/features/memory/icons";
 import { categoryColor } from "@/features/memory/palette";
 import type { Animal } from "@/features/pets/animals";
 import { describePair, directPair, directSolo, type PairScene, type Who } from "@/features/pets/scene";
@@ -49,7 +50,25 @@ export type GardenFlower = {
   memoryId: string;
   title: string;
   category: string;
+  icon: string;
+  importance: number;
   bright: boolean;
+};
+
+const PETALS = {
+  heart: { count: 5, path: "M0 1C-3-3-9-6-8-11C-7-15-2-16 0-12C2-16 7-15 8-11C9-6 3-3 0 1Z" },
+  round: { count: 5, path: "M0 1C-8-2-10-12-5-15C-1-18 5-17 7-13C10-7 6-2 0 1Z" },
+  pointed: { count: 7, path: "M0 1C-7-5-6-11 0-17C6-11 7-5 0 1Z" },
+  spoon: { count: 9, path: "M0 1C-3-4-7-10-4-14Q0-19 4-14C7-10 3-4 0 1Z" },
+  scallop: { count: 6, path: "M0 1C-6-1-11-8-7-12Q-7-17-2-16Q2-19 5-15C11-11 7-4 0 1Z" },
+} as const;
+
+const ICON_PETALS: Record<MemoryIconId, keyof typeof PETALS> = {
+  heart: "heart", ring: "heart",
+  coffee: "round", smile: "round", home: "round",
+  plane: "pointed", star: "pointed", spark: "pointed",
+  sun: "spoon", flower: "spoon", camera: "spoon",
+  moon: "scallop", music: "scallop", letter: "scallop",
 };
 
 export type BoardNote = "trip" | "dream" | "quest";
@@ -116,27 +135,43 @@ function PondPets({
   );
 }
 
-function FlowerArt({ color, bright }: { color: string; bright: boolean }) {
+function FlowerArt({
+  color,
+  bright,
+  iconId,
+  importance,
+}: {
+  color: string;
+  bright: boolean;
+  iconId: string;
+  importance: number;
+}) {
+  const icon = memoryIcon(iconId);
+  const rule = icon.evenodd ? "evenodd" : "nonzero";
+  const { count, path } = PETALS[ICON_PETALS[icon.id]];
+  const bloomScale = 0.72 + (Math.max(1, Math.min(10, importance)) - 1) * 0.031;
+
   return (
-    <svg viewBox="-16 -30 32 34" aria-hidden="true" className="flower-art">
-      <path className="flower-stem" d="M0 4V-12" />
-      <path className="flower-leaf" d="M0-4c-7 0-10-5-9-8 5 0 9 3 9 8z" />
-      {bright ? (
-        <g className="flower-head">
-          {Array.from({ length: 8 }, (_, i) => (
-            <ellipse key={i} cx="0" cy="-26" rx="3.6" ry="6.4" fill={color} transform={`rotate(${i * 45} 0 -18)`} />
-          ))}
-          <circle className="flower-heart" cx="0" cy="-18" r="4.6" />
+    <svg viewBox="-20 -44 40 48" aria-hidden="true" className="flower-art">
+      <ellipse cx="0" cy="2" rx="8" ry="1.8" fill="#775035" opacity=".23" />
+      <path className="flower-stem" d="M0 2Q3-8 0-22" />
+      <path className="flower-leaf" d="M1-4Q-9-3-11-12Q-2-13 1-4Z" />
+      <path className="flower-leaf flower-leaf-b" d="M1-9Q3-16 10-16Q9-9 1-9Z" />
+      <g transform={`translate(0 -23) scale(${bloomScale})`}>
+        {Array.from({ length: count }, (_, i) => (
+          <g key={i} transform={`rotate(${i * (360 / count)})`}>
+            <path className="flower-petal" d={path} fill={color} />
+            <path className="flower-gloss" d="M-2.8-11.3Q-2.2-13.2 0-13.7" />
+          </g>
+        ))}
+        <circle className="flower-face" cy=".7" r="8" fill={bright ? "#ffedab" : "#fff8e9"} />
+        <path className="flower-icon" d={icon.d} transform="translate(-7.5 -6.8) scale(.625)" fillRule={rule} />
+        <g className="flower-blush">
+          <ellipse cx="-5.7" cy="3.5" rx="1.3" ry=".7" />
+          <ellipse cx="5.7" cy="3.5" rx="1.3" ry=".7" />
         </g>
-      ) : (
-        <g className="flower-head">
-          <circle cx="-4.4" cy="-18" r="4.4" fill={color} />
-          <circle cx="4.4" cy="-18" r="4.4" fill={color} />
-          <circle cx="0" cy="-22.4" r="4.4" fill={color} />
-          <circle cx="0" cy="-13.6" r="4.4" fill={color} />
-          <circle className="flower-heart" cx="0" cy="-18" r="2.8" />
-        </g>
-      )}
+      </g>
+      {bright && <path className="flower-sparkle" d="M14-36Q17-36 17-40Q17-36 20-36Q17-36 17-32Q17-36 14-36Z" />}
     </svg>
   );
 }
@@ -389,7 +424,12 @@ export function HomeScene({
                 aria-current={flower.memoryId === selectedMemoryId ? "true" : undefined}
                 onClick={() => onMemory(flower.memoryId)}
               >
-                <FlowerArt color={categoryColor(flower.category)} bright={flower.bright} />
+                <FlowerArt
+                  color={categoryColor(flower.category)}
+                  bright={flower.bright}
+                  iconId={flower.icon}
+                  importance={flower.importance}
+                />
                 <span className="garden-flower-label" aria-hidden="true">{flower.title}</span>
               </button>
             );

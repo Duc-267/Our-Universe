@@ -52,7 +52,7 @@
 
 ### Application (Phase 5 — living world, "Our Little Home")
 - The interface drops the space theme. `/universe` is a flat, full-viewport daytime yard drawn in SVG (`home-scene.tsx`): a house, a plans board, a mailbox, a garden bed, and a pond with the duck (`duck.tsx`), over a CSS sky with sun, clouds, and hills. There is no canvas and no camera.
-- Each of the eleven most recent memories is a clickable flower in the garden, sized up for bright memories, colored by category; the rest are counted and listed in the Garden drawer. Pinned trips, open dreams, and an open quest show as notes on the board. A ready capsule raises the mailbox flag.
+- Each of the eleven most recent memories is a clickable flower in the garden. Its saved icon selects a petal silhouette and appears in the center, its category supplies the petal color, and its importance scales the bloom without resizing the button. Favorites (8+) also have a golden accent. The remaining memories are counted and listed in the Garden drawer. Pinned trips, open dreams, and an open quest show as notes on the board. A ready capsule raises the mailbox flag.
 - Today's moods pick the sky (`data-weather`: warm, clear, rain, restless, still, tender) and the duck's pose. A milestone celebration day drops confetti.
 - The yard sizes itself with container queries in the space left by the header, dock, and drawer, so no JavaScript measures the viewport.
 - A zone dock replaces the old side column. Pond, Garden, Plans, Home, and Mailbox open a drawer that restyles the existing panels. Dots mark an open Same Moment, an open quest, or a ready capsule — never a check-in nag. Escape closes the drawer and restores focus.

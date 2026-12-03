@@ -28,6 +28,8 @@ function orbit(i: number, count: number, salt = 0) {
   };
 }
 
+const IMPORTANCE = [10, 4, 2, 8, 6, 9, 3, 7, 5, 1, 8, 6];
+
 const memories: UniverseMemory[] = TITLES.map((title, i) => ({
   id: `m${i}`,
   title,
@@ -35,15 +37,15 @@ const memories: UniverseMemory[] = TITLES.map((title, i) => ({
   description: "A small moment we wanted to keep.",
   locationText: null,
   category: CATEGORIES[i % CATEGORIES.length],
-  importance: i % 4 === 0 ? 9 : 5,
+  importance: IMPORTANCE[i],
   icon: ICONS[i % ICONS.length],
   photos: [],
   authorName: i % 2 ? "Minh" : "Ji-woo",
   isAuthor: i % 2 === 0,
   star: {
-    type: i % 4 === 0 ? "BRIGHT_STAR" : "STAR",
+    type: IMPORTANCE[i] >= 8 ? "BRIGHT_STAR" : "STAR",
     ...orbit(i, TITLES.length),
-    scale: i % 4 === 0 ? 1.35 : 1,
+    scale: IMPORTANCE[i] >= 8 ? 1.35 : 1,
     brightness: 0.6,
     gravity: 30 + (i % 5) * 10,
     rotation: seeded(i, 9),

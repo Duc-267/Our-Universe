@@ -303,18 +303,28 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .garden-flower:focus-visible .garden-flower-label { opacity: 1; transform: translate(-50%, -100%) scale(1); }
 .yard-hotspot:focus-visible .yard-hotspot-label { outline: 3px solid var(--focus); outline-offset: 2px; }
 .garden-flower-label { top: -0.2rem; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; font-size: 0.78rem; }
-.garden-flower { position: absolute; z-index: 2; width: 5.4%; padding: 0; border: 0; border-radius: 40%; background: none; translate: -50% -90%; transform-origin: 50% 100%; animation: flower-sway 5s ease-in-out infinite; transition: scale 180ms cubic-bezier(0.3, 1.6, 0.5, 1), filter 180ms ease; }
-.garden-flower.is-bright { width: 7.2%; }
+.garden-flower {
+  position: absolute; z-index: 2; width: 5.2%; padding: 0; border: 0; border-radius: 40%; background: none;
+  translate: -50% -90%; transform-origin: 50% 100%;
+  animation: flower-sway 5s ease-in-out infinite;
+  transition: scale 180ms cubic-bezier(0.3, 1.6, 0.5, 1), filter 180ms ease;
+}
+.garden-flower.is-bright .flower-art { filter: drop-shadow(0 0 3px #ffd46a80); }
 .garden-flower:hover, .garden-flower:focus-visible { scale: 1.18; z-index: 3; }
 .garden-flower:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.garden-flower[aria-current="true"] { scale: 1.25; z-index: 3; filter: drop-shadow(0 0 6px rgba(255, 190, 40, 0.95)); }
+.garden-flower[aria-current="true"] { scale: 1.25; z-index: 3; filter: drop-shadow(0 0 8px rgba(255, 190, 40, 0.95)); }
 .garden-flower.is-born .flower-art { animation: flower-grow 900ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
 .flower-art { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; }
-.flower-stem { fill: none; stroke: #3f8f50; stroke-width: 2.4; stroke-linecap: round; }
-.flower-leaf { fill: #a8e6a0; stroke: #2f6b3c; stroke-width: 1.4; }
-.flower-head circle, .flower-head ellipse { stroke: var(--ink); stroke-width: 1.4; }
-.flower-head .flower-heart { fill: #fff1c2; }
-.garden-flower.is-bright .flower-heart { fill: #b9773f; }
+.flower-stem { fill: none; stroke: #3f704c; stroke-width: 2.1; stroke-linecap: round; }
+.flower-leaf { fill: #b5dea4; stroke: #416347; stroke-width: 1.15; stroke-linejoin: round; }
+.flower-leaf-b { fill: #8fc787; }
+.flower-petal { stroke: #754d48; stroke-width: 1.15; stroke-linejoin: round; }
+.flower-gloss { fill: none; stroke: #fffdf5; stroke-width: 1.05; stroke-linecap: round; opacity: 0.75; }
+.flower-face { stroke: #754d48; stroke-width: 1.25; }
+.flower-blush { fill: #f2a4aa; }
+.flower-icon { fill: #623e40; }
+.flower-sparkle { fill: #fff0a8; stroke: #a56a39; stroke-width: 0.85; stroke-linejoin: round; animation: sparkle-twinkle 2.2s ease-in-out infinite; }
+@keyframes sparkle-twinkle { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
 .garden-more { position: absolute; z-index: 2; translate: -50% -50%; padding: 0.05rem 0.45rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 0.72rem; pointer-events: none; }
 @keyframes sun-breathe { 0%, 100% { box-shadow: 0 0 0 0.9rem rgba(255, 210, 58, 0.2), 0 0 0 2rem rgba(255, 210, 58, 0.09); } 50% { box-shadow: 0 0 0 1.2rem rgba(255, 210, 58, 0.24), 0 0 0 2.5rem rgba(255, 210, 58, 0.1); } }
 @keyframes cloud-drift { from { transform: translateX(-14rem); } to { transform: translateX(calc(100vw + 4rem)); } }
@@ -523,7 +533,7 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 @media (prefers-reduced-motion: reduce) {
   .pet-slot, .pet-flip, .pet-bob, .pet-head, .pet-wing, .pet-eye, .pet-heart, .pet-tear, .pet-steam, .pet-yawn, .pet-zzz, .pet-sweat, .pet-vein { animation: none !important; }
   .care-box { animation: none !important; }
-  .yard-art *, .home-sky *, .garden-flower, .garden-flower .flower-art, .home-confetti span, .zone-drawer, .zone-drawer-emblem, .zone-drawer-body > *, .dock-dot, .zone-icon, .universe-age-chip svg { animation: none !important; }
+  .yard-art *, .home-sky *, .garden-flower, .garden-flower .flower-art, .flower-sparkle, .home-confetti span, .zone-drawer, .zone-drawer-emblem, .zone-drawer-body > *, .dock-dot, .zone-icon, .universe-age-chip svg { animation: none !important; }
 }
 
 .checkin-panel, .checkin-today, .checkin-form { min-width: 0; }
