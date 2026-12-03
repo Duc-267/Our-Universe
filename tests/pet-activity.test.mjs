@@ -21,7 +21,7 @@ test("activity stays stable inside a quarter hour and rotates by the viewer's pe
   assert.equal(choose("afternoon", 0), "book");
   assert.equal(choose("sunset", 0), "window");
   assert.deepEqual([0, quarter, 2 * quarter, 3 * quarter].map((time) => choose("night", time)),
-    ["sleep", "fireflies", "moon", "sleep"]);
+    ["sleep", "fireflies", "sleep", "fireflies"]);
 });
 
 test("incoming unopened capsules take priority; own, opened, and distant capsules do not", () => {

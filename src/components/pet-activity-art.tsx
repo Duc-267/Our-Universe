@@ -9,7 +9,6 @@ export function PetActivityArt({ activity }: { activity: PetActivity }) {
     fireflies: <g className="pet-activity-glimmer" fill="#ffe89b" stroke="#6b4c29">
       <circle cx="8" cy="27" r="3" /><circle cx="42" cy="11" r="3.5" /><circle cx="50" cy="25" r="2" />
     </g>,
-    moon: <path d="M48 9a9 9 0 1 0 6 13A9 9 0 0 1 48 9Z" fill="#fff0b0" />,
     book: <>
       <path d="M13 21q9-3 15 3 6-6 15-3v13q-9-2-15 3-6-5-15-3Z" fill="#fff2cf" />
       <path d="M28 24v13m-11-9 7 1m8 0 7-1" fill="none" />

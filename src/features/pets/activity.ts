@@ -1,13 +1,13 @@
 import type { YardPeriod } from "../couple/daylight";
 import type { PairAct } from "./scene";
 
-export type PetActivity = "sleep" | "fireflies" | "moon" | "book" | "water" | "pond" | "window" | "mail";
+export type PetActivity = "sleep" | "fireflies" | "book" | "water" | "pond" | "window" | "mail";
 
 const ROTATION: Record<YardPeriod, readonly PetActivity[]> = {
   morning: ["water", "pond"],
   afternoon: ["book", "pond"],
   sunset: ["window", "book"],
-  night: ["sleep", "fireflies", "moon"],
+  night: ["sleep", "fireflies"],
 };
 
 type ActivityCapsule = {
@@ -41,7 +41,6 @@ export function canShowPetActivity(act: PairAct, primaryMood: string | null, che
 const CAPTIONS: Record<PetActivity, string> = {
   sleep: "sleeping under a little quilt",
   fireflies: "watching fireflies",
-  moon: "looking up at the moon",
   book: "reading a book",
   water: "watering the plants",
   pond: "playing by the pond",
