@@ -75,10 +75,11 @@
 - `CareBox` (`src/components/care-box.tsx`) shows one non-modal card at a time: a message that arrived, then a reply that came back, then an invitation to answer the partner's check-in. "Later" hides an invitation for the rest of the session in `sessionStorage`; it returns on the next open until it is answered or the mood changes. `/preview-world?box=comfort|photo|space|reply` and `?them=<mood>` show each box without signing in.
 
 ### Application (garden pets)
-- `GardenPets` is a decorative layer at the edge of `HomeScene`. The inline
-  SVG poodle and cat share a CSS-only play/chase/rest/nap cycle. The resting
-  state works without animation; the layer never receives pointer input or
-  changes the duck and frog, garden controls, or persisted state.
+- `GardenPets` is a decorative layer over `HomeScene`. The full-body inline
+  SVG poodle and cat share a CSS-only loop: they run laps of the front lawn
+  with swinging legs, then nap side by side. The nap pose is also the
+  reduced-motion state; the layer never receives pointer input or changes the
+  duck and frog, garden controls, or persisted state.
 
 ### Application (Phase 6 — personal time and quick mood)
 - The yard uses the viewer's personal time zone with the shared zone as fallback. A client clock updates at minute boundaries and when the page becomes visible; server-rendered HTML starts from a serialized minute. Mood tints blend with the four time-of-day palettes without changing the shared calendar or the yard geometry. `/preview-world?time=18:00` pins the viewer's scene for QA.

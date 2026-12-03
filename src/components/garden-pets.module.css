@@ -1,134 +1,111 @@
+/* Positions are percentages of the yard; each pet is anchored at its feet. */
 .scene {
   position: absolute;
+  inset: 0;
   z-index: 1;
-  left: 9%;
-  bottom: 8%;
-  width: 21%;
-  height: 18%;
   pointer-events: none;
-  --cycle: 36s;
+  --cycle: 40s;
 }
 
 .pet {
   position: absolute;
-  bottom: 0;
-  width: 35%;
+  width: 8.5%;
+  translate: -50% -94%;
 }
 
-.dog { left: 8%; }
-.cat { right: 8%; bottom: -5%; }
-.sprite { position: relative; transform-origin: 50% 94%; }
-.sprite svg { display: block; width: 100%; overflow: visible; }
-.shadow {
-  position: absolute;
-  inset: auto 17% 5%;
-  height: 13%;
-  border-radius: 50%;
-  background: #433529;
-  opacity: .2;
-}
-.head { transform-box: fill-box; transform-origin: center bottom; }
-.dogTail, .catTail { transform-box: fill-box; transform-origin: right bottom; }
-.catTail { transform-origin: left bottom; }
-.tongue, .spark, .nap, .awakeEyes { opacity: 0; }
-.spark, .nap {
-  position: absolute;
-  left: 45%;
-  color: #fff3cd;
-  font: 800 clamp(9px, 1.65vw, 16px)/1 system-ui, sans-serif;
-  text-shadow: 0 1px 2px #594123, 0 0 3px #594123;
-}
-.spark { bottom: 48%; }
-.nap { bottom: 68%; color: #f7eaff; }
+/* Resting spots, also the reduced-motion pose. */
+.dog { left: 38%; top: 91%; }
+.cat { left: 45.5%; top: 91.5%; }
 
-@media (prefers-reduced-motion: reduce) {
-  .sprite { transform: scale(1.05, .86); }
+.face { position: relative; transform-origin: 50% 100%; }
+.run, .sleep { width: 100%; }
+.run svg, .sleep svg { display: block; width: 100%; overflow: visible; }
+.run { position: absolute; inset: 0; opacity: 0; }
+.sleep { opacity: 1; }
+
+.groundShadow { fill: #3f4d2a; opacity: .18; }
+.leg, .dogTail, .catTail, .ear { transform-box: view-box; }
+.zzz {
+  font: 800 11px/1 system-ui, sans-serif;
+  fill: #fff7e6;
+  stroke: #6a5640;
+  stroke-width: 1.3px;
+  paint-order: stroke;
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dog { animation: dogPath var(--cycle) ease-in-out infinite; }
-  .cat { animation: catPath var(--cycle) ease-in-out infinite; }
-  .dog .sprite { animation: dogPose var(--cycle) ease-in-out infinite; }
-  .cat .sprite { animation: catPose var(--cycle) ease-in-out infinite; }
-  .dog .head { animation: bowAndPant var(--cycle) ease-in-out infinite; }
-  .dogTail { animation: wag var(--cycle) ease-in-out infinite; }
-  .catTail { animation: twitch var(--cycle) ease-in-out infinite; }
-  .awakeEyes { animation: awake var(--cycle) step-end infinite; }
-  .sleepEyes { animation: asleep var(--cycle) step-end infinite; }
-  .tongue { animation: pant var(--cycle) step-end infinite; }
-  .spark { animation: playSpark var(--cycle) ease-out infinite; }
-  .nap { animation: sleepPuff var(--cycle) ease-in-out infinite; }
+  .dog { animation: dogRoute var(--cycle) linear infinite; }
+  .cat { animation: catRoute var(--cycle) linear infinite; }
+  .dog .face { animation: dogFacing var(--cycle) step-end infinite; }
+  .cat .face { animation: catFacing var(--cycle) step-end infinite; }
+  .dog .run { animation: dogAwake var(--cycle) step-end infinite; }
+  .dog .sleep { animation: dogAsleep var(--cycle) step-end infinite; }
+  .cat .run { animation: catAwake var(--cycle) step-end infinite; }
+  .cat .sleep { animation: catAsleep var(--cycle) step-end infinite; }
+
+  .bob { animation: bob .42s ease-in-out infinite alternate; }
+  .legA { animation: strideA .42s ease-in-out infinite alternate; }
+  .legB { animation: strideB .42s ease-in-out infinite alternate; }
+  .dogTail { animation: wag .3s ease-in-out infinite alternate; }
+  .catTail { animation: flick .84s ease-in-out infinite alternate; }
+  .ear { animation: flop .42s ease-in-out infinite alternate; }
+  .cat .bob { animation-delay: -.2s; }
+  .cat .legA, .cat .legB { animation-duration: .36s; }
+
+  .breathe { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+  .zzz { animation: zzz 3.6s ease-out infinite; }
+  .zzzLate { animation-delay: 1.8s; }
 }
 
-/* The shared cycle: invitation and pounce, chase, cool down, then nap. */
-@keyframes dogPath {
-  0%, 9%, 100% { transform: translate(0); }
-  17% { transform: translate(56%, -6%); }
-  23% { transform: translate(112%, -35%); }
-  31% { transform: translate(110%, -30%); }
-  39% { transform: translate(12%, -13%); }
-  48% { transform: translate(8%, 0); }
-  59%, 94% { transform: translate(25%, 0); }
+/*
+ * One 40s loop: the poodle dashes across the front lawn, the cat gives chase,
+ * they double back past the stepping stones and the garden fence, then both
+ * flop down side by side for a nap before the next round.
+ */
+@keyframes dogRoute {
+  0% { left: 24%; top: 89%; }
+  14% { left: 78%; top: 88%; }
+  22% { left: 52%; top: 85%; }
+  33% { left: 17%; top: 85%; }
+  43%, 95% { left: 38%; top: 91%; }
+  100% { left: 24%; top: 89%; }
 }
-@keyframes catPath {
-  0%, 9%, 100% { transform: translate(0); }
-  15% { transform: translate(-43%, -21%); }
-  22% { transform: translate(32%, -14%); }
-  31% { transform: translate(-66%, 12%); }
-  38% { transform: translate(-103%, 10%); }
-  48% { transform: translate(-8%, 0); }
-  59%, 94% { transform: translate(-25%, 0); }
+@keyframes catRoute {
+  0% { left: 17%; top: 89.5%; }
+  2.5% { left: 24%; top: 89%; }
+  16.5% { left: 78%; top: 88%; }
+  24.5% { left: 52%; top: 85%; }
+  35.5% { left: 17%; top: 85%; }
+  45.5%, 96% { left: 45.5%; top: 91.5%; }
+  100% { left: 17%; top: 89.5%; }
 }
-@keyframes dogPose {
-  0%, 16%, 49%, 64%, 100% { transform: none; }
-  8% { transform: rotate(12deg) scale(1.09, .83); }
-  20%, 28%, 42% { transform: translateY(-13%) rotate(9deg) scale(.96, 1.07); }
-  24%, 34%, 46% { transform: rotate(-8deg) scale(1.05, .91); }
-  71%, 87% { transform: rotate(5deg) scale(1.13, .71); }
-  79%, 94% { transform: rotate(5deg) scale(1.12, .74); }
+@keyframes dogFacing {
+  0% { transform: none; }
+  14% { transform: scaleX(-1); }
+  33% { transform: none; }
+  95% { transform: scaleX(-1); }
 }
-@keyframes catPose {
-  0%, 22%, 49%, 64%, 100% { transform: none; }
-  10% { transform: scale(1.07, .83); }
-  15%, 29%, 41% { transform: translateY(-20%) rotate(-12deg) scale(.95, 1.11); }
-  25%, 36%, 45% { transform: rotate(8deg) scale(1.07, .89); }
-  71%, 87% { transform: rotate(-8deg) scale(1.12, .7); }
-  79%, 94% { transform: rotate(-8deg) scale(1.11, .73); }
+@keyframes catFacing {
+  0% { transform: none; }
+  16.5% { transform: scaleX(-1); }
+  35.5% { transform: none; }
+  96% { transform: scaleX(-1); }
 }
-@keyframes bowAndPant {
-  0%, 16%, 48%, 65%, 100% { transform: none; }
-  8% { transform: translateY(16%) rotate(11deg); }
-  53%, 61% { transform: translateY(5%); }
-  57% { transform: translateY(9%); }
-}
-@keyframes wag {
-  0%, 12%, 25%, 37%, 50%, 100% { transform: rotate(-10deg); }
-  6%, 19%, 32%, 44% { transform: rotate(19deg); }
-  65%, 95% { transform: none; }
-}
-@keyframes twitch {
-  0%, 15%, 32%, 46%, 100% { transform: rotate(8deg); }
-  8%, 23%, 40% { transform: rotate(-14deg); }
-  65%, 95% { transform: none; }
-}
-@keyframes awake {
-  0%, 96% { opacity: 1; }
-  69% { opacity: 0; }
-}
-@keyframes asleep {
-  0%, 96% { opacity: 0; }
-  69% { opacity: 1; }
-}
-@keyframes pant {
-  0%, 65% { opacity: 0; }
-  17% { opacity: 1; }
-}
-@keyframes playSpark {
-  0%, 10%, 21%, 100% { opacity: 0; transform: translateY(0); }
-  15% { opacity: 1; transform: translateY(-35%) scale(1.15); }
-}
-@keyframes sleepPuff {
-  0%, 69%, 96%, 100% { opacity: 0; }
-  72%, 84% { opacity: 1; transform: translateY(0); }
-  81%, 94% { opacity: 0; transform: translateY(-65%); }
+@keyframes dogAwake { 0% { opacity: 1; } 43% { opacity: 0; } 95% { opacity: 1; } }
+@keyframes dogAsleep { 0% { opacity: 0; } 43% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes catAwake { 0% { opacity: 1; } 45.5% { opacity: 0; } 96% { opacity: 1; } }
+@keyframes catAsleep { 0% { opacity: 0; } 45.5% { opacity: 1; } 96% { opacity: 0; } }
+
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes strideA { from { transform: rotate(32deg); } to { transform: rotate(-30deg); } }
+@keyframes strideB { from { transform: rotate(-30deg); } to { transform: rotate(32deg); } }
+@keyframes wag { from { transform: rotate(-16deg); } to { transform: rotate(18deg); } }
+@keyframes flick { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+@keyframes flop { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .96); } }
+@keyframes zzz {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(4px, -8px); }
 }
