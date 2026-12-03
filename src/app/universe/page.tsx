@@ -352,6 +352,7 @@ export default async function UniversePage({
         (capsule.creator_user_id === userId ? "You" : "Your partner"),
       isCreator: capsule.creator_user_id === userId,
       unlockDate: capsule.unlock_date,
+      unlockAt: capsule.unlock_at,
       openedAt: capsule.opened_at,
       canOpen: !opened && Date.parse(capsule.unlock_at) <= now,
       title: content?.title ?? null,

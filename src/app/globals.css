@@ -362,6 +362,17 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .pet-slot { position: absolute; z-index: 1; width: 12.5%; left: var(--x, 73.4%); top: var(--y, 75.9%); translate: -50% -88%; filter: drop-shadow(0 8px 8px rgba(60, 90, 120, 0.25)); }
 .pet-slot[data-slot="other"] { z-index: 2; }
 .pet-flip { transform: scaleX(var(--face, 1)); transform-origin: 50% 100%; }
+.home-pets[data-activity] { --activity-x: 74%; --activity-y: 81%; }
+.home-pets[data-activity="water"] { --activity-x: 35%; --activity-y: 89%; }
+.home-pets[data-activity="book"] { --activity-x: 49%; --activity-y: 59%; }
+.home-pets[data-activity="window"] { --activity-x: 48%; --activity-y: 50%; }
+.home-pets[data-activity="mail"] { --activity-x: 71%; --activity-y: 63%; }
+.home-pets[data-activity="sleep"] { --activity-x: 49%; --activity-y: 67%; }
+.home-pets[data-activity] .pet-slot { --x: var(--activity-x); --y: var(--activity-y); }
+.home-pets[data-activity]:has(.pet-slot[data-who="them"]) .pet-slot[data-who="me"] { --x: calc(var(--activity-x) - 5.5%); }
+.home-pets[data-activity] .pet-slot[data-who="them"] { --x: calc(var(--activity-x) + 5.5%); --face: -1; }
+.pet-activity-art { position: absolute; inset: auto -6% -5%; width: 112%; overflow: visible; }
+.pet-activity-glimmer { animation: ripple-pulse 3s ease-in-out infinite; }
 .home-pets[data-act="solo"] .pet-slot[data-slot="primary"] { --x: 73.438%; --y: 75.909%; --face: 1; }
 .home-pets[data-act="solo"] .pet-slot[data-slot="other"] { --x: 79.063%; --y: 75.909%; --face: -1; }
 .home-pets[data-act="idle"] .pet-slot[data-slot="primary"] { --x: 68.438%; --y: 75.909%; --face: 1; }
@@ -551,6 +562,7 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 @keyframes ripple-pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
   .pet-slot, .pet-flip, .pet-bob, .pet-head, .pet-wing, .pet-eye, .pet-heart, .pet-tear, .pet-steam, .pet-yawn, .pet-zzz, .pet-sweat, .pet-vein { animation: none !important; }
+  .pet-activity-glimmer { animation: none; }
   .care-box { animation: none !important; }
   .yard-art *, .home-sky *, .garden-flower, .garden-flower .flower-art, .flower-sparkle, .home-confetti span, .zone-drawer, .zone-drawer-emblem, .zone-drawer-body > *, .dock-dot, .zone-icon, .universe-age-chip svg { animation: none !important; }
 }
