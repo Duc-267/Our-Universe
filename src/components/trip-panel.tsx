@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ModalDialog } from "@/components/modal-dialog";
 import { useState } from "react";
 import { deleteTrip, setTripSignificant, toggleTripMemory } from "@/features/trip/actions";
 
@@ -135,14 +136,7 @@ export function TripDialog({
   }
 
   return (
-    <dialog
-      className="memory-dialog"
-      open
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <ModalDialog onClose={onClose}>
       <div className="memory-dialog-body">
         <div className="memory-dialog-head">
           <span className={`trip-mark${trip.significant ? " is-planet" : ""} moon-dialog-mark`} aria-hidden="true" />
@@ -195,16 +189,16 @@ export function TripDialog({
             disabled={pending}
             onClick={() => onSignificant(!trip.significant)}
           >
-            {trip.significant ? "Unpin trip" : "Pin trip"}
+            {pending ? "Updating…" : trip.significant ? "Unpin trip" : "Pin trip"}
           </button>
           <button type="button" className="text-button danger-button" disabled={pending} onClick={onDelete}>
-            Delete trip
+            {pending ? "Deleting…" : "Delete trip"}
           </button>
           <button type="button" className="text-button" onClick={onClose}>
             Close
           </button>
         </div>
       </div>
-    </dialog>
+    </ModalDialog>
   );
 }

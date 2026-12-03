@@ -27,6 +27,7 @@ import type { Animal } from "@/features/pets/animals";
 import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { AnimalPicker } from "./animal-picker";
 import { CareBox } from "./care-box";
+import { ModalDialog } from "./modal-dialog";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
 import type { PetCheer } from "./pet";
 import { WorldDock, ZoneDrawer, type WorldZone } from "./world-zones";
@@ -263,6 +264,11 @@ export function UniverseView({
     const trigger = zoneTrigger.current;
     zoneTrigger.current = null;
     if (trigger?.isConnected) window.requestAnimationFrame(() => trigger.focus());
+  };
+
+  const openDetail = (next: Exclude<Selection, null>) => {
+    setSelected(next);
+    setZone(null);
   };
 
   const selectionKey = initialSelection?.id ?? null;
@@ -511,7 +517,7 @@ export function UniverseView({
           cheer={cheer}
           mailReady={readyCapsules > 0}
           onZone={toggleZone}
-          onMemory={(id) => setSelected({ kind: "star", id })}
+          onMemory={(id) => openDetail({ kind: "star", id })}
         />
       </div>
 
@@ -566,7 +572,7 @@ export function UniverseView({
                 userId={userId}
                 moments={moments}
                 selectedId={selected?.kind === "moment" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "moment", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "moment", id }) : setSelected(null))}
               />
             </>
           )}
@@ -590,7 +596,7 @@ export function UniverseView({
                           type="button"
                           className="star-option"
                           aria-current={selected?.kind === "star" && memory.id === selected.id ? "true" : undefined}
-                          onClick={() => setSelected({ kind: "star", id: memory.id })}
+                          onClick={() => openDetail({ kind: "star", id: memory.id })}
                         >
                           <StarSticker
                             id={memory.icon}
@@ -616,7 +622,7 @@ export function UniverseView({
               <ConstellationPanel
                 constellations={constellations}
                 selectedId={selected?.kind === "constellation" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "constellation", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "constellation", id }) : setSelected(null))}
               />
             </>
           )}
@@ -627,22 +633,22 @@ export function UniverseView({
                 userId={userId}
                 quests={quests}
                 selectedId={selected?.kind === "quest" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "quest", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "quest", id }) : setSelected(null))}
               />
               <TripPanel
                 trips={trips}
                 selectedId={selected?.kind === "trip" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "trip", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "trip", id }) : setSelected(null))}
               />
               <DreamPanel
                 dreams={dreams}
                 selectedId={selected?.kind === "dream" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "dream", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "dream", id }) : setSelected(null))}
               />
               <MilestonesPanel
                 milestones={milestones}
                 selectedId={selected?.kind === "moon" ? selected.id : null}
-                onSelect={(id) => setSelected(id ? { kind: "moon", id } : null)}
+                onSelect={(id) => (id ? openDetail({ kind: "moon", id }) : setSelected(null))}
               />
               <CosmicEventsPanel events={cosmicEvents} />
             </>
@@ -689,7 +695,7 @@ export function UniverseView({
                           type="button"
                           className="star-option"
                           aria-current={selected?.kind === "capsule" && capsule.id === selected.id ? "true" : undefined}
-                          onClick={() => setSelected({ kind: "capsule", id: capsule.id })}
+                          onClick={() => openDetail({ kind: "capsule", id: capsule.id })}
                         >
                           <span className={`capsule-mark is-${capsule.openedAt ? "open" : capsule.canOpen ? "ready" : "locked"}`} aria-hidden="true" />
                           <span className="star-option-text">
@@ -731,7 +737,7 @@ export function UniverseView({
         <DreamDialog
           dream={selectedDream}
           onClose={closeDetail}
-          onOpenMemory={(memoryId) => setSelected({ kind: "star", id: memoryId })}
+          onOpenMemory={(memoryId) => openDetail({ kind: "star", id: memoryId })}
         />
       )}
       {selectedConstellation && (
@@ -761,9 +767,7 @@ function MoonDialog({
       ? `Year ${milestone.key} together, kept here at home.`
       : `${milestone.key} days written into your shared history.`;
   return (
-    <dialog className="memory-dialog" open onClose={onClose} onClick={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <ModalDialog onClose={onClose}>
       <div className="memory-dialog-body">
         <div className="memory-dialog-head">
           <span className={`milestones-mark is-${milestone.kind} moon-dialog-mark`} aria-hidden="true" />
@@ -777,7 +781,7 @@ function MoonDialog({
           </button>
         </div>
       </div>
-    </dialog>
+    </ModalDialog>
   );
 }
 
@@ -819,33 +823,20 @@ function PhotoStrip({ photos }: { photos: UniverseMemory["photos"] }) {
 }
 
 function MemoryDialog({ memory, onClose }: { memory: UniverseMemory; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [state, formAction, pending] = useActionState(deleteMemory, initialDeleteState);
   const [confirming, setConfirming] = useState(false);
-
-  useEffect(() => {
-    dialogRef.current?.showModal();
-  }, []);
 
   useEffect(() => {
     if (state.ok) onClose();
   }, [state.ok, onClose]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="memory-dialog"
-      aria-labelledby="memory-dialog-title"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === dialogRef.current) onClose();
-      }}
-    >
+    <ModalDialog labelledBy="memory-dialog-title" onClose={onClose}>
       <article className="memory-dialog-body">
         <div className="memory-dialog-head">
           <StarSticker id={memory.icon} category={memory.category} bright={memory.star?.type === "BRIGHT_STAR"} />
           <h2 id="memory-dialog-title">{memory.title}</h2>
-          <button type="button" className="text-button" onClick={() => dialogRef.current?.close()}>
+          <button type="button" className="text-button" onClick={onClose}>
             Close
           </button>
         </div>
@@ -886,37 +877,24 @@ function MemoryDialog({ memory, onClose }: { memory: UniverseMemory; onClose: ()
         )}
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
       </article>
-    </dialog>
+    </ModalDialog>
   );
 }
 
 function CapsuleDialog({ capsule, onClose }: { capsule: UniverseCapsule; onClose: () => void }) {
   const router = useRouter();
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [fullUrl, setFullUrl] = useState<string | null>(null);
 
-  useEffect(() => {
-    dialogRef.current?.showModal();
-  }, []);
-
   const locked = !capsule.title;
   return (
-    <dialog
-      ref={dialogRef}
-      className="memory-dialog"
-      aria-labelledby="capsule-dialog-title"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === dialogRef.current) onClose();
-      }}
-    >
+    <ModalDialog labelledBy="capsule-dialog-title" onClose={onClose}>
       <article className="memory-dialog-body">
         <div className="memory-dialog-head">
           <span className={`capsule-mark is-${capsule.openedAt ? "open" : capsule.canOpen ? "ready" : "locked"}`} aria-hidden="true" />
           <h2 id="capsule-dialog-title">{locked ? `Locked until ${formatDate(capsule.unlockDate)}` : capsule.title}</h2>
-          <button type="button" className="text-button" onClick={() => dialogRef.current?.close()}>Close</button>
+          <button type="button" className="text-button" onClick={onClose}>Close</button>
         </div>
         <p className="memory-dialog-meta">Sealed by {capsule.creatorName}</p>
         {locked ? (
@@ -971,12 +949,12 @@ function CapsuleDialog({ capsule, onClose }: { capsule: UniverseCapsule; onClose
                 } else onClose();
               }}
             >
-              Remove sealed capsule
+              {pending ? "Removing…" : "Remove sealed capsule"}
             </button>
           )}
         </div>
         {error && <p className="form-error" role="alert">{error}</p>}
       </article>
-    </dialog>
+    </ModalDialog>
   );
 }

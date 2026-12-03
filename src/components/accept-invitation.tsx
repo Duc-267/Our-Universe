@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { FormSubmitButton } from "@/components/form-submit-button";
 import { acceptInvitation } from "@/features/couple/actions";
 
 const storageKey = "our-universe-pending-invitation";
@@ -34,7 +35,7 @@ export function AcceptInvitation({ signedIn, invalid }: { signedIn: boolean; inv
       {signedIn ? (
         <form action={acceptInvitation}>
           <input type="hidden" name="token" value={token} />
-          <button type="submit" className="primary-button">Join our home</button>
+          <FormSubmitButton pendingLabel="Joining…">Join our home</FormSubmitButton>
         </form>
       ) : (
         <div className="invite-auth-links">
