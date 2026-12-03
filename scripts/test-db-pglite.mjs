@@ -46,6 +46,7 @@ try {
   await database.exec(readFileSync("supabase/migrations/20261202100000_phase5_animal_companions.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261202110000_phase5_care_boxes.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261203100000_wipe_couple_data_keep_accounts.sql", "utf8"));
+  await database.exec(readFileSync("supabase/migrations/20261203150000_personal_time_quick_mood.sql", "utf8"));
   await query("insert into public.profiles (id, display_name) select id, raw_user_meta_data ->> 'display_name' from auth.users");
   await query(
     "insert into auth.users(id, raw_user_meta_data) values ($1, $2::jsonb)",
@@ -102,6 +103,21 @@ try {
   await asUser(userIds.blair);
   const [{ accept_invitation: joinedCouple }] = await query("select public.accept_invitation($1)", [invitationA.token]);
   assert.equal(joinedCouple, coupleA);
+  await query("select public.set_personal_timezone('Asia/Seoul')");
+  await rejected(() => query("select public.set_personal_timezone('Invalid/Zone')"), "invalid zone is rejected");
+  await rejected(() => query("update public.profiles set personal_timezone = 'UTC'"), "direct preference updates are denied");
+  await asUser(userIds.alex);
+  assert.equal((await query("select personal_timezone from public.profiles where id = $1", [userIds.blair]))[0].personal_timezone, "Asia/Seoul");
+  assert.equal((await query("select personal_timezone from public.profiles where id = $1", [userIds.alex]))[0].personal_timezone, null);
+  await query("select public.set_personal_timezone('Pacific/Auckland')");
+  const [{ save_checkin: beforeQuickMood }] = await query("select public.save_checkin('happy', 'Keep my note')");
+  assert.equal((await query("select public.save_quick_mood('calm')"))[0].save_quick_mood, beforeQuickMood);
+  assert.deepEqual((await query("select note, mood, local_date = (now() at time zone 'Asia/Bangkok')::date as shared_day from public.daily_checkins where id = $1", [beforeQuickMood]))[0],
+    { note: "Keep my note", mood: "calm", shared_day: true });
+  await rejected(() => query("select public.save_quick_mood('need_space')"), "quick mood cannot bypass the space duration");
+  await asUser(userIds.casey);
+  assert.equal((await query("select personal_timezone from public.profiles where id = $1", [userIds.blair])).length, 0);
+  await asUser(userIds.blair);
   await rejected(() => query("select public.accept_invitation($1)", [invitationA.token]), "used invitation must fail");
   await query(
     "select public.update_couple_settings($1, $2, $3::date, $4, $5::date, $6)",

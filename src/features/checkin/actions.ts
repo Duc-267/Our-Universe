@@ -7,6 +7,17 @@ import { isCheckinMood } from "./moods";
 
 export type CheckinState = { error: string | null; checkinId: string | null };
 
+export async function saveQuickMood(mood: string): Promise<{ error: string | null }> {
+  if (!isCheckinMood(mood) || mood === "need_space") {
+    return { error: "Choose a mood or set an end time for taking space." };
+  }
+  const { supabase } = await requireUser();
+  const { error } = await supabase.rpc("save_quick_mood", { p_mood: mood });
+  if (error) return { error: "Could not save your mood. Please try again." };
+  revalidatePath("/universe");
+  return { error: null };
+}
+
 function field(formData: FormData, name: string) {
   const value = formData.get(name);
   return typeof value === "string" ? value.trim() : "";

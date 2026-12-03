@@ -44,11 +44,13 @@ export function CheckInPanel({
   today,
   checkins,
   animals,
+  initialMood,
 }: {
   coupleId: string;
   today: string;
   checkins: CheckinRow[];
   animals: { me: Animal; them: Animal | null };
+  initialMood?: string;
 }) {
   const router = useRouter();
   const todays = checkins.filter((row) => row.localDate === today);
@@ -59,10 +61,12 @@ export function CheckInPanel({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [fullUrl, setFullUrl] = useState<string | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(initialMood ?? null);
   // The end time starts from a window already saved, and otherwise from two hours out once chosen.
   const [spaceValue, setSpaceValue] = useState(() =>
-    mine?.spaceUntil && !hasPassed(mine.spaceUntil) ? toLocalInputValue(new Date(mine.spaceUntil)) : "",
+    mine?.spaceUntil && !hasPassed(mine.spaceUntil)
+      ? toLocalInputValue(new Date(mine.spaceUntil))
+      : initialMood === "need_space" ? defaultSpaceInput() : "",
   );
   const activeMood = picked ?? mine?.mood ?? null;
 
@@ -158,17 +162,14 @@ export function CheckInPanel({
         )}
         {partner?.note && <p className="checkin-partner">“{partner.note}”</p>}
         <form key={`${mine?.mood ?? "new"}:${mine?.note ?? ""}:${mine?.thumbUrl ?? ""}`} onSubmit={onSubmit} className="checkin-form">
-          <fieldset className="mood-picker" onChange={(event) => {
-            const target = event.target;
-            if (target instanceof HTMLInputElement && target.name === "mood") {
-              setPicked(target.value);
-              if (target.value === "need_space" && !spaceValue) setSpaceValue(defaultSpaceInput());
-            }
-          }}>
+          <fieldset className="mood-picker">
             <legend className="sr-only">Mood</legend>
             {CHECKIN_MOODS.map((mood) => (
               <label key={mood} className="mood-option">
-                <input type="radio" name="mood" value={mood} defaultChecked={mine?.mood === mood} required />
+                <input type="radio" name="mood" value={mood} checked={activeMood === mood} onChange={(event) => {
+                  setPicked(event.target.value);
+                  if (mood === "need_space" && !spaceValue) setSpaceValue(defaultSpaceInput());
+                }} required />
                 <span><span aria-hidden="true">{moodEmoji(mood)}</span> {moodLabel(mood)}</span>
               </label>
             ))}
@@ -179,6 +180,7 @@ export function CheckInPanel({
               <input
                 id="checkin-space-until"
                 type="datetime-local"
+                autoFocus={initialMood === "need_space"}
                 value={spaceValue}
                 suppressHydrationWarning
                 onChange={(event) => setSpaceValue(event.target.value)}

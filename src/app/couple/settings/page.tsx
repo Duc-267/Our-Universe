@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { AnimalPicker } from "@/components/animal-picker";
 import { AppHeader } from "@/components/app-header";
 import { FormSubmitButton } from "@/components/form-submit-button";
+import { PersonalTimeForm } from "@/components/personal-time-form";
 import { ANIMAL_LABELS, resolveAnimal } from "@/features/pets/animals";
 import { updateCouple } from "@/features/couple/actions";
 import { currentCoupleId, requireUser } from "@/lib/auth";
@@ -28,7 +29,7 @@ export default async function SettingsPage({
   }
   const memberIds = members.data.map((member) => member.user_id);
   const memberProfiles = await supabase.from("profiles")
-    .select("id, display_name, avatar_url, animal").in("id", memberIds);
+    .select("id, display_name, avatar_url, animal, personal_timezone").in("id", memberIds);
   if (memberProfiles.error) throw new Error("Could not load members.");
   const animalOf = (id: string) =>
     resolveAnimal(
@@ -60,6 +61,12 @@ export default async function SettingsPage({
           <input id="next_meeting_date" name="next_meeting_date" type="date" defaultValue={settings.data.next_meeting_date ?? ""} />
           <FormSubmitButton pendingLabel="Saving…">Save changes</FormSubmitButton>
         </form>
+        <section className="members-section" aria-label="Personal time">
+          <PersonalTimeForm saved={memberProfiles.data.find((member) => member.id === userId)?.personal_timezone ?? null} shared={settings.data.timezone} />
+          {memberProfiles.data.filter((member) => member.id !== userId).map((member) => (
+            <p key={member.id} className="member-note">{member.display_name || "Your partner"}: {member.personal_timezone ?? settings.data.timezone}</p>
+          ))}
+        </section>
         <AnimalPicker initial={animalOf(userId)} />
         <section className="members-section" aria-labelledby="members-heading">
           <h2 id="members-heading">People in this home</h2>

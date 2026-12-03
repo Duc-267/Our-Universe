@@ -28,6 +28,8 @@ import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { AnimalPicker } from "./animal-picker";
 import { CareBox } from "./care-box";
 import { ModalDialog } from "./modal-dialog";
+import { QuickMoodDialog } from "./quick-mood-dialog";
+import { saveQuickMood } from "@/features/checkin/actions";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
 import type { PetCheer } from "./pet";
 import { WorldDock, ZoneDrawer, type WorldZone } from "./world-zones";
@@ -109,6 +111,7 @@ type Props = {
   sky: CoupleSky;
   myName: string;
   myAnimal: Animal;
+  preview?: boolean;
   partner: { name: string; animal: Animal } | null;
   /** Care messages the viewer may read, and the partner's check-in that may invite an answer. */
   cares: CareRow[];
@@ -215,6 +218,7 @@ export function UniverseView({
   sky,
   myName,
   myAnimal,
+  preview = false,
   partner,
   cares,
   partnerCheckin,
@@ -249,6 +253,9 @@ export function UniverseView({
   const seenCheckins = useRef<string | null>(null);
   const [zone, setZone] = useState<WorldZone | null>(initialZone ?? null);
   const zoneTrigger = useRef<HTMLElement | null>(null);
+  const [quickMoodOpen, setQuickMoodOpen] = useState(false);
+  const [checkinPreset, setCheckinPreset] = useState<string>();
+  const [previewMood, setPreviewMood] = useState<string>();
 
   const toggleZone = (next: WorldZone) => {
     if (zone === next) {
@@ -261,6 +268,7 @@ export function UniverseView({
 
   const closeZone = () => {
     setZone(null);
+    setCheckinPreset(undefined);
     const trigger = zoneTrigger.current;
     zoneTrigger.current = null;
     if (trigger?.isConnected) window.requestAnimationFrame(() => trigger.focus());
@@ -491,7 +499,7 @@ export function UniverseView({
   const me = {
     name: myName,
     animal: myCurrentAnimal,
-    mood: todaysCheckins.find((row) => row.isMine)?.mood ?? null,
+    mood: previewMood ?? todaysCheckins.find((row) => row.isMine)?.mood ?? null,
   };
   const them = partner
     ? {
@@ -519,6 +527,7 @@ export function UniverseView({
           cheer={cheer}
           mailReady={readyCapsules > 0}
           onZone={toggleZone}
+          onMood={() => setQuickMoodOpen(true)}
           onMemory={(id) => openDetail({ kind: "star", id })}
         />
       </div>
@@ -564,10 +573,12 @@ export function UniverseView({
           {zone === "pond" && (
             <>
               <CheckInPanel
+                key={checkinPreset ?? "checkin"}
                 coupleId={coupleId}
                 today={today}
                 checkins={checkins}
                 animals={{ me: myCurrentAnimal, them: partner?.animal ?? null }}
+                initialMood={checkinPreset}
               />
               <SameMomentPanel
                 coupleId={coupleId}
@@ -719,6 +730,18 @@ export function UniverseView({
         </ZoneDrawer>
       )}
 
+      {quickMoodOpen && (
+        <QuickMoodDialog mood={me.mood} onClose={() => setQuickMoodOpen(false)}
+          onSave={preview ? async (mood) => {
+            setPreviewMood(mood);
+            return { error: null };
+          } : saveQuickMood}
+          onFullCheckin={(mood) => {
+            setCheckinPreset(mood);
+            setQuickMoodOpen(false);
+            setZone("pond");
+          }} />
+      )}
       {selectedMemory && <MemoryDialog memory={selectedMemory} onClose={closeDetail} />}
       {selectedCapsule && <CapsuleDialog capsule={selectedCapsule} onClose={closeDetail} />}
       {selectedMoment && <SameMomentDialog moment={selectedMoment} onClose={closeDetail} />}
