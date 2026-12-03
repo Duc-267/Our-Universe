@@ -5,8 +5,10 @@ import { poseForMood, type CoupleSky, type SkyWeather } from "@/features/checkin
 import type { YardPeriod } from "@/features/couple/daylight";
 import { memoryIcon, type MemoryIconId } from "@/features/memory/icons";
 import { categoryColor } from "@/features/memory/palette";
+import { GardenPets } from "./garden-pets";
 import type { Animal } from "@/features/pets/animals";
 import { activityStyle, canShowPetActivity, describeActivity, type PetActivity } from "@/features/pets/activity";
+import type { GardenPetMode } from "@/features/pets/garden";
 import { describePair, directPair, directSolo, type PairScene, type Who } from "@/features/pets/scene";
 import { Pet, type PetCheer } from "./pet";
 import { PetActivityArt } from "./pet-activity-art";
@@ -209,6 +211,7 @@ export function HomeScene({
   bornId,
   cheer,
   mailReady,
+  gardenPets,
   onZone,
   onMemory,
   onMood,
@@ -227,6 +230,7 @@ export function HomeScene({
   bornId: string | null;
   cheer: PetCheer | null;
   mailReady: boolean;
+  gardenPets: GardenPetMode;
   onZone: (zone: WorldZone) => void;
   onMemory: (memoryId: string) => void;
   onMood: () => void;
@@ -421,6 +425,8 @@ export function HomeScene({
               </g>
             ))}
           </svg>
+
+          <GardenPets mode={gardenPets} />
 
           {YARD_ZONES.map((zone) => {
             const box = HOTSPOTS[zone];

@@ -30,6 +30,8 @@ import { AnimalPicker } from "./animal-picker";
 import { CareBox } from "./care-box";
 import { ModalDialog } from "./modal-dialog";
 import { PartnerClock, useYardClock } from "./yard-clock";
+import { wallClock } from "@/features/couple/daylight";
+import { gardenPetMode } from "@/features/pets/garden";
 import { QuickMoodDialog } from "./quick-mood-dialog";
 import { saveQuickMood } from "@/features/checkin/actions";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
@@ -519,6 +521,7 @@ export function UniverseView({
         mood: todaysCheckins.find((row) => !row.isMine)?.mood ?? null,
       }
     : null;
+  const gardenPets = gardenPetMode(period, previewTime ?? wallClock(minute, viewerTimezone));
 
   return (
     <div className="universe-shell" data-zone={zone ?? "none"}>
@@ -539,6 +542,7 @@ export function UniverseView({
           bornId={bornId}
           cheer={cheer}
           mailReady={readyCapsules > 0}
+          gardenPets={gardenPets}
           onZone={toggleZone}
           onMood={() => setQuickMoodOpen(true)}
           onMemory={(id) => openDetail({ kind: "star", id })}
