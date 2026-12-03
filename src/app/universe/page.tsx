@@ -1,3 +1,4 @@
+import { currentMinute, effectiveYardZone } from "@/features/couple/daylight";
 import { redirect } from "next/navigation";
 import { AppHeader } from "@/components/app-header";
 import { UniverseView, type UniverseCapsule, type UniverseMemory } from "@/components/universe-view";
@@ -205,7 +206,7 @@ export default async function UniversePage({
   }
 
   const memberIds = members.data.map((member) => member.user_id);
-  const profiles = await supabase.from("profiles").select("id, display_name, animal").in("id", memberIds);
+  const profiles = await supabase.from("profiles").select("id, display_name, animal, personal_timezone").in("id", memberIds);
   if (profiles.error) throw new Error("Could not load members.");
   const animalByUser = new Map(
     members.data.map((member) => [
@@ -615,11 +616,14 @@ export default async function UniversePage({
         sky={skyFromMoods(todaysMoods)}
         myName={nameByUser.get(userId) || "You"}
         myAnimal={animalByUser.get(userId) ?? "duck"}
+        initialMinute={currentMinute()}
+        viewerTimezone={effectiveYardZone(profiles.data.find((profile) => profile.id === userId)?.personal_timezone, settings.data.timezone)}
         partner={
           partnerMember
             ? {
                 name: nameByUser.get(partnerMember.user_id) || "Your partner",
                 animal: animalByUser.get(partnerMember.user_id) ?? "frog",
+                timezone: effectiveYardZone(profiles.data.find((profile) => profile.id === partnerMember.user_id)?.personal_timezone, settings.data.timezone),
               }
             : null
         }

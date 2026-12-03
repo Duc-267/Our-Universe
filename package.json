@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:db:local": "node scripts/test-db-pglite.mjs"
+    "test:db:local": "node scripts/test-db-pglite.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/yard-daylight.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

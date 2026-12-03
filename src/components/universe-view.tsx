@@ -28,6 +28,7 @@ import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { AnimalPicker } from "./animal-picker";
 import { CareBox } from "./care-box";
 import { ModalDialog } from "./modal-dialog";
+import { PartnerClock, useYardClock } from "./yard-clock";
 import { QuickMoodDialog } from "./quick-mood-dialog";
 import { saveQuickMood } from "@/features/checkin/actions";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
@@ -112,7 +113,10 @@ type Props = {
   myName: string;
   myAnimal: Animal;
   preview?: boolean;
-  partner: { name: string; animal: Animal } | null;
+  initialMinute: number;
+  viewerTimezone: string;
+  previewTime?: string;
+  partner: { name: string; animal: Animal; timezone: string } | null;
   /** Care messages the viewer may read, and the partner's check-in that may invite an answer. */
   cares: CareRow[];
   partnerCheckin: PartnerCheckin | null;
@@ -219,6 +223,9 @@ export function UniverseView({
   myName,
   myAnimal,
   preview = false,
+  initialMinute,
+  viewerTimezone,
+  previewTime,
   partner,
   cares,
   partnerCheckin,
@@ -496,6 +503,7 @@ export function UniverseView({
   if (readyCapsules > 0) dots.mailbox = readyCapsules === 1 ? "a capsule is ready" : `${readyCapsules} capsules are ready`;
   const isEmpty = memories.length === 0 && capsules.length === 0;
   const todaysCheckins = checkins.filter((row) => row.localDate === today);
+  const { minute, period } = useYardClock(initialMinute, viewerTimezone, previewTime);
   const me = {
     name: myName,
     animal: myCurrentAnimal,
@@ -514,6 +522,7 @@ export function UniverseView({
       <h1 className="sr-only">Our home</h1>
       <div className="universe-stage">
         <HomeScene
+          period={period}
           flowers={flowers}
           extraMemories={Math.max(0, memories.length - flowers.length)}
           boardNotes={boardNotes}
@@ -541,6 +550,7 @@ export function UniverseView({
           <HeartIcon />
           {ageLine(age)}
         </button>
+        {partner && <PartnerClock minute={minute} name={partner.name} timeZone={partner.timezone} />}
         {skyEvent && (
           <p className="cosmic-event-banner">
             {cosmicEventLabel(skyEvent)} at home today

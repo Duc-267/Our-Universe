@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { CoupleSky, SkyWeather } from "@/features/checkin/weather";
+import type { YardPeriod } from "@/features/couple/daylight";
 import { memoryIcon, type MemoryIconId } from "@/features/memory/icons";
 import { categoryColor } from "@/features/memory/palette";
 import type { Animal } from "@/features/pets/animals";
@@ -183,6 +184,7 @@ function FlowerArt({
 }
 
 export function HomeScene({
+  period,
   flowers,
   extraMemories,
   boardNotes,
@@ -199,6 +201,7 @@ export function HomeScene({
   onMemory,
   onMood,
 }: {
+  period: YardPeriod;
   flowers: GardenFlower[];
   extraMemories: number;
   boardNotes: BoardNote[];
@@ -223,9 +226,9 @@ export function HomeScene({
   const zoneClass = (zone: WorldZone) => `yard-zone${lit(zone) ? " is-lit" : ""}`;
 
   return (
-    <div className="home-scene" data-weather={weather} role="group" aria-label="Your home: a house with a garden, a pond with your two animals, a mailbox, and a plans board">
+    <div className="home-scene" data-weather={weather} data-period={period} role="group" aria-label="Your home: a house with a garden, a pond with your two animals, a mailbox, and a plans board">
       <div className="home-sky" aria-hidden="true">
-        <span className="home-sun" />
+        {period === "night" ? <span className="home-moon" /> : <span className="home-sun" />}
         <span className="home-cloud home-cloud-a" />
         <span className="home-cloud home-cloud-b" />
         <span className="home-cloud home-cloud-c" />
@@ -233,6 +236,11 @@ export function HomeScene({
           <path className="home-hill-far" d="M0 120C160 60 300 70 460 110s300 30 440-20 240-40 300-10V300H0z" />
           <path className="home-hill-near" d="M0 170c200-60 360-40 560 0s420 30 640-20V300H0z" />
         </svg>
+        {period === "night" && <div className="home-fireflies">
+          {[[18, 59], [27, 72], [70, 71], [83, 55], [87, 67], [62, 57]].map(([x, y], i) => (
+            <span key={x} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-i * 0.65}s` }} />
+          ))}
+        </div>}
         {weather === "rain" && <span className="home-rain" />}
       </div>
 
@@ -320,6 +328,11 @@ export function HomeScene({
               <path className="yard-mullion" d="M320 86v20M310 96h20" />
               <rect className="yard-window" x="262" y="134" width="30" height="28" rx="4" />
               <rect className="yard-window" x="348" y="134" width="30" height="28" rx="4" />
+              <g className="yard-night-lantern">
+                <path d="M375 174h12v5" fill="none" stroke="#573d51" strokeWidth="2" strokeLinecap="round" />
+                <rect x="381" y="179" width="12" height="16" rx="4" fill="#ffe4a0" stroke="#573d51" strokeWidth="2" />
+                <path d="M387 182v10" stroke="#d99455" strokeWidth="1.5" />
+              </g>
               <path className="yard-mullion" d="M277 134v28M262 148h30M363 134v28M348 148h30" />
               <path className="yard-curtain" d="M264 136c6 6 6 14 2 24M290 136c-6 6-6 14-2 24" />
               <rect className="yard-planter" x="258" y="164" width="38" height="9" rx="3" />
