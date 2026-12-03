@@ -1,80 +1,28 @@
 .player {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
   color: #472946;
 }
 
-.toggle,
-.actions button {
+.player button {
   padding: 0.4rem 0.75rem;
   border: 1px solid #e8c9dd;
   border-radius: 999px;
   background: #fff8fc;
   color: inherit;
   font: inherit;
-  cursor: pointer;
-}
-
-.toggle {
-  list-style: none;
   box-shadow: 0 2px 8px #50204424;
-}
-
-.toggle::-webkit-details-marker { display: none; }
-
-.panel {
-  position: absolute;
-  top: calc(100% + 0.45rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(22rem, calc(100vw - 1.5rem));
-  max-height: min(65dvh, 30rem);
-  overflow: auto;
-  padding: 0.85rem;
-  border: 1px solid #e8c9dd;
-  border-radius: 1rem;
-  background: #fff8fc;
-  box-shadow: 0 8px 26px #50204433;
-}
-
-.head,
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-.actions {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  margin-top: 0.45rem;
-}
-
-.actions button:disabled { opacity: 0.5; cursor: default; }
-.now, .message { margin: 0.45rem 0; overflow-wrap: anywhere; }
-.audio { width: 100%; }
-
-.queue {
-  margin: 0.5rem 0;
-  padding-left: 1.6rem;
-  max-height: 10rem;
-  overflow-y: auto;
-}
-
-.queue button {
-  display: block;
-  width: 100%;
-  padding: 0.4rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  overflow-wrap: anywhere;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.queue button:hover,
-.queue button[aria-current] { background: #f2dce9; }
+.player button[aria-pressed="true"] { background: #f2dce9; }
+
+.player small {
+  flex-basis: 100%;
+  text-align: center;
+  color: #fff8fc;
+  text-shadow: 0 1px 3px #472946;
+}

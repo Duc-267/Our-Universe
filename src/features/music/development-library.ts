@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { audioType, playlistFiles, trackTitle } from "./library";
+import { audioType, playlistFiles } from "./library";
 
 export async function developmentTracks() {
   if (process.env.NODE_ENV !== "development") return [];
@@ -16,12 +16,11 @@ export async function developmentTracks() {
         name,
         path,
         size: info?.size ?? 0,
-        title: trackTitle(name),
       };
     }));
   return playlistFiles(tracks);
 }
 
 export async function developmentPlaylist() {
-  return (await developmentTracks()).map(({ id, title }) => ({ id, title }));
+  return (await developmentTracks()).map(({ id }) => ({ id }));
 }

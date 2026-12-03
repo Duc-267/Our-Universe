@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { audioType, playlistFiles, trackTitle } from "../src/features/music/library.ts";
+import { audioType, playlistFiles } from "../src/features/music/library.ts";
 import { byteRange } from "../src/features/music/range.ts";
+import { shuffleTracks } from "../src/features/music/shuffle.ts";
 
-test("keeps the original tracks and copies in order, and displays Vietnamese names", () => {
+test("keeps the original tracks and copies, and filters out unsupported files", () => {
   const files = [
     { name: "11 - Quốc Thiên - Phố Mùa Đông.flac", size: 2 },
     { name: "02 - Quốc Thiên - LK_ Vội Vàng (1).flac", size: 4 },
@@ -15,10 +16,20 @@ test("keeps the original tracks and copies in order, and displays Vietnamese nam
   assert.equal(tracks.length, 3);
   assert.equal(tracks[2], files[0]);
   assert.ok(tracks.includes(files[1]) && tracks.includes(files[2]));
-  assert.equal(trackTitle(files[2].name), "Quốc Thiên - Liên khúc: Vội Vàng");
   assert.equal(audioType("Nhạc.FLAC"), "audio/flac");
   assert.equal(audioType("cover.constructor"), "");
   assert.equal(audioType("flac"), "");
+});
+
+test("shuffles every track exactly once and avoids repeating the last track", () => {
+  const first = shuffleTracks(5, -1, () => 0);
+  assert.deepEqual(first, [1, 2, 3, 4, 0]);
+  // This RNG produces the unshuffled order; the round boundary must still change it.
+  const next = shuffleTracks(5, first.at(-1), () => 0.99);
+  assert.notEqual(next[0], first.at(-1));
+  assert.deepEqual(next.toSorted(), [0, 1, 2, 3, 4]);
+  assert.deepEqual(shuffleTracks(1, 0), [0]);
+  assert.deepEqual(shuffleTracks(0), []);
 });
 
 test("supports open-ended, suffix and clipped ranges for seeking", () => {

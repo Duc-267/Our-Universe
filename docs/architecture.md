@@ -94,7 +94,8 @@
 - For QA, `/preview-world?time=13:00&me=tired` shows a dozing reader; `ready=1` and `soon=1` exercise mailbox priority.
 
 ### Application (Little Home music)
-- The player lives in the yard HUD and uses native browser audio controls. In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support. The route resolves IDs against that list and is disabled in production.
+- The yard HUD offers one background music toggle. The browser shuffles each round without an immediate repeat and plays at 15% volume, falling back to a Web Audio gain on browsers that do not honor `HTMLMediaElement.volume`. If autoplay is blocked, the toggle starts playback on a user gesture.
+- In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support. The route resolves IDs against that list and is disabled in production.
 - On a deployed app, files selected by the listener stay on their device. The player creates one object URL for the active track, releases it when replaced or unmounted, and does not store a playlist or sync playback between partners.
 
 ### Planned — The Little Duck (not implemented)
