@@ -25,6 +25,12 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
   const enabled = useRef(false);
   const playAttempt = useRef(0);
 
+  const stop = useCallback((media: HTMLAudioElement | null) => {
+    ++playAttempt.current;
+    enabled.current = false;
+    media?.pause();
+  }, []);
+
   const play = useCallback((media: HTMLAudioElement, gesture: boolean) => {
     media.volume = context.current ? 1 : VOLUME;
     // Some mobile browsers leave media.volume at 1. Never start at full volume.
@@ -77,9 +83,7 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
     const media = audio.current;
     next(local);
     return () => {
-      ++playAttempt.current;
-      enabled.current = false;
-      media?.pause();
+      stop(media);
       media?.removeAttribute("src");
       media?.load();
       if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
@@ -87,15 +91,13 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
       if (context.current) void context.current.close().catch(() => {});
       context.current = null;
     };
-  }, [local, next]);
+  }, [local, next, stop]);
 
   function toggle() {
     const media = audio.current;
     if (!media) return;
     if (!media.paused) {
-      ++playAttempt.current;
-      enabled.current = false;
-      media.pause();
+      stop(media);
     } else {
       setError("");
       failures.current = 0;
@@ -126,6 +128,7 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
       <audio
         ref={audio}
         hidden
+        crossOrigin="anonymous"
         preload="none"
         onPlaying={() => { failures.current = 0; setPlaying(true); }}
         onPause={() => setPlaying(false)}

@@ -23,7 +23,7 @@ For a live Phase 0 check, create a Supabase project, apply the versioned migrati
 
 ### Music in Little Home
 
-Put your original tracks in `music/` at the repository root and run `npm run dev`. `/universe` and `/preview-world` shuffle those tracks in the background at low volume. Use **Nhạc nền** to pause or start playback if your browser blocks autoplay. On a deployed app, use **Chọn thư mục nhạc** or **Chọn file** to shuffle those same files from your device; you'll need to select them again after reloading. The files are not uploaded or included in Git.
+Put your original tracks in `music/` at the repository root and run `npm run dev`. `/universe` and `/preview-world` shuffle those tracks in the background at low volume. Use **Nhạc nền** to pause or start playback if your browser blocks autoplay. In production, the configured home's members hear the originals from private storage without selecting files. If there is no configured library, **Chọn thư mục nhạc** or **Chọn file** plays files from your device. Audio files are not included in Git.
 
 ## Development harness
 

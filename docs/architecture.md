@@ -95,8 +95,9 @@
 
 ### Application (Little Home music)
 - The yard HUD offers one background music toggle. The browser shuffles each round without an immediate repeat and plays at 15% volume, falling back to a Web Audio gain on browsers that do not honor `HTMLMediaElement.volume`. If autoplay is blocked, the toggle starts playback on a user gesture.
-- In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support. The route resolves IDs against that list and is disabled in production.
-- On a deployed app, files selected by the listener stay on their device. The player creates one object URL for the active track, releases it when replaced or unmounted, and does not store a playlist or sync playback between partners.
+- In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support.
+- In production, a dedicated private Blob store holds the original FLAC files. The server lists their opaque IDs only for the configured couple. `/api/music/[id]` independently verifies the current authenticated membership and responds with an uncached redirect to an expiring read-only link. Audio bytes flow directly from the store.
+- If there is no configured library, files selected by the listener stay on their device. The player releases object URLs when replaced or unmounted and does not sync playback between partners.
 
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.

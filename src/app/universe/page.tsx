@@ -17,6 +17,7 @@ import type { CareRow } from "@/features/care/types";
 import type { QuestResponseType, QuestRewardKind } from "@/features/quest/catalog";
 import { signedUrlMap } from "@/features/media/urls";
 import { developmentPlaylist } from "@/features/music/development-library";
+import { hostedPlaylist } from "@/features/music/hosted-library";
 import { currentCoupleId, requireUser } from "@/lib/auth";
 
 function ordinal(value: string): string {
@@ -592,7 +593,7 @@ export default async function UniversePage({
     <main className="universe-page">
       <AppHeader coupleName={couple.data.name} />
       <UniverseView
-        musicLibrary={await developmentPlaylist()}
+        musicLibrary={await (process.env.NODE_ENV === "development" ? developmentPlaylist() : hostedPlaylist(coupleId))}
         coupleId={coupleId}
         userId={userId}
         memories={universeMemories}

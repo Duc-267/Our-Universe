@@ -1,8 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { audioType, playlistFiles } from "../src/features/music/library.ts";
+import { canAccessHostedMusic } from "../src/features/music/hosted-library.ts";
 import { byteRange } from "../src/features/music/range.ts";
 import { shuffleTracks } from "../src/features/music/shuffle.ts";
+
+test("hosted music requires storage configuration and the exact configured home", (t) => {
+  const keys = ["MUSIC_COUPLE_ID", "BLOB_STORE_ID", "BLOB_READ_WRITE_TOKEN"];
+  const before = keys.map((key) => process.env[key]);
+  t.after(() => keys.forEach((key, index) => {
+    if (before[index] === undefined) delete process.env[key];
+    else process.env[key] = before[index];
+  }));
+  delete process.env.MUSIC_COUPLE_ID;
+  delete process.env.BLOB_STORE_ID;
+  delete process.env.BLOB_READ_WRITE_TOKEN;
+  assert.equal(canAccessHostedMusic("home"), false);
+  process.env.MUSIC_COUPLE_ID = "home";
+  assert.equal(canAccessHostedMusic("home"), false);
+  process.env.BLOB_STORE_ID = "store_test";
+  assert.equal(canAccessHostedMusic(null), false);
+  assert.equal(canAccessHostedMusic("other-home"), false);
+  assert.equal(canAccessHostedMusic("home"), true);
+});
 
 test("keeps the original tracks and copies, and filters out unsupported files", () => {
   const files = [
