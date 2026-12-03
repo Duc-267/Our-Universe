@@ -1,0 +1,134 @@
+.scene {
+  position: absolute;
+  z-index: 1;
+  left: 9%;
+  bottom: 8%;
+  width: 21%;
+  height: 18%;
+  pointer-events: none;
+  --cycle: 36s;
+}
+
+.pet {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+}
+
+.dog { left: 8%; }
+.cat { right: 8%; bottom: -5%; }
+.sprite { position: relative; transform-origin: 50% 94%; }
+.sprite svg { display: block; width: 100%; overflow: visible; }
+.shadow {
+  position: absolute;
+  inset: auto 17% 5%;
+  height: 13%;
+  border-radius: 50%;
+  background: #433529;
+  opacity: .2;
+}
+.head { transform-box: fill-box; transform-origin: center bottom; }
+.dogTail, .catTail { transform-box: fill-box; transform-origin: right bottom; }
+.catTail { transform-origin: left bottom; }
+.tongue, .spark, .nap, .awakeEyes { opacity: 0; }
+.spark, .nap {
+  position: absolute;
+  left: 45%;
+  color: #fff3cd;
+  font: 800 clamp(9px, 1.65vw, 16px)/1 system-ui, sans-serif;
+  text-shadow: 0 1px 2px #594123, 0 0 3px #594123;
+}
+.spark { bottom: 48%; }
+.nap { bottom: 68%; color: #f7eaff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite { transform: scale(1.05, .86); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dog { animation: dogPath var(--cycle) ease-in-out infinite; }
+  .cat { animation: catPath var(--cycle) ease-in-out infinite; }
+  .dog .sprite { animation: dogPose var(--cycle) ease-in-out infinite; }
+  .cat .sprite { animation: catPose var(--cycle) ease-in-out infinite; }
+  .dog .head { animation: bowAndPant var(--cycle) ease-in-out infinite; }
+  .dogTail { animation: wag var(--cycle) ease-in-out infinite; }
+  .catTail { animation: twitch var(--cycle) ease-in-out infinite; }
+  .awakeEyes { animation: awake var(--cycle) step-end infinite; }
+  .sleepEyes { animation: asleep var(--cycle) step-end infinite; }
+  .tongue { animation: pant var(--cycle) step-end infinite; }
+  .spark { animation: playSpark var(--cycle) ease-out infinite; }
+  .nap { animation: sleepPuff var(--cycle) ease-in-out infinite; }
+}
+
+/* The shared cycle: invitation and pounce, chase, cool down, then nap. */
+@keyframes dogPath {
+  0%, 9%, 100% { transform: translate(0); }
+  17% { transform: translate(56%, -6%); }
+  23% { transform: translate(112%, -35%); }
+  31% { transform: translate(110%, -30%); }
+  39% { transform: translate(12%, -13%); }
+  48% { transform: translate(8%, 0); }
+  59%, 94% { transform: translate(25%, 0); }
+}
+@keyframes catPath {
+  0%, 9%, 100% { transform: translate(0); }
+  15% { transform: translate(-43%, -21%); }
+  22% { transform: translate(32%, -14%); }
+  31% { transform: translate(-66%, 12%); }
+  38% { transform: translate(-103%, 10%); }
+  48% { transform: translate(-8%, 0); }
+  59%, 94% { transform: translate(-25%, 0); }
+}
+@keyframes dogPose {
+  0%, 16%, 49%, 64%, 100% { transform: none; }
+  8% { transform: rotate(12deg) scale(1.09, .83); }
+  20%, 28%, 42% { transform: translateY(-13%) rotate(9deg) scale(.96, 1.07); }
+  24%, 34%, 46% { transform: rotate(-8deg) scale(1.05, .91); }
+  71%, 87% { transform: rotate(5deg) scale(1.13, .71); }
+  79%, 94% { transform: rotate(5deg) scale(1.12, .74); }
+}
+@keyframes catPose {
+  0%, 22%, 49%, 64%, 100% { transform: none; }
+  10% { transform: scale(1.07, .83); }
+  15%, 29%, 41% { transform: translateY(-20%) rotate(-12deg) scale(.95, 1.11); }
+  25%, 36%, 45% { transform: rotate(8deg) scale(1.07, .89); }
+  71%, 87% { transform: rotate(-8deg) scale(1.12, .7); }
+  79%, 94% { transform: rotate(-8deg) scale(1.11, .73); }
+}
+@keyframes bowAndPant {
+  0%, 16%, 48%, 65%, 100% { transform: none; }
+  8% { transform: translateY(16%) rotate(11deg); }
+  53%, 61% { transform: translateY(5%); }
+  57% { transform: translateY(9%); }
+}
+@keyframes wag {
+  0%, 12%, 25%, 37%, 50%, 100% { transform: rotate(-10deg); }
+  6%, 19%, 32%, 44% { transform: rotate(19deg); }
+  65%, 95% { transform: none; }
+}
+@keyframes twitch {
+  0%, 15%, 32%, 46%, 100% { transform: rotate(8deg); }
+  8%, 23%, 40% { transform: rotate(-14deg); }
+  65%, 95% { transform: none; }
+}
+@keyframes awake {
+  0%, 96% { opacity: 1; }
+  69% { opacity: 0; }
+}
+@keyframes asleep {
+  0%, 96% { opacity: 0; }
+  69% { opacity: 1; }
+}
+@keyframes pant {
+  0%, 65% { opacity: 0; }
+  17% { opacity: 1; }
+}
+@keyframes playSpark {
+  0%, 10%, 21%, 100% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 1; transform: translateY(-35%) scale(1.15); }
+}
+@keyframes sleepPuff {
+  0%, 69%, 96%, 100% { opacity: 0; }
+  72%, 84% { opacity: 1; transform: translateY(0); }
+  81%, 94% { opacity: 0; transform: translateY(-65%); }
+}

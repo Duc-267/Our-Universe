@@ -79,6 +79,12 @@
 - `profiles.personal_timezone` is a nullable personal preference. Settings suggests the browser zone, saves only on confirmation, and falls back to the couple zone for members without a preference. The shared calendar and check-in date continue using `couple_settings.timezone`.
 - The viewer's animal and the pond open a quick mood picker; the Pond dock still opens the full form. Quick save updates only mood and space fields through a user-scoped RPC, preserving the existing check-in ID, notes, and photo. Need space uses the full form to collect the end time.
 
+### Application (garden pets)
+- `GardenPets` is a decorative layer at the edge of `HomeScene`. The inline
+  SVG poodle and cat share a CSS-only play/chase/rest/nap cycle. The resting
+  state works without animation; the layer never receives pointer input or
+  changes the duck and frog, garden controls, or persisted state.
+
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
 - Time: the couple timezone keeps deciding shared dates (anniversaries, day counts, check-in day). A per-member IANA timezone decides time of day in the scene and when a dated letter arrives.

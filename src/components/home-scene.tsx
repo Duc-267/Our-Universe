@@ -5,6 +5,7 @@ import type { CoupleSky, SkyWeather } from "@/features/checkin/weather";
 import type { YardPeriod } from "@/features/couple/daylight";
 import { memoryIcon, type MemoryIconId } from "@/features/memory/icons";
 import { categoryColor } from "@/features/memory/palette";
+import { GardenPets } from "./garden-pets";
 import type { Animal } from "@/features/pets/animals";
 import { describePair, directPair, directSolo, type PairScene, type Who } from "@/features/pets/scene";
 import { Pet, type PetCheer } from "./pet";
@@ -406,6 +407,8 @@ export function HomeScene({
               </g>
             ))}
           </svg>
+
+          <GardenPets />
 
           {YARD_ZONES.map((zone) => {
             const box = HOTSPOTS[zone];
