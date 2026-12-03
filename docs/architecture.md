@@ -119,6 +119,7 @@ Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are th
 - Data API exposure needs no dashboard step: tables created by migrations in the `public` schema are served by the Data API, verified on 2026-10-12 through the 42501-versus-PGRST205 response contrast against the live project (see `docs/deployment.md`).
 
 ## Decision records
+- 2026-12-03: Set the single Vercel Node.js Function region to Singapore (`sin1`) in `vercel.json`, next to the existing Supabase project. The Vercel CDN still serves static assets independently of this setting. Vietnam and South Korea share one backend; authenticated HTML/RSC, sessions, and private media remain outside shared caches. Compare authenticated latency from both countries before rollout and use the deployment runbook to isolate app bottlenecks before considering a second provider or database region.
 - 2026-07-13: Enforce stage-aware quality gates. `pre-push`/`pr-check` now require at least one non-template requirement and no unchecked DoD items in real requirement docs.
 - 2026-10-08: Use a root-level Next.js App Router application with TypeScript for Our Universe. Its first implementation follows `docs/requirements/phase-0-foundation.md`; the repo's POSIX harness remains the validation entrypoint.
 - 2026-10-08: Use Supabase Auth and PostgreSQL with RLS for Phase 0. Membership, invite capacity, and cross-couple access must be enforced in the database, including concurrent requests.
