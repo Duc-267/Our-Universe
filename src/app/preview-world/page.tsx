@@ -1,3 +1,4 @@
+import { currentMinute, previewClock } from "@/features/couple/daylight";
 import { AppHeader } from "@/components/app-header";
 import { UniverseView, type UniverseMemory } from "@/components/universe-view";
 import { skyFromMoods } from "@/features/checkin/weather";
@@ -71,9 +72,10 @@ export default async function PreviewWorld({
     solo?: string;
     zone?: string;
     box?: string;
+    time?: string;
   }>;
 }) {
-  const { empty, ready, me, them, mine, theirs, solo, zone, box } = await searchParams;
+  const { empty, ready, me, them, mine, theirs, solo, zone, box, time } = await searchParams;
   const isEmpty = empty === "1";
   const today = "2026-11-25";
   const myAnimal: Animal = isAnimal(mine) ? mine : "duck";
@@ -182,7 +184,10 @@ export default async function PreviewWorld({
         myName="Minh"
         myAnimal={myAnimal}
         preview
-        partner={solo === "1" ? null : { name: "Ji-woo", animal: theirAnimal }}
+        initialMinute={currentMinute()}
+        viewerTimezone="Asia/Ho_Chi_Minh"
+        previewTime={previewClock(time)}
+        partner={solo === "1" ? null : { name: "Ji-woo", animal: theirAnimal, timezone: "Asia/Seoul" }}
         cares={cares}
         partnerCheckin={partnerCheckin}
         mySpaceUntil={me === "need_space" ? spaceEnds : null}

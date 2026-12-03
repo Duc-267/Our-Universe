@@ -209,9 +209,27 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .home-scene[data-weather="restless"] { --sky-top: #d0c3f6; --sky-bottom: #f7f0ff; }
 .home-scene[data-weather="still"] { --sky-top: #cbc5e6; --sky-bottom: #f8ebe2; }
 .home-scene[data-weather="tender"] { --sky-top: #ffcadb; --sky-bottom: #fff1f4; }
-.home-sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 70%); }
+.home-scene[data-period="morning"] { --period-top: #b6e2fc; --period-bottom: #ffe9c3; }
+.home-scene[data-period="afternoon"] { --period-top: #92cef6; --period-bottom: #e6f4fb; }
+.home-scene[data-period="sunset"] { --period-top: #bf91bf; --period-bottom: #ffc088; --hill-far: #b9bf98; --hill-near: #9fbd8b; --cloud: #ffe0d2; }
+.home-scene[data-period="night"] { --period-top: #253453; --period-bottom: #4a587b; --hill-far: #526782; --hill-near: #3c6468; --cloud: #6a7695; }
+.home-sky { position: absolute; inset: 0; overflow: hidden;
+  background: linear-gradient(180deg, var(--period-top), var(--period-bottom) 75%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--period-top) 82%, var(--sky-top)), color-mix(in srgb, var(--period-bottom) 85%, var(--sky-bottom)) 75%);
+}
 .home-sun { position: absolute; top: 13%; right: 11%; width: clamp(4rem, 8vw, 6.5rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fff7c8, #ffd23a 58%, #f6b02a); box-shadow: 0 0 0 0.9rem rgba(255, 210, 58, 0.2), 0 0 0 2rem rgba(255, 210, 58, 0.09); animation: sun-breathe 7s ease-in-out infinite; }
 .home-scene[data-weather="rain"] .home-sun { opacity: 0.25; }
+.home-scene[data-period="morning"] .home-sun { right: 74%; top: 20%; }
+.home-scene[data-period="sunset"] .home-sun { top: 40%; background: radial-gradient(circle at 44% 34%, #fff2bd, #ffae75 65%, #ef826a); }
+.home-moon { position: absolute; top: 15%; right: 13%; width: clamp(2.8rem, 6vw, 4.8rem); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0.8rem -0.45rem #fff0be; transform: rotate(-15deg); filter: drop-shadow(0 0 0.7rem #ffe6aa80); }
+.home-scene[data-period="night"] .home-cloud { opacity: 0.42; }
+.home-fireflies { position: absolute; inset: 0; pointer-events: none; }
+.home-fireflies span { position: absolute; width: 0.23rem; aspect-ratio: 1; border-radius: 50%; background: #ffe6a0; box-shadow: 0 0 0.6rem 0.16rem #ffe6a0aa; animation: sparkle-twinkle 4s ease-in-out infinite; }
+.yard-night-lantern { display: none; }
+.home-scene[data-period="night"] .yard-night-lantern { display: block; filter: drop-shadow(0 0 6px #ffc167); }
+.home-scene[data-period="night"] .yard-window { fill: #ffe5a0; filter: drop-shadow(0 0 5px #ffd78c); }
+.yard-partner-clock { max-width: min(16rem, 86vw); min-height: 1.65rem; padding: 0.15rem 0.65rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); color: var(--text); font-size: 0.75rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yard-partner-clock:hover { border-color: var(--ink); }
 .home-cloud { position: absolute; left: 0; width: 8.5rem; height: 2.4rem; border-radius: 999px; background: var(--cloud); box-shadow: 1.5rem -0.95rem 0 0.15rem var(--cloud), 3.6rem -0.35rem 0 -0.1rem var(--cloud); opacity: 0.95; animation: cloud-drift 70s linear infinite; }
 .home-cloud-a { top: 12%; animation-delay: -12s; }
 .home-cloud-b { top: 24%; scale: 0.75; animation-duration: 90s; animation-delay: -55s; }
