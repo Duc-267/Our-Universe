@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import type { GardenPetMode } from "@/features/pets/garden";
 import styles from "./garden-pets.module.css";
 
 type Point = readonly [number, number];
@@ -100,34 +101,82 @@ function PoodleSleeping() {
   );
 }
 
-const CAT = { ink: "#7c4628", coat: "#ec9c55", stripe: "#bd6630", white: "#fff6e6" };
-
-function CatHead({ cx, cy, sleeping }: { cx: number; cy: number; sleeping?: boolean }) {
-  const { ink, coat, stripe, white } = CAT;
+function PoodleSitting() {
+  const { ink, coat, dark, light } = DOG;
   return (
-    <g transform={`translate(${cx} ${cy})`}>
-      <path d="M-11-4-12-17-3-10ZM11-4l1-13-9 7Z" fill={coat} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M-9.5-7-10-13.5-5-9.5ZM9.5-7l.5-6.5-5 4Z" fill="#f0b2a6" />
-      <ellipse cx="0" cy="0" rx="12.5" ry="10.5" fill={coat} stroke={ink} strokeWidth="1.6" />
-      <path d="M0-10Q-2-3-6 0c-5 1-7 4-5 7 3 4 8 4 11 4s8 0 11-4c2-3 0-6-5-7Q2-3 0-10Z" fill={white} />
-      <path d="M-4-9q1 2 0 4M4-9q-1 2 0 4M-11 0l-3-1M11 0l3-1" fill="none" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" />
-      <circle cx="0" cy="4.2" r="3.8" fill={coat} />
+    <svg viewBox="0 0 90 60" aria-hidden="true">
+      <ellipse className={styles.groundShadow} cx="45" cy="57" rx="18" ry="3" />
+      <g className={styles.sitWag} style={{ transformOrigin: "56px 46px" } as CSSProperties}>
+        <path d="M55 47Q63 45 63 37" fill="none" stroke={ink} strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M55 47Q63 45 63 37" fill="none" stroke={dark} strokeWidth="2.2" strokeLinecap="round" />
+        <Fluff cx={63} cy={34} rx={2.6} ry={2.6} puffs={6} r={3} fill={coat} ink={ink} />
+      </g>
+      <Fluff cx={45} cy={44} rx={10} ry={8.5} puffs={12} r={5} fill={coat} ink={ink} />
+      <path d="M40 42q2-3 4 0m3 3q2-3 4 0" fill="none" stroke={light} strokeWidth="1.4" strokeLinecap="round" />
+      <Fluff cx={40} cy={53} rx={2.4} ry={1.8} puffs={6} r={3} fill={coat} ink={ink} />
+      <Fluff cx={50} cy={53} rx={2.4} ry={1.8} puffs={6} r={3} fill={coat} ink={ink} />
+      <g className={styles.tilt} style={{ transformOrigin: "45px 32px" } as CSSProperties}>
+        <Fluff cx={45} cy={22} rx={8.5} ry={8} puffs={11} r={4.8} fill={coat} ink={ink} />
+        <Fluff cx={45} cy={11.5} rx={4} ry={2} puffs={6} r={3.2} fill={light} ink={ink} />
+        <ellipse cx="45" cy="28" rx="6.5" ry="4.6" fill={light} stroke={ink} strokeWidth="1.6" />
+        <ellipse cx="45" cy="26" rx="2.9" ry="2.1" fill="#2f201b" />
+        <path d="M42 30.5q3 2 6 0" fill="none" stroke={ink} strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M43.2 31.4q1.8.8 3.6 0c0 4.6-3.6 4.6-3.6 0Z" fill="#ef95a1" stroke={ink} strokeWidth="1" />
+        <ellipse cx="40.6" cy="20.4" rx="2.5" ry="2.9" fill="#2a1a15" />
+        <ellipse cx="49.4" cy="20.4" rx="2.5" ry="2.9" fill="#2a1a15" />
+        <circle cx="39.8" cy="19.2" r="1" fill="#fff" />
+        <circle cx="48.6" cy="19.2" r="1" fill="#fff" />
+        <ellipse cx="37.6" cy="25.4" rx="2.2" ry="1.3" fill="#ff9fae" opacity=".6" />
+        <ellipse cx="52.4" cy="25.4" rx="2.2" ry="1.3" fill="#ff9fae" opacity=".6" />
+        <Fluff cx={32} cy={27} rx={2.4} ry={5.5} puffs={8} r={3.3} fill={dark} ink={ink} />
+        <Fluff cx={58} cy={27} rx={2.4} ry={5.5} puffs={8} r={3.3} fill={dark} ink={ink} />
+      </g>
+    </svg>
+  );
+}
+
+const CAT = { ink: "#7a4426", coat: "#f2a35e", stripe: "#c96d34", white: "#fff7ea", blush: "#ff9fae" };
+
+/** A round chibi head facing the viewer, with the orange spot in the middle of the muzzle. */
+function CatHead({ x, y, scale = 1, sleeping }: { x: number; y: number; scale?: number; sleeping?: boolean }) {
+  const { ink, coat, stripe, white, blush } = CAT;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path d="M-13-2Q-17-17-9-15.5Q-5-13-2.5-9.5ZM13-2Q17-17 9-15.5Q5-13 2.5-9.5Z" fill={coat} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M-11.6-5.5Q-14-13.5-9.2-12.8Q-7-11.2-5.4-9ZM11.6-5.5Q14-13.5 9.2-12.8Q7-11.2 5.4-9Z" fill="#f7b9b2" />
+      <ellipse cx="0" cy="0" rx="15" ry="12.6" fill={coat} stroke={ink} strokeWidth="1.6" />
+      <path d="M0-11.5Q-2.4-4-7.5-1.2C-13.5.8-14.4 6-10.2 9-6 12 6 12 10.2 9 14.4 6 13.5.8 7.5-1.2Q2.4-4 0-11.5Z" fill={white} />
+      <path d="M-4.4-11.2q1 2.6 0 5M0-12.4v4.6M4.4-11.2q-1 2.6 0 5M-15 1.5l-3.2-.4M15 1.5l3.2-.4M-14.6 4.5l-3 .6M14.6 4.5l3 .6" fill="none" stroke={stripe} strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="0" cy="4.4" r="3.4" fill={coat} />
       {sleeping ? (
-        <path d="M-8-1q2.5 2.5 5 0M3-1q2.5 2.5 5 0" fill="none" stroke={ink} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M-10 1.2q3.2 3.2 6.4 0M3.6 1.2q3.2 3.2 6.4 0" fill="none" stroke={ink} strokeWidth="1.6" strokeLinecap="round" />
       ) : (
-        <>
-          <ellipse cx="-5.2" cy="-1" rx="2.6" ry="3" fill="#c2ad4c" stroke={ink} strokeWidth="1.1" />
-          <ellipse cx="5.2" cy="-1" rx="2.6" ry="3" fill="#c2ad4c" stroke={ink} strokeWidth="1.1" />
-          <ellipse cx="-5" cy="-.8" rx="1" ry="2.2" fill="#2a1d14" />
-          <ellipse cx="5.4" cy="-.8" rx="1" ry="2.2" fill="#2a1d14" />
-          <circle cx="-5.8" cy="-2" r=".7" fill="#fff" />
-          <circle cx="4.6" cy="-2" r=".7" fill="#fff" />
-        </>
+        <g className={styles.blink}>
+          <ellipse cx="-6.6" cy=".4" rx="3.6" ry="4.4" fill="#3b2617" />
+          <ellipse cx="6.6" cy=".4" rx="3.6" ry="4.4" fill="#3b2617" />
+          <ellipse cx="-6.6" cy="1.6" rx="2.4" ry="2.6" fill="#8a6a2a" opacity=".55" />
+          <ellipse cx="6.6" cy="1.6" rx="2.4" ry="2.6" fill="#8a6a2a" opacity=".55" />
+          <circle cx="-7.9" cy="-1.3" r="1.5" fill="#fff" />
+          <circle cx="5.3" cy="-1.3" r="1.5" fill="#fff" />
+          <circle cx="-5.4" cy="2.3" r=".7" fill="#fff" />
+          <circle cx="7.8" cy="2.3" r=".7" fill="#fff" />
+        </g>
       )}
-      <path d="M-1.8 3h3.6L0 5Z" fill="#d68a86" />
-      <path d="M0 5q-1.5 2.4-3.2 1.4M0 5q1.5 2.4 3.2 1.4" fill="none" stroke={ink} strokeWidth="1" strokeLinecap="round" />
-      <path d="M-8 4l-7-1m7 3-6 2M8 4l7-1m-7 3 6 2" stroke={ink} strokeWidth=".8" strokeLinecap="round" opacity=".6" />
+      <ellipse cx="-10.6" cy="5.6" rx="2.8" ry="1.6" fill={blush} opacity=".7" />
+      <ellipse cx="10.6" cy="5.6" rx="2.8" ry="1.6" fill={blush} opacity=".7" />
+      <path d="M-1.6 3.3h3.2L0 5Z" fill="#e48990" stroke={ink} strokeWidth=".6" strokeLinejoin="round" />
+      <path d="M-3.2 6.2q1.6 1.8 3.2 0 1.6 1.8 3.2 0" fill="none" stroke={ink} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M-9.5 4.5-17 3.6m7.5 2.6-6.6 2M9.5 4.5l7.5-.9m-7.5 2.6 6.6 2" stroke={ink} strokeWidth=".7" strokeLinecap="round" opacity=".45" />
     </g>
+  );
+}
+
+function Collar({ x, y, width }: { x: number; y: number; width: number }) {
+  return (
+    <>
+      <path d={`M${x - width / 2} ${y}q${width / 2} 4.4 ${width} 0`} fill="none" stroke="#2c2828" strokeWidth="3" strokeLinecap="round" />
+      <circle cx={x} cy={y + 3.6} r="2.2" fill="#f0c95a" stroke="#9c7a31" strokeWidth="1" />
+    </>
   );
 }
 
@@ -135,24 +184,23 @@ function CatRunning() {
   const { ink, coat, stripe, white } = CAT;
   return (
     <svg viewBox="0 0 90 60" aria-hidden="true">
-      <ellipse className={styles.groundShadow} cx="44" cy="57" rx="25" ry="3" />
+      <ellipse className={styles.groundShadow} cx="44" cy="57" rx="22" ry="3" />
       <g className={styles.bob}>
-        <Leg hip={[27, 36]} length={15} width={4.6} color={stripe} ink={ink} phase="b" />
-        <Leg hip={[54, 36]} length={15} width={4.6} color="#eedcc4" ink={ink} phase="a" />
-        <g className={styles.catTail} style={{ transformOrigin: "22px 30px" } as CSSProperties}>
-          <path d="M22 30C12 28 8 20 11 10" fill="none" stroke={ink} strokeWidth="7" strokeLinecap="round" />
-          <path d="M22 30C12 28 8 20 11 10" fill="none" stroke={coat} strokeWidth="4.4" strokeLinecap="round" />
-          <path d="M13 24l3-2m-6-4 3-1m-3-5 3 .5" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <Leg hip={[31, 41]} length={10} width={5.6} color={stripe} ink={ink} phase="b" foot={{ r: 3.2, color: stripe }} />
+        <Leg hip={[49, 41]} length={10} width={5.6} color="#efdfc8" ink={ink} phase="a" foot={{ r: 3.2, color: "#efdfc8" }} />
+        <g className={styles.catTail} style={{ transformOrigin: "26px 36px" } as CSSProperties}>
+          <path d="M26 36C16 35 12 27 15 18" fill="none" stroke={ink} strokeWidth="8" strokeLinecap="round" />
+          <path d="M26 36C16 35 12 27 15 18" fill="none" stroke={coat} strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M17 29.5l3-1.6m-5.4-4.4 3-.8" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
         </g>
-        <ellipse cx="40" cy="31" rx="18" ry="8.5" fill={coat} stroke={ink} strokeWidth="1.6" />
-        <path d="M27 35q13 6 27 1-2 3.5-13 3.8-10 .2-14-4.8Z" fill={white} />
-        <path d="M31 23.5q1 3-1 5.5M37 23q1 3.4-1 6M43 23q1 3.4-1 6M49 24q1 3-1 5" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <Leg hip={[30, 37]} length={15} width={4.8} color={coat} ink={ink} phase="a" />
-        <Leg hip={[51, 37]} length={15} width={4.8} color={white} ink={ink} phase="b" />
+        <ellipse cx="39" cy="36" rx="15" ry="9.4" fill={coat} stroke={ink} strokeWidth="1.6" />
+        <path d="M28 40q11 5.6 22 .6-1.6 3.6-11 4-8 .2-11-4.6Z" fill={white} />
+        <path d="M33 27.5q1 3-1 5.5M39 27q1 3.2-1 5.8M45 27.6q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <Leg hip={[34, 42]} length={10} width={5.8} color={coat} ink={ink} phase="a" foot={{ r: 3.4, color: coat }} />
+        <Leg hip={[47, 42]} length={10} width={5.8} color={white} ink={ink} phase="b" foot={{ r: 3.4, color: white }} />
         <g className={styles.head}>
-          <CatHead cx={63} cy={21} />
-          <path d="M53 29q6 4 12 1" fill="none" stroke="#2c2828" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="60" cy="32.5" r="2.2" fill="#e9c35a" stroke="#9c7a31" strokeWidth="1" />
+          <Collar x={56} y={33} width={11} />
+          <CatHead x={61} y={21} scale={0.98} />
         </g>
       </g>
     </svg>
@@ -163,15 +211,16 @@ function CatSleeping() {
   const { ink, coat, stripe, white } = CAT;
   return (
     <svg viewBox="0 0 90 60" aria-hidden="true">
-      <ellipse className={styles.groundShadow} cx="44" cy="57" rx="26" ry="3" />
+      <ellipse className={styles.groundShadow} cx="44" cy="57" rx="24" ry="3" />
       <g className={styles.breathe}>
-        <ellipse cx="40" cy="45" rx="20" ry="9.5" fill={coat} stroke={ink} strokeWidth="1.6" />
-        <path d="M30 37q1 3-1 5.5M37 36q1 3.4-1 6M44 36q1 3.4-1 6" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M22 50C30 58 58 58 66 52" fill="none" stroke={ink} strokeWidth="7" strokeLinecap="round" />
-        <path d="M22 50C30 58 58 58 66 52" fill="none" stroke={coat} strokeWidth="4.4" strokeLinecap="round" />
-        <path d="M34 55.5v-2.5m9 3v-2.6m9 1.6v-2.5" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <ellipse cx="60" cy="52" rx="7" ry="3.2" fill={white} stroke={ink} strokeWidth="1.5" />
-        <CatHead cx={60} cy={41} sleeping />
+        <path d="M22 51C28 59 56 59 63 53" fill="none" stroke={ink} strokeWidth="8" strokeLinecap="round" />
+        <path d="M22 51C28 59 56 59 63 53" fill="none" stroke={coat} strokeWidth="5.4" strokeLinecap="round" />
+        <path d="M33 56.6v-3m9 3.4v-3m9 2v-3" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <ellipse cx="39" cy="46" rx="17" ry="9" fill={coat} stroke={ink} strokeWidth="1.6" />
+        <path d="M31 38.6q1 3-1 5.4M38 37.6q1 3.2-1 5.8M45 38.2q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <ellipse cx="54" cy="53" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+        <ellipse cx="62" cy="53.4" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+        <CatHead x={59} y={42} scale={0.86} sleeping />
       </g>
       <text className={styles.zzz} x="70" y="24">z</text>
       <text className={`${styles.zzz} ${styles.zzzLate}`} x="78" y="15">z</text>
@@ -179,22 +228,58 @@ function CatSleeping() {
   );
 }
 
-export function GardenPets() {
+function CatSitting() {
+  const { ink, coat, stripe, white } = CAT;
   return (
-    <div className={styles.scene} data-garden-pets="" role="img"
-      aria-label="A little brown poodle and an orange tabby chasing each other around the yard, then napping together">
-      <div className={`${styles.pet} ${styles.dog}`} data-garden-pet="poodle">
-        <div className={styles.face}>
-          <div className={styles.run}><PoodleRunning /></div>
-          <div className={styles.sleep}><PoodleSleeping /></div>
-        </div>
+    <svg viewBox="0 0 90 60" aria-hidden="true">
+      <ellipse className={styles.groundShadow} cx="45" cy="57" rx="17" ry="3" />
+      <g className={styles.sway} style={{ transformOrigin: "54px 53px" } as CSSProperties}>
+        <path d="M54 53C66 54 69 44 63 37" fill="none" stroke={ink} strokeWidth="7.6" strokeLinecap="round" />
+        <path d="M54 53C66 54 69 44 63 37" fill="none" stroke={coat} strokeWidth="5" strokeLinecap="round" />
+        <path d="M64.4 47.4l-3-1m3.6-4.8-3 .2" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+      <path d="M34 55C31 45 35 34 45 33.4 55 34 59 45 56 55Z" fill={coat} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M39.4 55C38.6 47 41.4 39 45 38.4 48.6 39 51.4 47 50.6 55Z" fill={white} />
+      <path d="M35.6 41.5l3 1.2m-4 4.6 3 .6M54.4 41.5l-3 1.2m4 4.6-3 .6" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+      <ellipse cx="41" cy="54.6" rx="3.8" ry="2.6" fill={white} stroke={ink} strokeWidth="1.4" />
+      <ellipse cx="49" cy="54.6" rx="3.8" ry="2.6" fill={white} stroke={ink} strokeWidth="1.4" />
+      <g className={styles.tilt} style={{ transformOrigin: "45px 33px" } as CSSProperties}>
+        <Collar x={45} y={33.4} width={13} />
+        <CatHead x={45} y={21} />
+      </g>
+    </svg>
+  );
+}
+
+function Pet({ kind, running, sitting, sleeping }: {
+  kind: "poodle" | "cat";
+  running: ReactNode;
+  sitting: ReactNode;
+  sleeping: ReactNode;
+}) {
+  return (
+    <div className={`${styles.pet} ${kind === "poodle" ? styles.dog : styles.cat}`} data-garden-pet={kind}>
+      <div className={styles.face}>
+        <div className={`${styles.pose} ${styles.run}`}>{running}</div>
+        <div className={`${styles.pose} ${styles.sit}`}>{sitting}</div>
+        <div className={`${styles.pose} ${styles.sleep}`}>{sleeping}</div>
       </div>
-      <div className={`${styles.pet} ${styles.cat}`} data-garden-pet="cat">
-        <div className={styles.face}>
-          <div className={styles.run}><CatRunning /></div>
-          <div className={styles.sleep}><CatSleeping /></div>
-        </div>
-      </div>
+    </div>
+  );
+}
+
+const LABELS: Record<GardenPetMode, string> = {
+  chase: "A little brown poodle and an orange tabby chasing each other around the yard",
+  lounge: "A little brown poodle and an orange tabby sitting together in the yard",
+  nap: "A little brown poodle and an orange tabby napping side by side in the yard",
+};
+
+export function GardenPets({ mode }: { mode: GardenPetMode }) {
+  return (
+    <div className={styles.scene} data-garden-pets="" data-mode={mode} role="img" aria-label={LABELS[mode]}>
+      <Pet kind="poodle" running={<PoodleRunning />} sitting={<PoodleSitting />} sleeping={<PoodleSleeping />} />
+      <Pet kind="cat" running={<CatRunning />} sitting={<CatSitting />} sleeping={<CatSleeping />} />
+      <span className={styles.heart} aria-hidden="true">♥</span>
     </div>
   );
 }
