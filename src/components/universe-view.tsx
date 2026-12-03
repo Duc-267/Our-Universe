@@ -24,6 +24,7 @@ import { memoryIcon } from "@/features/memory/icons";
 import { categoryColor, STICKER_INK } from "@/features/memory/palette";
 import { createClient } from "@/lib/supabase/client";
 import type { Animal } from "@/features/pets/animals";
+import { choosePetActivity } from "@/features/pets/activity";
 import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { AnimalPicker } from "./animal-picker";
 import { CareBox } from "./care-box";
@@ -67,6 +68,7 @@ export type UniverseCapsule = {
   creatorName: string;
   isCreator: boolean;
   unlockDate: string;
+  unlockAt: string;
   openedAt: string | null;
   canOpen: boolean;
   title: string | null;
@@ -505,7 +507,8 @@ export function UniverseView({
   if (readyCapsules > 0) dots.mailbox = readyCapsules === 1 ? "a capsule is ready" : `${readyCapsules} capsules are ready`;
   const isEmpty = memories.length === 0 && capsules.length === 0;
   const todaysCheckins = checkins.filter((row) => row.localDate === today);
-  const { minute, period } = useYardClock(initialMinute, viewerTimezone, previewTime);
+  const { minute, period, activityTime } = useYardClock(initialMinute, viewerTimezone, previewTime);
+  const activity = choosePetActivity(period, activityTime, minute, capsules);
   const me = {
     name: myName,
     animal: myCurrentAnimal,
@@ -526,6 +529,7 @@ export function UniverseView({
       <div className="universe-stage">
         <HomeScene
           period={period}
+          activity={activity}
           flowers={flowers}
           extraMemories={Math.max(0, memories.length - flowers.length)}
           boardNotes={boardNotes}

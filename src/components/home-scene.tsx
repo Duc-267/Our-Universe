@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CoupleSky, SkyWeather } from "@/features/checkin/weather";
+import { poseForMood, type CoupleSky, type SkyWeather } from "@/features/checkin/weather";
 import type { YardPeriod } from "@/features/couple/daylight";
 import { memoryIcon, type MemoryIconId } from "@/features/memory/icons";
 import { categoryColor } from "@/features/memory/palette";
 import { GardenPets } from "./garden-pets";
 import type { Animal } from "@/features/pets/animals";
+import { activityStyle, canShowPetActivity, describeActivity, type PetActivity } from "@/features/pets/activity";
 import type { GardenPetMode } from "@/features/pets/garden";
 import { describePair, directPair, directSolo, type PairScene, type Who } from "@/features/pets/scene";
 import { Pet, type PetCheer } from "./pet";
+import { PetActivityArt } from "./pet-activity-art";
 import { ZONE_LABELS, type WorldZone } from "./world-zones";
 
 const VIEW_W = 640;
@@ -103,6 +105,7 @@ function PondPets({
   me,
   them,
   scene,
+  activity,
   cheer,
   reduced,
   onMood,
@@ -110,36 +113,44 @@ function PondPets({
   me: Companion;
   them: Companion | null;
   scene: PairScene;
+  activity: PetActivity | null;
   cheer: PetCheer | null;
   reduced: boolean;
   onMood: () => void;
 }) {
   const pets: { who: Who; companion: Companion }[] = [{ who: "me", companion: me }];
   if (them) pets.push({ who: "them", companion: them });
-  const caption = describePair(scene, { me: me.name, them: them?.name ?? "Your partner" });
+  const caption = activity
+    ? pets.map(({ companion }) => describeActivity(companion.name, activity, companion.mood)).join(" ")
+    : describePair(scene, { me: me.name, them: them?.name ?? "Your partner" });
   return (
-    <div className="home-pets" data-act={scene.act}>
+    <div className="home-pets" data-act={activity ? "activity" : scene.act} data-activity={activity ?? undefined}>
       <p className="sr-only" role="status">{caption}</p>
-      {pets.map(({ who, companion }) => (
-        <div
-          key={who}
-          className="pet-slot"
-          data-who={who}
-          data-slot={scene.primary === who ? "primary" : "other"}
-        >
-          <div className="pet-flip">
-            <Pet
-              animal={companion.animal}
-              pose={reduced && scene.poses[who] === "look" ? "still" : scene.poses[who]}
-              cheer={reduced ? null : cheer}
-            />
+      {pets.map(({ who, companion }) => {
+        const style = activity ? activityStyle(activity, companion.mood) : "none";
+        const moodPose = activity ? poseForMood(companion.mood) : scene.poses[who];
+        const pose = style === "doze" ? "rest" : style === "bob" ? "bounce" : moodPose;
+        return (
+          <div
+            key={who}
+            className="pet-slot"
+            data-who={who}
+            data-slot={scene.primary === who ? "primary" : "other"}
+          >
+            <div className="pet-flip">
+              <Pet animal={companion.animal}
+                pose={reduced && pose === "look" ? "still" : pose}
+                cheer={reduced ? null : cheer}
+              />
+            </div>
+            {activity && <PetActivityArt activity={activity} />}
+            {who === "me" && (
+              <button type="button" className="pet-mood-trigger" aria-label="Choose today’s mood"
+                aria-haspopup="dialog" onClick={onMood} />
+            )}
           </div>
-          {who === "me" && (
-            <button type="button" className="pet-mood-trigger" aria-label="Choose today’s mood"
-              onClick={onMood} />
-          )}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -187,6 +198,7 @@ function FlowerArt({
 
 export function HomeScene({
   period,
+  activity,
   flowers,
   extraMemories,
   boardNotes,
@@ -205,6 +217,7 @@ export function HomeScene({
   onMood,
 }: {
   period: YardPeriod;
+  activity: PetActivity;
   flowers: GardenFlower[];
   extraMemories: number;
   boardNotes: BoardNote[];
@@ -225,6 +238,8 @@ export function HomeScene({
   const [hovered, setHovered] = useState<WorldZone | null>(null);
   const reduced = useReducedMotion();
   const scene = them ? directPair(me.mood, them.mood) : directSolo(me.mood);
+  const primaryMood = scene.primary === "them" ? them?.mood ?? null : me.mood;
+  const ambient = canShowPetActivity(scene.act, primaryMood, cheer !== null) ? activity : null;
   const weather: SkyWeather = sky.tints.find((tint) => tint !== "quiet") ?? "quiet";
   const lit = (zone: WorldZone) => zone === activeZone || zone === hovered;
   const zoneClass = (zone: WorldZone) => `yard-zone${lit(zone) ? " is-lit" : ""}`;
@@ -468,7 +483,7 @@ export function HomeScene({
             </span>
           )}
 
-          <PondPets me={me} them={them} scene={scene} cheer={cheer} reduced={reduced} onMood={onMood} />
+          <PondPets me={me} them={them} scene={scene} activity={ambient} cheer={cheer} reduced={reduced} onMood={onMood} />
         </div>
       </div>
     </div>

@@ -21,7 +21,12 @@ function subscribe(onChange: () => void) {
 export function useYardClock(initialMinute: number, timeZone: string, previewTime?: string) {
   const minute = useSyncExternalStore(subscribe, currentMinute, () => initialMinute);
   const viewerTime = previewTime ?? wallClock(minute, timeZone);
-  return { minute, period: yardPeriod(Number(viewerTime.slice(0, 2))) };
+  const [hours, minutes] = viewerTime.split(":").map(Number);
+  return {
+    minute,
+    period: yardPeriod(hours),
+    activityTime: previewTime ? (hours * 60 + minutes) * 60_000 : minute,
+  };
 }
 
 export function PartnerClock({ minute, name, timeZone }: {

@@ -73,9 +73,10 @@ export default async function PreviewWorld({
     zone?: string;
     box?: string;
     time?: string;
+    soon?: string;
   }>;
 }) {
-  const { empty, ready, me, them, mine, theirs, solo, zone, box, time } = await searchParams;
+  const { empty, ready, me, them, mine, theirs, solo, zone, box, time, soon } = await searchParams;
   const isEmpty = empty === "1";
   const today = "2026-11-25";
   const myAnimal: Animal = isAnimal(mine) ? mine : "duck";
@@ -110,7 +111,8 @@ export default async function PreviewWorld({
           id: "c1",
           creatorName: "Ji-woo",
           isCreator: false,
-          unlockDate: "2026-11-20",
+          unlockDate: soon === "1" ? "2026-11-26" : "2026-11-20",
+          unlockAt: soon === "1" ? hoursFromNow(3) : "2026-11-20T00:00:00Z",
           openedAt: null,
           canOpen: ready === "1",
           title: null,

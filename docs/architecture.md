@@ -88,10 +88,15 @@
 - `profiles.personal_timezone` is a nullable personal preference. Settings suggests the browser zone, saves only on confirmation, and falls back to the couple zone for members without a preference. The shared calendar and check-in date continue using `couple_settings.timezone`.
 - The viewer's animal and the pond open a quick mood picker; the Pond dock still opens the full form. Quick save updates only mood and space fields through a user-scoped RPC, preserving the existing check-in ID, notes, and photo. Need space uses the full form to collect the end time.
 
+### Application (Phase 7 — animal companion activities)
+- `features/pets/activity.ts` derives one shared yard activity from the viewer's period, a 15-minute clock bucket, and unopened incoming capsules. An already available capsule takes priority over an unlock in the next 24 hours. No activity is persisted or depends on how long someone has been away.
+- `HomeScene` keeps important mood reactions and celebrations ahead of ambient activities. Duck and frog share a spot but keep their own pose and activity caption; SVG props remain visible with reduced motion. The existing mood picker stays attached to the viewer's animal.
+- For QA, `/preview-world?time=13:00&me=tired` shows a dozing reader; `ready=1` and `soon=1` exercise mailbox priority.
+
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
 - Time: the couple timezone keeps deciding shared dates (anniversaries, day counts, check-in day). A per-member IANA timezone decides time of day in the scene and when a dated letter arrives.
-- Duck state is derived, not stored (since 2026-12-02 "the duck" means each member's animal, and growth stage applies to both): growth stage from days since the second member joined, activity from the viewer's local time plus world state, and expression from today's moods. Only "stage-up seen" is stored per member. No input measures absence (product guardrail G1).
+- Growth stage will be derived from days since the second member joined and apply to both animals. Only "stage-up seen" will be stored per member. No input measures absence (product guardrail G1).
 - New cosmic object types: `GARDEN_PLANT` (one per memory, alongside its star), `LETTER_KEEPSAKE`, and `PROMISE_STAR`. The one-star-per-memory index becomes one object per memory per type.
 - Letters follow the capsule split: a `letters` row visible to both members and a `letter_contents` row that RLS hides from the recipient until `deliver_at`. Delivery is computed on read by a refresh function, like quests and milestones.
 - Silent touches are rows in their own table, not cosmic objects, because they fade once seen.
