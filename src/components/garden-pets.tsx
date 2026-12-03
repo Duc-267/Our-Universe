@@ -186,21 +186,21 @@ function CatRunning() {
     <svg viewBox="0 0 90 60" aria-hidden="true">
       <ellipse className={styles.groundShadow} cx="44" cy="57" rx="22" ry="3" />
       <g className={styles.bob}>
-        <Leg hip={[31, 41]} length={10} width={5.6} color={stripe} ink={ink} phase="b" foot={{ r: 3.2, color: stripe }} />
-        <Leg hip={[49, 41]} length={10} width={5.6} color="#efdfc8" ink={ink} phase="a" foot={{ r: 3.2, color: "#efdfc8" }} />
-        <g className={styles.catTail} style={{ transformOrigin: "26px 36px" } as CSSProperties}>
-          <path d="M26 36C16 35 12 27 15 18" fill="none" stroke={ink} strokeWidth="8" strokeLinecap="round" />
-          <path d="M26 36C16 35 12 27 15 18" fill="none" stroke={coat} strokeWidth="5.4" strokeLinecap="round" />
-          <path d="M17 29.5l3-1.6m-5.4-4.4 3-.8" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <Leg hip={[29, 41]} length={10} width={5.8} color={stripe} ink={ink} phase="b" foot={{ r: 3.3, color: stripe }} />
+        <Leg hip={[51, 41]} length={10} width={5.8} color="#efdfc8" ink={ink} phase="a" foot={{ r: 3.3, color: "#efdfc8" }} />
+        <g className={styles.catTail} style={{ transformOrigin: "23px 34px" } as CSSProperties}>
+          <path d="M23 34C13 33 9 25 12 16" fill="none" stroke={ink} strokeWidth="8" strokeLinecap="round" />
+          <path d="M23 34C13 33 9 25 12 16" fill="none" stroke={coat} strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M14 27.5l3-1.6m-5.4-4.4 3-.8" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
         </g>
-        <ellipse cx="39" cy="36" rx="15" ry="9.4" fill={coat} stroke={ink} strokeWidth="1.6" />
-        <path d="M28 40q11 5.6 22 .6-1.6 3.6-11 4-8 .2-11-4.6Z" fill={white} />
-        <path d="M33 27.5q1 3-1 5.5M39 27q1 3.2-1 5.8M45 27.6q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <Leg hip={[34, 42]} length={10} width={5.8} color={coat} ink={ink} phase="a" foot={{ r: 3.4, color: coat }} />
-        <Leg hip={[47, 42]} length={10} width={5.8} color={white} ink={ink} phase="b" foot={{ r: 3.4, color: white }} />
+        <ellipse cx="39" cy="35.5" rx="18" ry="10.8" fill={coat} stroke={ink} strokeWidth="1.6" />
+        <path d="M25.5 40.5q13.5 6.4 27 .6-2 4.2-13.5 4.6-9.5.2-13.5-5.2Z" fill={white} />
+        <path d="M31 25.6q1 3.2-1 5.8M37 25q1 3.4-1 6M43 25q1 3.4-1 6M49 26q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <Leg hip={[32, 42]} length={10} width={6} color={coat} ink={ink} phase="a" foot={{ r: 3.5, color: coat }} />
+        <Leg hip={[48, 42]} length={10} width={6} color={white} ink={ink} phase="b" foot={{ r: 3.5, color: white }} />
         <g className={styles.head}>
-          <Collar x={56} y={33} width={11} />
-          <CatHead x={61} y={21} scale={0.98} />
+          <Collar x={56} y={30.5} width={10} />
+          <CatHead x={61} y={21} scale={0.78} />
         </g>
       </g>
     </svg>
@@ -216,11 +216,11 @@ function CatSleeping() {
         <path d="M22 51C28 59 56 59 63 53" fill="none" stroke={ink} strokeWidth="8" strokeLinecap="round" />
         <path d="M22 51C28 59 56 59 63 53" fill="none" stroke={coat} strokeWidth="5.4" strokeLinecap="round" />
         <path d="M33 56.6v-3m9 3.4v-3m9 2v-3" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <ellipse cx="39" cy="46" rx="17" ry="9" fill={coat} stroke={ink} strokeWidth="1.6" />
-        <path d="M31 38.6q1 3-1 5.4M38 37.6q1 3.2-1 5.8M45 38.2q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-        <ellipse cx="54" cy="53" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
-        <ellipse cx="62" cy="53.4" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
-        <CatHead x={59} y={42} scale={0.86} sleeping />
+        <ellipse cx="38" cy="45" rx="20" ry="10.4" fill={coat} stroke={ink} strokeWidth="1.6" />
+        <path d="M28 36.4q1 3-1 5.6M35 35.4q1 3.2-1 6M42 35.4q1 3.2-1 6M49 36.4q1 3-1 5.4" fill="none" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+        <ellipse cx="55" cy="53" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+        <ellipse cx="63" cy="53.4" rx="5" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+        <CatHead x={60} y={44} scale={0.72} sleeping />
       </g>
       <text className={styles.zzz} x="70" y="24">z</text>
       <text className={`${styles.zzz} ${styles.zzzLate}`} x="78" y="15">z</text>
@@ -238,14 +238,14 @@ function CatSitting() {
         <path d="M54 53C66 54 69 44 63 37" fill="none" stroke={coat} strokeWidth="5" strokeLinecap="round" />
         <path d="M64.4 47.4l-3-1m3.6-4.8-3 .2" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
       </g>
-      <path d="M34 55C31 45 35 34 45 33.4 55 34 59 45 56 55Z" fill={coat} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M39.4 55C38.6 47 41.4 39 45 38.4 48.6 39 51.4 47 50.6 55Z" fill={white} />
-      <path d="M35.6 41.5l3 1.2m-4 4.6 3 .6M54.4 41.5l-3 1.2m4 4.6-3 .6" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
-      <ellipse cx="41" cy="54.6" rx="3.8" ry="2.6" fill={white} stroke={ink} strokeWidth="1.4" />
-      <ellipse cx="49" cy="54.6" rx="3.8" ry="2.6" fill={white} stroke={ink} strokeWidth="1.4" />
-      <g className={styles.tilt} style={{ transformOrigin: "45px 33px" } as CSSProperties}>
-        <Collar x={45} y={33.4} width={13} />
-        <CatHead x={45} y={21} />
+      <path d="M31.5 55C27.5 43 33 30.6 45 30 57 30.6 62.5 43 58.5 55Z" fill={coat} stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M38.6 55C37.6 45.6 40.8 35.6 45 35 49.2 35.6 52.4 45.6 51.4 55Z" fill={white} />
+      <path d="M32.8 39.5l3.2 1.2m-4.2 5 3.2.6m-2.6 4.6 3 .2M57.2 39.5l-3.2 1.2m4.2 5-3.2.6m2.6 4.6-3 .2" stroke={stripe} strokeWidth="1.6" strokeLinecap="round" />
+      <ellipse cx="40.6" cy="54.6" rx="4.2" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+      <ellipse cx="49.4" cy="54.6" rx="4.2" ry="2.8" fill={white} stroke={ink} strokeWidth="1.4" />
+      <g className={styles.tilt} style={{ transformOrigin: "45px 30px" } as CSSProperties}>
+        <Collar x={45} y={30.4} width={12} />
+        <CatHead x={45} y={20.4} scale={0.8} />
       </g>
     </svg>
   );
