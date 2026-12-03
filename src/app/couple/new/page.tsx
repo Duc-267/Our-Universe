@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth-shell";
+import { FormSubmitButton } from "@/components/form-submit-button";
 import { Pet } from "@/components/pet";
 import { ANIMALS, ANIMAL_LABELS } from "@/features/pets/animals";
 import { createCouple } from "@/features/couple/actions";
@@ -54,7 +55,7 @@ export default async function NewCouplePage({
             <option value="America/New_York" />
           </datalist>
           <p className="field-help">Enter an IANA timezone, such as Asia/Bangkok.</p>
-          <button className="primary-button" type="submit">Create our space</button>
+          <FormSubmitButton pendingLabel="Creating home…">Create our space</FormSubmitButton>
         </form>
       </div>
     </AuthShell>

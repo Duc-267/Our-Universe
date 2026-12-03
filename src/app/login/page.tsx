@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AuthShell } from "@/components/auth-shell";
+import { FormSubmitButton } from "@/components/form-submit-button";
 import { safeNextPath } from "@/lib/auth";
 import { signIn } from "@/features/auth/actions";
 
@@ -31,7 +32,7 @@ export default async function LoginPage({
           <input id="email" name="email" type="email" autoComplete="email" required />
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" autoComplete="current-password" required />
-          <button className="primary-button" type="submit">Sign in</button>
+          <FormSubmitButton pendingLabel="Signing in…">Sign in</FormSubmitButton>
         </form>
         <p className="form-footer">
           Don&apos;t have an account? <Link href={`/sign-up?next=${encodeURIComponent(nextPath)}`}>Create an account</Link>

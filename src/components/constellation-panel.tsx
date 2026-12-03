@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ModalDialog } from "@/components/modal-dialog";
 import { useState, type FormEvent } from "react";
 import { deleteConstellation, updateConstellation } from "@/features/constellation/actions";
 
@@ -114,14 +115,7 @@ export function ConstellationDialog({
   }
 
   return (
-    <dialog
-      className="memory-dialog"
-      open
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <ModalDialog onClose={onClose}>
       <form className="memory-dialog-body" onSubmit={onSave}>
         <div className="memory-dialog-head">
           <span className="constellation-mark moon-dialog-mark" aria-hidden="true" />
@@ -184,16 +178,16 @@ export function ConstellationDialog({
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="memory-dialog-actions">
           <button type="submit" className="primary-button" disabled={pending}>
-            Save
+            {pending ? "Saving…" : "Save"}
           </button>
           <button type="button" className="text-button danger-button" disabled={pending} onClick={onDelete}>
-            Delete
+            {pending ? "Deleting…" : "Delete"}
           </button>
           <button type="button" className="text-button" onClick={onClose}>
             Close
           </button>
         </div>
       </form>
-    </dialog>
+    </ModalDialog>
   );
 }

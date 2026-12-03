@@ -17,6 +17,7 @@ psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261015240000_phase3_cosmic_even
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261015250000_phase3_future_dreams.sql
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261202100000_phase5_animal_companions.sql
 psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261202110000_phase5_care_boxes.sql
+psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261203100000_wipe_couple_data_keep_accounts.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase0.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase1.sql
 psql -v ON_ERROR_STOP=1 -f supabase/tests/phase2.sql

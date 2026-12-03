@@ -15,7 +15,7 @@ export function AnimalPicker({
 }) {
   const [value, setValue] = useState<Animal>(initial);
   const [error, setError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   function choose(next: Animal) {
     if (next === value) return;
@@ -43,6 +43,8 @@ export function AnimalPicker({
             type="button"
             className="animal-choice"
             aria-pressed={value === animal}
+            aria-busy={isPending && value === animal}
+            disabled={isPending}
             onClick={() => choose(animal)}
           >
             <span className="animal-choice-art" aria-hidden="true">

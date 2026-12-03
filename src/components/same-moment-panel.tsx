@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { ModalDialog } from "@/components/modal-dialog";
 import { startSameMoment } from "@/features/same-moment/actions";
 import { preparePhoto } from "@/features/media/prepare";
 import { uploadSameMoment } from "@/features/media/upload";
@@ -185,7 +186,7 @@ export function SameMomentDialog({
 }) {
   const [fullUrl, setFullUrl] = useState<string | null>(null);
   return (
-    <dialog className="memory-dialog" open aria-labelledby="same-moment-dialog-title" onClose={onClose}>
+    <ModalDialog labelledBy="same-moment-dialog-title" onClose={onClose}>
       <article className="memory-dialog-body">
         <div className="memory-dialog-head">
           <h2 id="same-moment-dialog-title">
@@ -238,6 +239,6 @@ export function SameMomentDialog({
           </div>
         )}
       </article>
-    </dialog>
+    </ModalDialog>
   );
 }

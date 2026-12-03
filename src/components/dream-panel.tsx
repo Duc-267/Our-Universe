@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ModalDialog } from "@/components/modal-dialog";
 import { useState } from "react";
 import { deleteDream, setDreamStatus, type DreamStatus } from "@/features/dream/actions";
 
@@ -130,14 +131,7 @@ export function DreamDialog({
   }
 
   return (
-    <dialog
-      className="memory-dialog"
-      open
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <ModalDialog onClose={onClose}>
       <div className="memory-dialog-body">
         <div className="memory-dialog-head">
           <span className={`dream-mark is-${dream.status} moon-dialog-mark`} aria-hidden="true" />
@@ -163,10 +157,10 @@ export function DreamDialog({
                 Plan it
               </button>
               <button type="button" className="primary-button" disabled={pending} onClick={() => onStatus("completed")}>
-                We did this
+                {pending ? "Saving…" : "We did this"}
               </button>
               <button type="button" className="text-button danger-button" disabled={pending} onClick={onDelete}>
-                Delete dream
+                {pending ? "Deleting…" : "Delete dream"}
               </button>
             </>
           )}
@@ -180,6 +174,6 @@ export function DreamDialog({
           </button>
         </div>
       </div>
-    </dialog>
+    </ModalDialog>
   );
 }

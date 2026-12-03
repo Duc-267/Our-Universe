@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { ModalDialog } from "@/components/modal-dialog";
 import { startQuest } from "@/features/quest/actions";
 import { QUEST_TEMPLATES, rewardLabel, type QuestRewardKind, type QuestResponseType } from "@/features/quest/catalog";
 import { preparePhoto } from "@/features/media/prepare";
@@ -208,14 +209,7 @@ export function QuestDialog({
   onClose: () => void;
 }) {
   return (
-    <dialog
-      className="memory-dialog"
-      open
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <ModalDialog onClose={onClose}>
       <div className="memory-dialog-body">
         <div className="memory-dialog-head">
           <h2>{quest.title}</h2>
@@ -251,6 +245,6 @@ export function QuestDialog({
           </button>
         </div>
       </div>
-    </dialog>
+    </ModalDialog>
   );
 }

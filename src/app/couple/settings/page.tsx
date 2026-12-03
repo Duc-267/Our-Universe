@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AnimalPicker } from "@/components/animal-picker";
 import { AppHeader } from "@/components/app-header";
+import { FormSubmitButton } from "@/components/form-submit-button";
 import { ANIMAL_LABELS, resolveAnimal } from "@/features/pets/animals";
 import { updateCouple } from "@/features/couple/actions";
 import { currentCoupleId, requireUser } from "@/lib/auth";
@@ -57,7 +58,7 @@ export default async function SettingsPage({
           <p className="field-help">Use an IANA timezone, such as Asia/Bangkok.</p>
           <label htmlFor="next_meeting_date">Next meeting date <span className="optional">(optional)</span></label>
           <input id="next_meeting_date" name="next_meeting_date" type="date" defaultValue={settings.data.next_meeting_date ?? ""} />
-          <button className="primary-button" type="submit">Save changes</button>
+          <FormSubmitButton pendingLabel="Saving…">Save changes</FormSubmitButton>
         </form>
         <AnimalPicker initial={animalOf(userId)} />
         <section className="members-section" aria-labelledby="members-heading">

@@ -45,6 +45,7 @@ try {
   await database.exec(readFileSync("supabase/migrations/20261015250000_phase3_future_dreams.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261202100000_phase5_animal_companions.sql", "utf8"));
   await database.exec(readFileSync("supabase/migrations/20261202110000_phase5_care_boxes.sql", "utf8"));
+  await database.exec(readFileSync("supabase/migrations/20261203100000_wipe_couple_data_keep_accounts.sql", "utf8"));
   await query("insert into public.profiles (id, display_name) select id, raw_user_meta_data ->> 'display_name' from auth.users");
   await query(
     "insert into auth.users(id, raw_user_meta_data) values ($1, $2::jsonb)",
