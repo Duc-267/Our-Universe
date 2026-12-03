@@ -74,16 +74,16 @@
 - Photos reuse the private `universe-media` bucket at `<couple>/care/<check-in>/{full,thumb}.<ext>`. `can_write_media` allows only the other member, once, for a miss-you check-in of today; `can_read_media` allows the two members once the message is delivered. The camera is the browser's `getUserMedia`, started only when the person taps "Open camera", with "choose a photo" as the fallback; the photo goes through the same `preparePhoto` resize as every other photo.
 - `CareBox` (`src/components/care-box.tsx`) shows one non-modal card at a time: a message that arrived, then a reply that came back, then an invitation to answer the partner's check-in. "Later" hides an invitation for the rest of the session in `sessionStorage`; it returns on the next open until it is answered or the mood changes. `/preview-world?box=comfort|photo|space|reply` and `?them=<mood>` show each box without signing in.
 
-### Application (Phase 6 — personal time and quick mood)
-- The yard uses the viewer's personal time zone with the shared zone as fallback. A client clock updates at minute boundaries and when the page becomes visible; server-rendered HTML starts from a serialized minute. Mood tints blend with the four time-of-day palettes without changing the shared calendar or the yard geometry. `/preview-world?time=18:00` pins the viewer's scene for QA.
-- `profiles.personal_timezone` is a nullable personal preference. Settings suggests the browser zone, saves only on confirmation, and falls back to the couple zone for members without a preference. The shared calendar and check-in date continue using `couple_settings.timezone`.
-- The viewer's animal and the pond open a quick mood picker; the Pond dock still opens the full form. Quick save updates only mood and space fields through a user-scoped RPC, preserving the existing check-in ID, notes, and photo. Need space uses the full form to collect the end time.
-
 ### Application (garden pets)
 - `GardenPets` is a decorative layer at the edge of `HomeScene`. The inline
   SVG poodle and cat share a CSS-only play/chase/rest/nap cycle. The resting
   state works without animation; the layer never receives pointer input or
   changes the duck and frog, garden controls, or persisted state.
+
+### Application (Phase 6 — personal time and quick mood)
+- The yard uses the viewer's personal time zone with the shared zone as fallback. A client clock updates at minute boundaries and when the page becomes visible; server-rendered HTML starts from a serialized minute. Mood tints blend with the four time-of-day palettes without changing the shared calendar or the yard geometry. `/preview-world?time=18:00` pins the viewer's scene for QA.
+- `profiles.personal_timezone` is a nullable personal preference. Settings suggests the browser zone, saves only on confirmation, and falls back to the couple zone for members without a preference. The shared calendar and check-in date continue using `couple_settings.timezone`.
+- The viewer's animal and the pond open a quick mood picker; the Pond dock still opens the full form. Quick save updates only mood and space fields through a user-scoped RPC, preserving the existing check-in ID, notes, and photo. Need space uses the full form to collect the end time.
 
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
