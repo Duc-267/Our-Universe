@@ -181,6 +181,7 @@ export default async function PreviewWorld({
         sky={skyFromMoods(checkins.map((row) => row.mood))}
         myName="Minh"
         myAnimal={myAnimal}
+        preview
         partner={solo === "1" ? null : { name: "Ji-woo", animal: theirAnimal }}
         cares={cares}
         partnerCheckin={partnerCheckin}

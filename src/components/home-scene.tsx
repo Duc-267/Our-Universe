@@ -102,12 +102,14 @@ function PondPets({
   scene,
   cheer,
   reduced,
+  onMood,
 }: {
   me: Companion;
   them: Companion | null;
   scene: PairScene;
   cheer: PetCheer | null;
   reduced: boolean;
+  onMood: () => void;
 }) {
   const pets: { who: Who; companion: Companion }[] = [{ who: "me", companion: me }];
   if (them) pets.push({ who: "them", companion: them });
@@ -129,6 +131,10 @@ function PondPets({
               cheer={reduced ? null : cheer}
             />
           </div>
+          {who === "me" && (
+            <button type="button" className="pet-mood-trigger" aria-label="Choose today’s mood"
+              onClick={onMood} />
+          )}
         </div>
       ))}
     </div>
@@ -191,6 +197,7 @@ export function HomeScene({
   mailReady,
   onZone,
   onMemory,
+  onMood,
 }: {
   flowers: GardenFlower[];
   extraMemories: number;
@@ -206,6 +213,7 @@ export function HomeScene({
   mailReady: boolean;
   onZone: (zone: WorldZone) => void;
   onMemory: (memoryId: string) => void;
+  onMood: () => void;
 }) {
   const [hovered, setHovered] = useState<WorldZone | null>(null);
   const reduced = useReducedMotion();
@@ -399,9 +407,10 @@ export function HomeScene({
                   width: pct(box.w, VIEW_W),
                   height: pct(box.h, VIEW_H),
                 }}
-                aria-label={`Open ${ZONE_LABELS[zone].title}`}
-                aria-pressed={activeZone === zone}
-                onClick={() => onZone(zone)}
+                aria-label={zone === "pond" ? "Choose mood at the pond" : `Open ${ZONE_LABELS[zone].title}`}
+                aria-pressed={zone === "pond" ? undefined : activeZone === zone}
+                aria-haspopup={zone === "pond" ? "dialog" : undefined}
+                onClick={() => zone === "pond" ? onMood() : onZone(zone)}
                 onPointerEnter={() => setHovered(zone)}
                 onPointerLeave={() => setHovered((current) => (current === zone ? null : current))}
                 onFocus={() => setHovered(zone)}
@@ -440,7 +449,7 @@ export function HomeScene({
             </span>
           )}
 
-          <PondPets me={me} them={them} scene={scene} cheer={cheer} reduced={reduced} />
+          <PondPets me={me} them={them} scene={scene} cheer={cheer} reduced={reduced} onMood={onMood} />
         </div>
       </div>
     </div>

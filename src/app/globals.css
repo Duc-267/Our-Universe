@@ -339,7 +339,8 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 @keyframes zone-march { to { stroke-dashoffset: -16; } }
 
 /* Animal companions: two animals share the pond and react to each other's mood */
-.home-pets { position: absolute; inset: 0; pointer-events: none; }
+.home-pets { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pet-mood-trigger { position: absolute; inset: 0; min-width: 24px; min-height: 24px; border: 0; border-radius: 45%; background: transparent; pointer-events: auto; }
 .pet-slot { position: absolute; z-index: 1; width: 12.5%; left: var(--x, 73.4%); top: var(--y, 75.9%); translate: -50% -88%; filter: drop-shadow(0 8px 8px rgba(60, 90, 120, 0.25)); }
 .pet-slot[data-slot="other"] { z-index: 2; }
 .pet-flip { transform: scaleX(var(--face, 1)); transform-origin: 50% 100%; }
@@ -609,6 +610,8 @@ button.universe-age-chip:hover { transform: translateY(-1px); box-shadow: 0 4px 
 .mood-option > span:hover { transform: translateY(-1px); border-color: var(--line-strong); }
 .mood-option input:checked + span { border-color: var(--ink); background: var(--starlight); color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
 .mood-option input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.quick-mood-choice { min-height: 2.75rem; padding: 0.35rem 0.55rem; border: 2px solid var(--line); border-radius: 0.8rem; color: var(--text); background: var(--surface-2); font-weight: 700; }
+.quick-mood-choice[aria-pressed="true"], .quick-mood-choice[aria-busy="true"] { border-color: var(--ink); background: var(--starlight); }
 .checkin-form > input { min-height: 2.8rem; width: 100%; padding: 0.55rem 0.85rem; border: 2px solid var(--line); border-radius: 0.8rem; color: var(--text); background: var(--surface-2); outline: none; }
 .checkin-form > input:focus { border-color: var(--focus); }
 .checkin-form > input::placeholder { color: var(--muted); }

@@ -74,6 +74,10 @@
 - Photos reuse the private `universe-media` bucket at `<couple>/care/<check-in>/{full,thumb}.<ext>`. `can_write_media` allows only the other member, once, for a miss-you check-in of today; `can_read_media` allows the two members once the message is delivered. The camera is the browser's `getUserMedia`, started only when the person taps "Open camera", with "choose a photo" as the fallback; the photo goes through the same `preparePhoto` resize as every other photo.
 - `CareBox` (`src/components/care-box.tsx`) shows one non-modal card at a time: a message that arrived, then a reply that came back, then an invitation to answer the partner's check-in. "Later" hides an invitation for the rest of the session in `sessionStorage`; it returns on the next open until it is answered or the mood changes. `/preview-world?box=comfort|photo|space|reply` and `?them=<mood>` show each box without signing in.
 
+### Application (Phase 6 — personal time and quick mood)
+- `profiles.personal_timezone` is a nullable personal preference. Settings suggests the browser zone, saves only on confirmation, and falls back to the couple zone for members without a preference. The shared calendar and check-in date continue using `couple_settings.timezone`.
+- The viewer's animal and the pond open a quick mood picker; the Pond dock still opens the full form. Quick save updates only mood and space fields through a user-scoped RPC, preserving the existing check-in ID, notes, and photo. Need space uses the full form to collect the end time.
+
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
 - Time: the couple timezone keeps deciding shared dates (anniversaries, day counts, check-in day). A per-member IANA timezone decides time of day in the scene and when a dated letter arrives.
