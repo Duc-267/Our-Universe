@@ -21,6 +21,10 @@ Use `npm run lint`, `npm run typecheck`, `npm run test:db:local`, and `npm run b
 
 For a live Phase 0 check, create a Supabase project, apply the versioned migration, configure email confirmation and the callback URL (`<NEXT_PUBLIC_APP_URL>/auth/callback`), then use two test accounts to exercise the acceptance scenarios in `docs/requirements/phase-0-foundation.md`. Keep `.env.local` local and use a Node.js 22+ runtime.
 
+### Music in Little Home
+
+Put your original tracks in `music/` at the repository root and run `npm run dev`. Open **Nhạc** in `/universe` or `/preview-world` and choose a track. The local playlist is rebuilt when the page loads. On a deployed app, use **Chọn thư mục** or **Chọn file** to play those same files from your device; you'll need to select them again after reloading. The files are not uploaded or included in Git.
+
 ## Development harness
 
 The harness focuses on:

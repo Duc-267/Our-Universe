@@ -93,6 +93,10 @@
 - `HomeScene` keeps important mood reactions and celebrations ahead of ambient activities. Duck and frog share a spot but keep their own pose and activity caption; SVG props remain visible with reduced motion. The existing mood picker stays attached to the viewer's animal.
 - For QA, `/preview-world?time=13:00&me=tired` shows a dozing reader; `ready=1` and `soon=1` exercise mailbox priority.
 
+### Application (Little Home music)
+- The player lives in the yard HUD and uses native browser audio controls. In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support. The route resolves IDs against that list and is disabled in production.
+- On a deployed app, files selected by the listener stay on their device. The player creates one object URL for the active track, releases it when replaced or unmounted, and does not store a playlist or sync playback between partners.
+
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
 - Time: the couple timezone keeps deciding shared dates (anniversaries, day counts, check-in day). A per-member IANA timezone decides time of day in the scene and when a dated letter arrives.
