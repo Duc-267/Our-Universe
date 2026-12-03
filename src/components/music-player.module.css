@@ -1,0 +1,28 @@
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #472946;
+}
+
+.player button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #e8c9dd;
+  border-radius: 999px;
+  background: #fff8fc;
+  color: inherit;
+  font: inherit;
+  box-shadow: 0 2px 8px #50204424;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.player button[aria-pressed="true"] { background: #f2dce9; }
+
+.player small {
+  flex-basis: 100%;
+  text-align: center;
+  color: #fff8fc;
+  text-shadow: 0 1px 3px #472946;
+}

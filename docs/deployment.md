@@ -23,6 +23,12 @@
 
 Do not put database passwords or secret/service-role API keys in this repository. The local app reads only the project URL and publishable key from ignored `.env.local`.
 
+### Private background music
+
+- Connect a dedicated **private** Vercel Blob store in `sin1` to the production project. The SDK uses the environment variables set by the integration: `BLOB_STORE_ID` with Vercel OIDC, or `BLOB_READ_WRITE_TOKEN`. Set the server-only `MUSIC_COUPLE_ID` to the home that should have playback.
+- With the project's production Blob credentials in an ignored env file, run `node --env-file=.env.music-upload scripts/upload-music.mjs`. The script streams the original FLAC files from `music/`, skips already-uploaded files on retry, and never writes to the database. Do not put the env file or audio files in Git.
+- Before promotion, verify a private blob denies unsigned access and that a signed audio URL returns `206` for a byte range. On the candidate, anonymous requests to `/api/music/<track-id>` must not receive links; the configured home should see **Nhạc nền** after sign-in. `/preview-world` is public and does not receive the hosted catalog.
+
 ## Regional release for Vietnam and South Korea
 
 The root `vercel.json` pins the single Vercel Functions region to Singapore (`sin1`). Vercel's CDN still serves static assets independently. Keep Supabase Auth, Postgres, Storage and Realtime on the existing Singapore project. Do not cache authenticated HTML, RSC, or signed media URLs in a shared CDN cache.

@@ -5,6 +5,7 @@ import { skyFromMoods } from "@/features/checkin/weather";
 import type { RelationshipAge } from "@/features/couple/age";
 import type { CareRow, PartnerCheckin } from "@/features/care/types";
 import { isAnimal, type Animal } from "@/features/pets/animals";
+import { developmentPlaylist } from "@/features/music/development-library";
 
 const CATEGORIES = ["everyday", "date", "trip", "funny", "special", "difficult", "random"];
 const ICONS = ["heart", "star", "coffee", "camera", "music", "moon", "flower", "plane"];
@@ -189,6 +190,7 @@ export default async function PreviewWorld({
         initialMinute={currentMinute()}
         viewerTimezone="Asia/Ho_Chi_Minh"
         previewTime={previewClock(time)}
+        musicLibrary={await developmentPlaylist()}
         partner={solo === "1" ? null : { name: "Ji-woo", animal: theirAnimal, timezone: "Asia/Seoul" }}
         cares={cares}
         partnerCheckin={partnerCheckin}
