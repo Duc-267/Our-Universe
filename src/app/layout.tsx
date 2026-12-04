@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
+import { BackgroundMusic } from "@/components/background-music";
 import "./globals.css";
 
 const display = Fredoka({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        <BackgroundMusic />
+        {children}
+      </body>
     </html>
   );
 }

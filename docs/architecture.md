@@ -94,10 +94,9 @@
 - For QA, `/preview-world?time=13:00&me=tired` shows a dozing reader; `ready=1` and `soon=1` exercise mailbox priority.
 
 ### Application (Little Home music)
-- The yard HUD offers one background music toggle. The browser shuffles each round without an immediate repeat and plays at 15% volume, falling back to a Web Audio gain on browsers that do not honor `HTMLMediaElement.volume`. If autoplay is blocked, the toggle starts playback on a user gesture.
-- In development, the server lists regular audio files in the untracked `music/` directory and streams the exact bytes with HTTP range support.
-- In production, a dedicated private Blob store holds the original FLAC files. The server lists their opaque IDs only for the configured couple. `/api/music/[id]` independently verifies the current authenticated membership and responds with an uncached redirect to an expiring read-only link. Audio bytes flow directly from the store.
-- If there is no configured library, files selected by the listener stay on their device. The player releases object URLs when replaced or unmounted and does not sync playback between partners.
+- Background music mounts in the root layout so the same player survives client navigations. A fixed toggle pauses or resumes playback. The browser shuffles each round without an immediate repeat and plays at 15% volume, falling back to a Web Audio gain on browsers that do not honor `HTMLMediaElement.volume`. If autoplay is blocked, the toggle starts playback on a user gesture.
+- `GET /api/music` returns opaque track IDs for development or for the authenticated configured couple. `/api/music/[id]` streams local files in development and, in production, verifies membership then redirects to an expiring private Blob read URL.
+- In development, the server lists regular audio files in the untracked `music/` directory. In production, a dedicated private Blob store holds the original FLAC files. The player does not sync playback between partners.
 
 ### Planned — The Little Duck (not implemented)
 Source: `docs/product/little-duck-prd.md` and `docs/backlog/`. Items here are the intended shape. Each becomes a decision record only when its story ships.
