@@ -9,7 +9,7 @@ each one goes about the activity.
 ## Definition of Done
 - [x] Morning alternates watering and pond play; afternoon includes reading
   and pond play; sunset includes reading and sitting by the window; night
-  includes sleeping, watching fireflies, and watching the moon.
+  includes sleeping and watching fireflies.
 - [x] An unopened available incoming capsule takes priority as reading by
   the mailbox. An incoming capsule due within 24 hours uses window sitting
   based on its existing scheduled unlock timestamp.

@@ -32,8 +32,6 @@ import { ModalDialog } from "./modal-dialog";
 import { PartnerClock, useYardClock } from "./yard-clock";
 import { wallClock } from "@/features/couple/daylight";
 import { gardenPetMode } from "@/features/pets/garden";
-import type { LibraryTrack } from "@/features/music/library";
-import { MusicPlayer } from "./music-player";
 import { QuickMoodDialog } from "./quick-mood-dialog";
 import { saveQuickMood } from "@/features/checkin/actions";
 import { GARDEN_CAPACITY, HomeScene, type BoardNote } from "./home-scene";
@@ -122,7 +120,6 @@ type Props = {
   initialMinute: number;
   viewerTimezone: string;
   previewTime?: string;
-  musicLibrary: LibraryTrack[];
   partner: { name: string; animal: Animal; timezone: string } | null;
   /** Care messages the viewer may read, and the partner's check-in that may invite an answer. */
   cares: CareRow[];
@@ -233,7 +230,6 @@ export function UniverseView({
   initialMinute,
   viewerTimezone,
   previewTime,
-  musicLibrary,
   partner,
   cares,
   partnerCheckin,
@@ -563,7 +559,6 @@ export function UniverseView({
           {ageLine(age)}
         </button>
         {partner && <PartnerClock minute={minute} name={partner.name} timeZone={partner.timezone} />}
-        <MusicPlayer library={musicLibrary} />
         {skyEvent && (
           <p className="cosmic-event-banner">
             {cosmicEventLabel(skyEvent)} at home today

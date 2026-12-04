@@ -1,29 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
-import { playlistFiles, type LibraryTrack } from "@/features/music/library";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { LibraryTrack } from "@/features/music/library";
 import { shuffleTracks } from "@/features/music/shuffle";
 import styles from "./music-player.module.css";
 
-type Source = string | File;
 const VOLUME = 0.15;
 
+function sourceList(library: LibraryTrack[]) {
+  return library.map(({ id }) => `/api/music/${id}`);
+}
+
 export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
-  const [local] = useState(() => library.map(({ id }) => `/api/music/${id}`));
-  const [picked, setPicked] = useState<Source[] | null>(null);
-  const tracks = picked ?? local;
+  const libraryKey = library.map(({ id }) => id).join(",");
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");
   const audio = useRef<HTMLAudioElement>(null);
-  const folder = useRef<HTMLInputElement>(null);
-  const files = useRef<HTMLInputElement>(null);
-  const objectUrl = useRef<string | null>(null);
   const context = useRef<AudioContext | null>(null);
   const queue = useRef<number[]>([]);
   const previous = useRef(-1);
   const failures = useRef(0);
   const enabled = useRef(false);
   const playAttempt = useRef(0);
+  const sourcesRef = useRef(sourceList(library));
 
   const stop = useCallback((media: HTMLAudioElement | null) => {
     ++playAttempt.current;
@@ -63,35 +62,44 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
     });
   }, []);
 
-  const next = useCallback((sources: Source[], gesture = false) => {
+  const next = useCallback((list: string[], gesture = false) => {
     const media = audio.current;
-    if (!media || !sources.length) return;
-    if (!queue.current.length) queue.current = shuffleTracks(sources.length, previous.current);
+    if (!media || !list.length) return;
+    if (!queue.current.length) queue.current = shuffleTracks(list.length, previous.current);
     const index = queue.current.shift();
     if (index === undefined) return;
-    const source = sources[index];
     previous.current = index;
-    const previousUrl = objectUrl.current;
-    const url = typeof source === "string" ? source : URL.createObjectURL(source);
-    objectUrl.current = typeof source === "string" ? null : url;
-    media.src = url;
-    if (previousUrl) URL.revokeObjectURL(previousUrl);
+    media.src = list[index]!;
     play(media, gesture);
   }, [play]);
 
   useEffect(() => {
     const media = audio.current;
-    next(local);
     return () => {
       stop(media);
       media?.removeAttribute("src");
       media?.load();
-      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
-      objectUrl.current = null;
       if (context.current) void context.current.close().catch(() => {});
       context.current = null;
     };
-  }, [local, next, stop]);
+  }, [stop]);
+
+  useEffect(() => {
+    previous.current = -1;
+    queue.current = [];
+    failures.current = 0;
+    const list = libraryKey ? libraryKey.split(",").map((id) => `/api/music/${id}`) : [];
+    sourcesRef.current = list;
+    if (!list.length) {
+      stop(audio.current);
+      audio.current?.removeAttribute("src");
+      audio.current?.load();
+      return;
+    }
+    // Keep the current track going when the same library is re-fetched on navigation.
+    if (audio.current?.src && enabled.current && !audio.current.paused) return;
+    next(list);
+  }, [libraryKey, next, stop]);
 
   function toggle() {
     const media = audio.current;
@@ -101,27 +109,12 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
     } else {
       setError("");
       failures.current = 0;
-      if (media.error || !media.hasAttribute("src")) next(tracks, true);
+      if (media.error || !media.hasAttribute("src")) next(sourcesRef.current, true);
       else play(media, true);
     }
   }
 
-  function pick(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const selected = playlistFiles(Array.from(input.files ?? []));
-    input.value = "";
-    if (!selected.length) {
-      setError("Không tìm thấy file nhạc hỗ trợ trong lựa chọn này.");
-      return;
-    }
-
-    previous.current = -1;
-    queue.current = [];
-    failures.current = 0;
-    setError("");
-    setPicked(selected);
-    next(selected, true);
-  }
+  if (!libraryKey) return null;
 
   return (
     <div className={styles.player}>
@@ -134,32 +127,21 @@ export function MusicPlayer({ library }: { library: LibraryTrack[] }) {
         onPause={() => setPlaying(false)}
         onEnded={() => {
           setPlaying(false);
-          if (enabled.current) next(tracks);
+          if (enabled.current) next(sourcesRef.current);
         }}
         onError={() => {
           if (!enabled.current) return;
           setPlaying(false);
-          if (++failures.current < tracks.length) next(tracks);
+          if (++failures.current < sourcesRef.current.length) next(sourcesRef.current);
           else {
             enabled.current = false;
             setError("Không phát được nhạc nền.");
           }
         }}
       />
-      {tracks.length > 0 ? (
-        <button type="button" aria-pressed={playing} onClick={toggle}>
-          <span aria-hidden="true">♫ </span>Nhạc nền
-        </button>
-      ) : (
-        <>
-          <button type="button" onClick={() => folder.current?.click()}>
-            <span aria-hidden="true">♫ </span>Chọn thư mục nhạc
-          </button>
-          <button type="button" onClick={() => files.current?.click()}>Chọn file</button>
-        </>
-      )}
-      <input ref={(node) => { folder.current = node; node?.setAttribute("webkitdirectory", ""); }} type="file" multiple hidden onChange={pick} />
-      <input ref={files} type="file" accept=".flac,.mp3,.m4a,.aac,.wav,.ogg,.opus" multiple hidden onChange={pick} />
+      <button type="button" aria-pressed={playing} onClick={toggle}>
+        <span aria-hidden="true">♫ </span>Nhạc nền
+      </button>
       {error && <small role="status">{error}</small>}
     </div>
   );

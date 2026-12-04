@@ -1,9 +1,20 @@
 .player {
+  position: fixed;
+  z-index: 40;
+  top: 0.75rem;
+  right: 0.75rem;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 0.35rem;
+  max-width: min(12rem, calc(100vw - 1.5rem));
   color: #472946;
+  pointer-events: none;
+}
+
+.player button,
+.player small {
+  pointer-events: auto;
 }
 
 .player button {
@@ -22,7 +33,7 @@
 
 .player small {
   flex-basis: 100%;
-  text-align: center;
-  color: #fff8fc;
-  text-shadow: 0 1px 3px #472946;
+  text-align: right;
+  color: #472946;
+  text-shadow: 0 1px 2px #fff8fc;
 }

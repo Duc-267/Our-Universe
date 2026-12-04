@@ -16,8 +16,6 @@ import type { CareKind } from "@/features/care/rules";
 import type { CareRow } from "@/features/care/types";
 import type { QuestResponseType, QuestRewardKind } from "@/features/quest/catalog";
 import { signedUrlMap } from "@/features/media/urls";
-import { developmentPlaylist } from "@/features/music/development-library";
-import { hostedPlaylist } from "@/features/music/hosted-library";
 import { currentCoupleId, requireUser } from "@/lib/auth";
 
 function ordinal(value: string): string {
@@ -169,9 +167,9 @@ export default async function UniversePage({
         .eq("couple_id", coupleId)
         .order("event_date", { ascending: false }),
       supabase
-        .from("future_dreams")
-        .select("id, title, description, target_date, category, status, created_by, memory_id, created_at")
-        .eq("couple_id", coupleId)
+        .from("future_dreams")
+        .select("id, title, description, target_date, category, status, created_by, memory_id, created_at")
+        .eq("couple_id", coupleId)
         .order("created_at", { ascending: false }),
       supabase
         .from("checkin_cares")
@@ -179,7 +177,7 @@ export default async function UniversePage({
           "id, checkin_id, kind, sender_user_id, recipient_user_id, body, image_thumb_path, image_full_path, deliver_at, seen_at, reply_body, replied_at, reply_seen_at, created_at",
         )
         .order("created_at", { ascending: false })
-        .limit(40),
+        .limit(40),
     ]);
   if (
     couple.error ||
@@ -593,7 +591,6 @@ export default async function UniversePage({
     <main className="universe-page">
       <AppHeader coupleName={couple.data.name} />
       <UniverseView
-        musicLibrary={await (process.env.NODE_ENV === "development" ? developmentPlaylist() : hostedPlaylist(coupleId))}
         coupleId={coupleId}
         userId={userId}
         memories={universeMemories}
